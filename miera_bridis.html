@@ -576,6 +576,7 @@
           ${pecsSvg(c.icon, 28)}<span>${c.label}</span>
         </button>`).join("");
     }
+    function selectCategory(id) { activeCategory = id; renderCategories(); renderActivities(); }
     renderCategories();
     renderActivities();
   </script>
