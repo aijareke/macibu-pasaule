@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RUNĀ AR MANI! — Latviešu AAC</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RUNĀ AR MANI!" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#EDF3F5" />
+
+  <style>
+    :root {
+      --bg: #EDF3F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F8FA;
+      --sidebar: #E6EEF2;
+      --line: #CBD8DF;
+      --ink: #203B4B;
+      --muted: #607582;
+      --accent: #286B59;
+      --accent-dark: #1F563E;
+      --danger: #C25454;
+      --danger-soft: #F5E8EB;
+      --danger-ink: #7A2F2F;
+      --blue: #2563EB;
+      --blue-soft: #E5EFF5;
+      --radius: 16px;
+      --tile-min-h: 112px;
+      --tile-emoji: 42px;
+      --tile-font: 15px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg); color: var(--ink); touch-action: manipulation;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    input, textarea { user-select: text; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+
+    .aac-btn { transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.12s ease; }
+    .aac-btn:active:not(:disabled) { transform: scale(0.97); }
+    .aac-btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #E6A93C; outline-offset: 2px;
+    }
+
+    .scroll-y { overflow-y: auto; overflow-x: hidden; }
+    .scroll-x { overflow-x: auto; overflow-y: hidden; }
+    .thin-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #B9CBD3; border-radius: 999px; }
+
+    .fk-pronoun { border: 3px solid #E5C158 !important; background-color: #FAF3DC !important; color: #5C4810 !important; }
+    .fk-verb    { border: 3px solid #74B58D !important; background-color: #E4F0E9 !important; color: #1F4E35 !important; }
+    .fk-noun    { border: 3px solid #E09F67 !important; background-color: #F8EEE3 !important; color: #6B3D14 !important; }
+    .fk-adj     { border: 3px solid #7EAAC8 !important; background-color: #E5EFF5 !important; color: #1E445E !important; }
+    .fk-social  { border: 3px solid #D98A8A !important; background-color: #F5E8EB !important; color: #6E2828 !important; }
+    .fk-folder  { border: 3px solid #CBD8DF !important; background-color: #FFFFFF !important; color: #203B4B !important; }
+
+    .masked-slot { visibility: hidden !important; pointer-events: none !important; }
+    .masked-edit { opacity: 0.42; border-style: dashed !important; }
+
+    .app-shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; overflow: hidden; }
+
+    .top-header {
+      flex-shrink: 0; background: var(--surface); border-bottom: 1px solid #D8E3E8;
+      padding: 8px 10px; display: flex; gap: 8px; align-items: stretch;
+      box-shadow: 0 2px 8px rgba(32,59,75,0.06); z-index: 20;
+    }
+    .sentence-box {
+      flex: 1; min-height: 76px; max-height: 98px; background: var(--surface-soft);
+      border: 2px dashed #B9CBD3; border-radius: 16px; padding: 6px 10px;
+      display: flex; align-items: center; gap: 8px; overflow-x: auto; overflow-y: hidden;
+    }
+    .sentence-placeholder { color: var(--muted); font-weight: 700; font-size: 15px; white-space: nowrap; padding: 0 6px; }
+    .sentence-chip {
+      flex-shrink: 0; border-radius: 12px; padding: 6px 9px; display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .sentence-chip .chip-emoji { font-size: 26px; line-height: 1; }
+    .sentence-chip img { width: 32px; height: 32px; object-fit: cover; border-radius: 8px; }
+    .sentence-chip .chip-text { font-weight: 800; font-size: 15px; white-space: nowrap; }
+    .sentence-chip .chip-del {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(122,47,47,0.14);
+      color: var(--danger-ink); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+
+    .punct-bar { display: flex; flex-direction: column; gap: 4px; justify-content: center; flex-shrink: 0; }
+    .punct-btn {
+      width: 34px; height: 23px; border-radius: 8px; background: #E5EDF1;
+      border: 1px solid var(--line); font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .hdr-btn {
+      border-radius: 14px; padding: 6px 10px; min-width: 86px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px; font-weight: 800; font-size: 11px;
+      text-align: center; line-height: 1.15;
+    }
+    .hdr-btn .ico { font-size: 20px; line-height: 1; }
+    .hdr-btn.speak { background: var(--accent); color: #fff; min-width: 100px; font-size: 13px; }
+    .hdr-btn.speak:hover { background: var(--accent-dark); }
+    .hdr-btn.secondary { background: #E5EDF1; color: var(--ink); border: 1px solid var(--line); }
+    .hdr-btn.danger { background: var(--danger-soft); color: var(--danger-ink); border: 1px solid #E5C5CC; }
+    .hdr-btn.save { background: #FAF3DC; color: #5C4810; border: 1px solid #E5C158; }
+
+    .workspace { flex: 1; display: flex; overflow: hidden; min-height: 0; }
+    .sidebar {
+      width: 144px; flex-shrink: 0; background: var(--sidebar); border-right: 1px solid #D8E3E8;
+      padding: 8px; display: flex; flex-direction: column; gap: 7px; min-height: 0;
+    }
+    .sos-btn {
+      flex-shrink: 0; width: 100%; padding: 10px 6px; border-radius: 14px; background: var(--danger);
+      color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .core-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding-right: 2px; }
+    .admin-hold-btn {
+      position: relative; flex-shrink: 0; width: 100%; padding: 9px 6px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--line); color: #455C69; font-weight: 800; font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 1px; overflow: hidden;
+    }
+    .admin-hold-btn small { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .hold-progress { position: absolute; bottom: 0; left: 0; height: 5px; width: 0%; background: var(--blue); transition: width linear; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 8px 10px; gap: 8px; min-width: 0; min-height: 0; }
+    .nav-bar { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-tab { padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 12px; background: #DCE7EC; color: var(--ink); border: 1px solid transparent; }
+    .nav-tab.active { background: var(--ink); color: #fff; }
+    .nav-tab.home-btn { background: #fff; border-color: #B9CBD3; color: var(--ink); }
+
+    .profile-badge {
+      display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line);
+      border-radius: 12px; padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .profile-badge img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+
+    .teacher-banner {
+      flex-shrink: 0; background: var(--blue-soft); border: 2px solid #7EAAC8; border-radius: 14px;
+      padding: 7px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .teacher-banner .title { font-weight: 800; font-size: 13px; color: #1E445E; display: flex; align-items: center; gap: 8px; }
+    .teacher-banner .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .t-btn { padding: 7px 11px; border-radius: 10px; font-weight: 800; font-size: 12px; color: #fff; background: var(--ink); }
+    .t-btn.green { background: var(--accent); }
+    .t-btn.blue { background: var(--blue); }
+    .t-btn.gray { background: var(--muted); }
+
+    .section-header { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .section-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .back-btn { padding: 8px 13px; border-radius: 12px; background: #fff; border: 2px solid #B9CBD3; font-weight: 800; font-size: 13px; }
+
+    .grid-wrap { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 12px; }
+    .grid { display: grid; gap: 10px; align-content: start; }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .tile {
+      position: relative; border-radius: 16px; padding: 10px 8px; min-height: var(--tile-min-h);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      text-align: center; box-shadow: 0 2px 5px rgba(32,59,75,0.06);
+    }
+    .tile.core-tile { min-height: 68px; padding: 6px 4px; flex-shrink: 0; width: 100%; }
+    .tile .emoji { font-size: var(--tile-emoji); line-height: 1.05; pointer-events: none; }
+    .tile.core-tile .emoji { font-size: 28px; }
+    .tile img { width: 68px; height: 68px; object-fit: cover; border-radius: 12px; pointer-events: none; }
+    .tile.core-tile img { width: 38px; height: 38px; border-radius: 8px; }
+    .tile .label { font-weight: 800; font-size: var(--tile-font); line-height: 1.2; word-break: break-word; pointer-events: none; }
+    .tile.core-tile .label { font-size: 13px; }
+
+    .edit-overlay { position: absolute; top: 4px; left: 4px; right: 4px; display: flex; justify-content: space-between; pointer-events: none; }
+    .edit-mini { pointer-events: auto; background: rgba(255,255,255,0.95); border: 1px solid var(--line); border-radius: 8px; padding: 2px 6px; font-size: 12px; font-weight: 800; }
+    .edit-bottom { position: absolute; bottom: 4px; left: 4px; right: 4px; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
+
+    .write-card {
+      background: #fff; border: 1px solid #D8E3E8; border-radius: 22px; padding: 14px;
+      width: 100%; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;
+      max-height: 100%; overflow: hidden;
+    }
+    .write-top { display: flex; gap: 8px; align-items: stretch; flex-shrink: 0; }
+    .typed-input { flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 26px; font-weight: 800; background: #F8FAFB; resize: none; min-height: 76px; }
+    .kb-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; overflow-y: auto; padding-bottom: 4px; }
+    .kb-key { min-height: 58px; border-radius: 14px; background: #E5EFF5; border: 2px solid var(--line); font-weight: 800; font-size: 24px; color: var(--ink); }
+    .kb-key.wide { grid-column: span 2; font-size: 15px; background: #DCE7EC; }
+    .kb-key.punct { background: #DCE7EC; }
+
+    .symbol-strip-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .symbol-preview-strip {
+      display: flex; gap: 8px; align-items: stretch; overflow-x: auto; padding: 8px 10px;
+      min-height: 82px; background: #F5F8FA; border: 2px dashed #CBD8DF; border-radius: 14px;
+    }
+    .sym-chip {
+      flex-shrink: 0; min-width: 74px; padding: 6px 10px; border-radius: 12px; background: #fff;
+      border: 2px solid #CBD8DF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    }
+    .sym-chip .sym-ico { font-size: 30px; line-height: 1.05; }
+    .sym-chip img { width: 34px; height: 34px; object-fit: cover; border-radius: 7px; }
+    .sym-chip .sym-lbl { font-size: 11px; font-weight: 800; color: var(--ink); }
+    .sym-empty { color: var(--muted); font-size: 13px; font-weight: 700; display: flex; align-items: center; }
+
+    .now-next-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; max-width: 980px; margin: 0 auto; width: 100%; }
+    .nn-card { background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 290px; }
+    .nn-card.now { border-color: #74B58D; background: #F0F7F3; }
+    .nn-card.next { border-color: #7EAAC8; background: #F0F5F9; }
+    .nn-badge { font-weight: 800; font-size: 18px; padding: 6px 18px; border-radius: 999px; background: var(--ink); color: #fff; }
+    .nn-visual { font-size: 86px; line-height: 1; }
+    .nn-card img { width: 140px; height: 140px; object-fit: cover; border-radius: 18px; }
+    .nn-label { font-size: 26px; font-weight: 800; }
+    .nn-arrow { display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; }
+
+    .choices-question { text-align: center; font-size: 28px; font-weight: 800; padding: 10px; background: #fff; border-radius: 16px; border: 2px solid var(--line); }
+    .choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .choice-card { background: #fff; border: 3px solid #E09F67; border-radius: 22px; padding: 20px 14px; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .choice-card .emoji { font-size: 72px; line-height: 1; }
+    .choice-card img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; }
+    .choice-card .label { font-size: 22px; font-weight: 800; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal { background: #fff; border-radius: 22px; width: 100%; max-width: 560px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal.wide { max-width: 780px; }
+    .modal-hdr { padding: 12px 18px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 16px; }
+    .modal-hdr.danger { background: var(--danger); }
+    .modal-hdr.green { background: var(--accent); }
+    .modal-close { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.2); color: #fff; font-weight: 800; font-size: 16px; }
+    .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 800; color: #455C69; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #F8FAFB; font-size: 14px; font-weight: 700; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary { background: var(--accent); color: #fff; font-weight: 800; padding: 11px 16px; border-radius: 12px; font-size: 14px; }
+    .btn-secondary { background: #E5EDF1; color: var(--ink); font-weight: 800; padding: 10px 14px; border-radius: 12px; font-size: 13px; border: 1px solid var(--line); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger-ink); font-weight: 800; padding: 10px 14px; border-radius: 12px; font-size: 13px; border: 1px solid #E5C5CC; }
+
+    .body-part { cursor: pointer; fill: #E2E8F0; stroke: #475569; stroke-width: 2.5; }
+    .body-part:hover, .body-part.selected { fill: #FCA5A5; stroke: #B91C1C; }
+    .pain-intensity-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .intensity-btn {
+      padding: 14px 10px; border-radius: 16px; border: 2px solid var(--line);
+      background: #F5F8FA; font-weight: 800; font-size: 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .intensity-btn .scale-ico { font-size: 46px; line-height: 1; }
+    .intensity-btn .scale-bars { display: flex; gap: 5px; align-items: flex-end; height: 16px; }
+    .intensity-btn .scale-bars span { width: 14px; border-radius: 3px; background: #94A3B8; }
+    .intensity-btn.active { background: var(--danger); border-color: #991B1B; color: #fff; }
+    .intensity-btn.active .scale-bars span { background: #fff; }
+
+    .sos-body-svg { width: 190px; height: auto; }
+    .sos-part-btn, .sos-feel-btn {
+      display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; font-size: 14px; font-weight: 800; text-align: left;
+    }
+    .sos-part-btn .sos-ico, .sos-feel-btn .sos-ico {
+      font-size: 30px; line-height: 1; flex-shrink: 0;
+    }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 90; background: #1F2937; color: #fff; padding: 10px 18px; border-radius: 14px; font-weight: 700; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header id="topHeader" class="top-header">
+      <div id="sentenceBox" class="sentence-box thin-scroll" aria-live="polite">
+        <div id="sentencePlaceholder" class="sentence-placeholder">IZVĒLIES VĀRDUS, LAI IZVEIDOTU TEIKUMU...</div>
+        <div id="sentenceItems" style="display:flex;align-items:center;gap:8px;"></div>
+      </div>
+      <div class="punct-bar">
+        <button type="button" class="punct-btn aac-btn" data-punct=".">.</button>
+        <button type="button" class="punct-btn aac-btn" data-punct="?">?</button>
+        <button type="button" class="punct-btn aac-btn" data-punct="!">!</button>
+      </div>
+      <div class="header-actions">
+        <button id="btnSpeak" type="button" class="hdr-btn speak aac-btn"><span class="ico">🔊</span><span>RUNĀT</span></button>
+        <button id="btnSaveFav" type="button" class="hdr-btn save aac-btn"><span class="ico">⭐</span><span>SAGLABĀT</span></button>
+        <button id="btnDeleteLast" type="button" class="hdr-btn secondary aac-btn"><span class="ico">⌫</span><span>DZĒST<br/>PĒDĒJO</span></button>
+        <button id="btnClearAll" type="button" class="hdr-btn danger aac-btn"><span class="ico">🗑️</span><span>NOTĪRĪT<br/>VISU</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside id="leftSidebar" class="sidebar">
+        <button id="btnOpenSOS" type="button" class="sos-btn aac-btn"><span>🚑</span><span>KUR SĀP?</span></button>
+        <div id="coreWordsContainer" class="core-list thin-scroll"></div>
+        <button id="btnHoldAdmin" type="button" class="admin-hold-btn aac-btn">
+          <span>⚙️ <span id="adminBtnLabel">SKOLOTĀJS</span></span>
+          <small id="adminBtnSub">TURI 3 SEK.</small>
+          <div id="holdProgressBar" class="hold-progress"></div>
+        </button>
+      </aside>
+
+      <main class="main-area">
+        <div class="nav-bar">
+          <div class="nav-tabs">
+            <button id="btnGlobalHome" type="button" class="nav-tab home-btn aac-btn">🏠 SĀKUMS</button>
+            <button id="tabPictures" type="button" class="nav-tab active aac-btn">🧩 ATTĒLI UN VĀRDI</button>
+            <button id="tabFavorites" type="button" class="nav-tab aac-btn">⭐ MĪĻĀKĀS FRĀZES</button>
+            <button id="tabSchool" type="button" class="nav-tab aac-btn">🏫 SKOLAS IKDIENA</button>
+            <button id="tabNowNext" type="button" class="nav-tab aac-btn">⏭️ TAGAD – PĒC TAM</button>
+            <button id="tabChoices" type="button" class="nav-tab aac-btn">❓ IZVĒLES</button>
+            <button id="tabWrite" type="button" class="nav-tab aac-btn">⌨️ RAKSTI UN RUNĀ</button>
+          </div>
+          <div id="activeProfileBadge" class="profile-badge">
+            <span id="badgeAvatar">👤</span>
+            <span id="badgeName">KOPĪGAIS PROFILS</span>
+            <span style="font-size:10px;color:var(--muted);">▾</span>
+          </div>
+        </div>
+
+        <div id="teacherBanner" class="teacher-banner hidden">
+          <div class="title"><span>🔒 SKOLOTĀJA REŽĪMS AKTĪVS</span></div>
+          <div class="actions">
+            <button id="btnOpenAddWord" type="button" class="t-btn green aac-btn">➕ JAUNS VĀRDS</button>
+            <button id="btnOpenAddCat" type="button" class="t-btn green aac-btn">📁 JAUNA KATEGORIJA</button>
+            <button id="btnOpenProfiles" type="button" class="t-btn blue aac-btn">👥 PROFILI</button>
+            <button id="btnOpenSettings" type="button" class="t-btn blue aac-btn">⚙️ IESTATĪJUMI</button>
+            <button id="btnExitTeacher" type="button" class="t-btn gray aac-btn">✓ GATAVS</button>
+          </div>
+        </div>
+
+        <section id="viewPictures" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;">
+          <div class="section-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button id="btnBackCategories" type="button" class="back-btn aac-btn hidden">⬅️ ATPAKAĻ</button>
+              <div id="activeSectionTitle" class="section-title">📂 KATEGORIJAS</div>
+            </div>
+          </div>
+          <div class="grid-wrap thin-scroll"><div id="mainGrid" class="grid cols-3"></div></div>
+        </section>
+
+        <section id="viewFavorites" class="hidden" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;">
+          <div class="section-header"><div class="section-title">⭐ MANAS MĪĻĀKĀS FRĀZES</div></div>
+          <div class="grid-wrap thin-scroll"><div id="favoritesGrid" class="grid cols-3"></div></div>
+        </section>
+
+        <section id="viewSchool" class="hidden" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;">
+          <div class="section-header"><div class="section-title">🏫 SKOLAS IKDIENA</div></div>
+          <div class="grid-wrap thin-scroll"><div id="schoolGrid" class="grid cols-3"></div></div>
+        </section>
+
+        <section id="viewNowNext" class="hidden" style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto;">
+          <div class="section-header">
+            <div class="section-title">⏭️ TAGAD – PĒC TAM</div>
+            <div style="display:flex;gap:8px;">
+              <button id="btnSwapNowNext" type="button" class="btn-secondary aac-btn">⇄ SAMAINĪT SECĪBU</button>
+              <button id="btnEditNowNext" type="button" class="btn-secondary aac-btn">✏️ REDIGĒT</button>
+            </div>
+          </div>
+          <div class="now-next-wrap">
+            <button id="cardNow" type="button" class="nn-card now aac-btn"></button>
+            <div class="nn-arrow">➔</div>
+            <button id="cardNext" type="button" class="nn-card next aac-btn"></button>
+          </div>
+        </section>
+
+        <section id="viewChoices" class="hidden" style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto;">
+          <div class="section-header">
+            <div class="section-title">❓ IZVĒLES</div>
+            <button id="btnEditChoices" type="button" class="btn-secondary aac-btn">✏️ REDIGĒT IZVĒLES</button>
+          </div>
+          <div id="choicesQuestion" class="choices-question">KO TU GRIBI?</div>
+          <div id="choicesGrid" class="choices-grid"></div>
+        </section>
+
+        <section id="viewWrite" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;justify-content:center;">
+          <div class="write-card">
+            <div class="symbol-strip-bar">
+              <span style="font-size:12px;font-weight:800;color:var(--muted);">SIMBOLI VIRS TEKSTA (WIDGIT STILS)</span>
+              <button id="btnToggleWriteSymbols" type="button" class="btn-secondary aac-btn" style="padding:6px 12px;font-size:12px;">🖼️ SIMBOLI: IESLĒGTI</button>
+            </div>
+            <div id="writeSymbolPreview" class="symbol-preview-strip thin-scroll">
+              <span class="sym-empty">RAKSTI VĀRDU, LAI PARĀDĪTOS SIMBOLS...</span>
+            </div>
+            <div class="write-top">
+              <textarea id="typedInput" class="typed-input" rows="2" placeholder="ES GRIBU..."></textarea>
+              <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+                <button id="btnFixGrammarTyped" type="button" class="hdr-btn secondary aac-btn" style="min-width:110px;">
+                  <span class="ico">✨</span><span>GRAMATISKI<br/>PAREIZI</span>
+                </button>
+                <button id="btnSpeakTyped" type="button" class="hdr-btn speak aac-btn" style="min-width:110px;">
+                  <span class="ico">🔊</span><span>RUNĀT!</span>
+                </button>
+                <button id="btnDeleteTyped" type="button" class="hdr-btn secondary aac-btn" style="min-width:92px;">
+                  <span class="ico">⌫</span><span>DZĒST</span>
+                </button>
+                <button id="btnClearTyped" type="button" class="hdr-btn danger aac-btn" style="min-width:92px;">
+                  <span class="ico">🗑️</span><span>NOTĪRĪT</span>
+                </button>
+              </div>
+            </div>
+            <div id="lvKeyboard" class="kb-grid thin-scroll"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="wordModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-hdr green">
+        <span id="wordModalTitle">➕ PIEVIENOT JAUNU VĀRDU</span>
+        <button id="btnCloseWordModal" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="wLabel">VĀRDS VAI FRĀZE</label>
+          <input id="wLabel" type="text" placeholder="PIEM., BANĀNS" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="wCategory">KATEGORIJA</label>
+            <select id="wCategory"></select>
+          </div>
+          <div class="field">
+            <label for="wType">KRĀSA (FITZGERALD KEY)</label>
+            <select id="wType">
+              <option value="noun">ORANŽA (LIETVĀRDS)</option>
+              <option value="verb">ZAĻA (DARBĪBAS V.)</option>
+              <option value="pronoun">DZELTENA (VIETNIEKVĀRDS)</option>
+              <option value="adj">ZILA (ĪPAŠĪBAS V.)</option>
+              <option value="social">SARKANA (SOCIĀLS)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="wEmoji">PIKTOGRAMMA / EMOJI</label>
+            <div style="display:flex;gap:6px;">
+              <input id="wEmoji" type="text" value="⭐" style="text-align:center;font-size:22px;flex:1;" />
+              <button id="btnPickSymbol" type="button" class="btn-secondary aac-btn" title="IZVĒLĒTIES NO SIMBOLU KRĀTUVES">🔎 KRĀTUVE</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="wFav" style="margin-top:22px;display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input id="wFav" type="checkbox" style="width:20px;height:20px;" />
+              <span>RĀDĪT MĪĻĀKAJĀS FRĀZĒS</span>
+            </label>
+          </div>
+        </div>
+        <div id="symbolPickerBox" class="hidden" style="background:#F5F8FA;padding:10px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;">
+          <input id="symbolSearchInput" type="text" placeholder="MEKLĒT SIMBOLU (PIEM., ZĪMĒT, SKRIET, AUTOBUSS)..." style="width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;" />
+          <div id="symbolPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:170px;overflow-y:auto;"></div>
+        </div>
+        <button id="btnSaveWord" type="button" class="btn-primary">SAGLABĀT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="catModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-hdr green">
+        <span id="catModalTitle">📁 KATEGORIJA</span>
+        <button id="btnCloseCatModal" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="cLabel">KATEGORIJAS NOSAUKUMS</label>
+          <input id="cLabel" type="text" placeholder="PIEM., MŪZIKA" />
+        </div>
+        <div class="field">
+          <label for="cEmoji">SIMBOLS / EMOJI</label>
+          <div style="display:flex;gap:6px;">
+            <input id="cEmoji" type="text" value="📁" style="text-align:center;font-size:24px;flex:1;" />
+            <button id="btnPickCatSymbol" type="button" class="btn-secondary aac-btn" title="IZVĒLĒTIES NO SIMBOLU KRĀTUVES">🔎 KRĀTUVE</button>
+          </div>
+        </div>
+        <div id="catSymbolPickerBox" class="hidden" style="background:#F5F8FA;padding:10px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;">
+          <input id="catSymbolSearchInput" type="text" placeholder="MEKLĒT SIMBOLU..." style="width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;" />
+          <div id="catSymbolPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:170px;overflow-y:auto;"></div>
+        </div>
+        <button id="btnSaveCat" type="button" class="btn-primary">SAGLABĀT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nowNextModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-hdr">
+        <span>✏️ REDIGĒT TAGAD – PĒC TAM</span>
+        <button id="btnCloseNN" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="row-2">
+          <div class="field"><label>TAGAD – TEKSTS</label><input id="nnNowLabel" type="text" /></div>
+          <div class="field">
+            <label>TAGAD – SIMBOLS</label>
+            <div style="display:flex;gap:6px;">
+              <input id="nnNowEmoji" type="text" style="text-align:center;flex:1;" />
+              <button id="btnPickNNNow" type="button" class="btn-secondary aac-btn" title="IZVĒLĒTIES NO KRĀTUVES">🔎</button>
+            </div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>PĒC TAM – TEKSTS</label><input id="nnNextLabel" type="text" /></div>
+          <div class="field">
+            <label>PĒC TAM – SIMBOLS</label>
+            <div style="display:flex;gap:6px;">
+              <input id="nnNextEmoji" type="text" style="text-align:center;flex:1;" />
+              <button id="btnPickNNNext" type="button" class="btn-secondary aac-btn" title="IZVĒLĒTIES NO KRĀTUVES">🔎</button>
+            </div>
+          </div>
+        </div>
+        <div id="nnSymbolPickerBox" class="hidden" style="background:#F5F8FA;padding:10px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;">
+          <input id="nnSymbolSearchInput" type="text" placeholder="MEKLĒT SIMBOLU..." style="width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:13px;" />
+          <div id="nnSymbolPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:170px;overflow-y:auto;"></div>
+        </div>
+        <button id="btnSaveNN" type="button" class="btn-primary">SAGLABĀT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="choicesModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-hdr">
+        <span>✏️ REDIGĒT IZVĒLES</span>
+        <button id="btnCloseChoicesModal" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>JAUTĀJUMS</label>
+          <input id="choicesQInput" type="text" value="KO TU GRIBI?" />
+        </div>
+        <div id="choicesEditList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <button id="btnAddChoiceRow" type="button" class="btn-secondary">➕ PIEVIENOT IZVĒLI</button>
+        <button id="btnSaveChoices" type="button" class="btn-primary">SAGLABĀT IZVĒLES</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sosModal" class="modal-backdrop hidden">
+    <div class="modal wide">
+      <div class="modal-hdr danger">
+        <span>🚑 KUR TEV SĀP?</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btnDoneSOS" type="button" class="btn-secondary aac-btn" style="padding:6px 12px;font-size:12px;">✓ GATAVS</button>
+          <button id="btnCloseSOS" type="button" class="modal-close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="pain-intensity-row">
+          <button type="button" class="intensity-btn" data-intensity="MAZLIET SĀP">
+            <span class="scale-ico">😐</span>
+            <div class="scale-bars"><span style="height:6px;"></span><span style="height:6px;opacity:.3;"></span><span style="height:6px;opacity:.3;"></span></div>
+            <span>MAZLIET SĀP</span>
+          </button>
+          <button type="button" class="intensity-btn active" data-intensity="SĀP">
+            <span class="scale-ico">😣</span>
+            <div class="scale-bars"><span style="height:6px;"></span><span style="height:11px;"></span><span style="height:11px;opacity:.3;"></span></div>
+            <span>SĀP</span>
+          </button>
+          <button type="button" class="intensity-btn" data-intensity="ĻOTI SĀP">
+            <span class="scale-ico">😭</span>
+            <div class="scale-bars"><span style="height:6px;"></span><span style="height:11px;"></span><span style="height:16px;"></span></div>
+            <span>ĻOTI SĀP</span>
+          </button>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button type="button" id="btnBodyFront" class="btn-primary aac-btn">PRIEKŠPUSE</button>
+          <button type="button" id="btnBodyBack" class="btn-secondary aac-btn">MUGURPUSE</button>
+        </div>
+        <div class="row-2" style="align-items:center;">
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <svg id="bodySvgFront" class="sos-body-svg" viewBox="0 0 180 320">
+              <circle class="body-part" data-part="GALVA" cx="90" cy="40" r="28"/>
+              <circle class="body-part" data-part="ACIS" cx="80" cy="36" r="5"/>
+              <circle class="body-part" data-part="ACIS" cx="100" cy="36" r="5"/>
+              <circle class="body-part" data-part="AUSIS" cx="60" cy="40" r="5"/>
+              <circle class="body-part" data-part="AUSIS" cx="120" cy="40" r="5"/>
+              <rect class="body-part" data-part="ZOBI" x="82" y="48" width="16" height="8" rx="2"/>
+              <rect class="body-part" data-part="KAKLS" x="76" y="68" width="28" height="16" rx="6"/>
+              <rect class="body-part" data-part="VĒDERS" x="56" y="86" width="68" height="104" rx="18"/>
+              <rect class="body-part" data-part="ROKA" x="24" y="88" width="26" height="82" rx="12"/>
+              <rect class="body-part" data-part="ROKA" x="130" y="88" width="26" height="82" rx="12"/>
+              <circle class="body-part" data-part="PLAUKSTAS" cx="37" cy="178" r="11"/>
+              <circle class="body-part" data-part="PLAUKSTAS" cx="143" cy="178" r="11"/>
+              <rect class="body-part" data-part="KĀJA" x="58" y="196" width="28" height="92" rx="12"/>
+              <rect class="body-part" data-part="KĀJA" x="94" y="196" width="28" height="92" rx="12"/>
+              <rect class="body-part" data-part="PĒDAS" x="54" y="290" width="34" height="16" rx="6"/>
+              <rect class="body-part" data-part="PĒDAS" x="92" y="290" width="34" height="16" rx="6"/>
+            </svg>
+            <svg id="bodySvgBack" class="sos-body-svg hidden" viewBox="0 0 180 320">
+              <circle class="body-part" data-part="GALVA" cx="90" cy="40" r="28"/>
+              <rect class="body-part" data-part="KAKLS" x="76" y="68" width="28" height="16" rx="6"/>
+              <rect class="body-part" data-part="MUGURA" x="56" y="86" width="68" height="104" rx="18"/>
+              <rect class="body-part" data-part="ROKA" x="24" y="88" width="26" height="82" rx="12"/>
+              <rect class="body-part" data-part="ROKA" x="130" y="88" width="26" height="82" rx="12"/>
+              <rect class="body-part" data-part="KĀJA" x="58" y="196" width="28" height="92" rx="12"/>
+              <rect class="body-part" data-part="KĀJA" x="94" y="196" width="28" height="92" rx="12"/>
+              <rect class="body-part" data-part="PĒDAS" x="54" y="290" width="34" height="16" rx="6"/>
+              <rect class="body-part" data-part="PĒDAS" x="92" y="290" width="34" height="16" rx="6"/>
+            </svg>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="GALVA"><span class="sos-ico">🤕</span><span>GALVA</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="ACIS"><span class="sos-ico">👀</span><span>ACIS</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="AUSIS"><span class="sos-ico">👂</span><span>AUSIS</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="ZOBI"><span class="sos-ico">🦷</span><span>ZOBI</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="KAKLS"><span class="sos-ico">🧣</span><span>KAKLS</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="MUGURA"><span class="sos-ico">🔙</span><span>MUGURA</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="VĒDERS"><span class="sos-ico">🤢</span><span>VĒDERS</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="ROKA"><span class="sos-ico">💪</span><span>ROKA</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="PLAUKSTAS"><span class="sos-ico">🖐️</span><span>PLAUKSTAS</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="KĀJA"><span class="sos-ico">🦵</span><span>KĀJA</span></button>
+            <button type="button" class="btn-secondary aac-btn sos-part-btn" data-bodybtn="PĒDAS"><span class="sos-ico">🦶</span><span>PĒDAS</span></button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+          <button type="button" class="btn-secondary aac-btn sos-feel-btn" data-feeling="MAN IR KARSTI."><span class="sos-ico">🥵</span><span>MAN IR KARSTI</span></button>
+          <button type="button" class="btn-secondary aac-btn sos-feel-btn" data-feeling="MAN IR AUKSTI."><span class="sos-ico">🥶</span><span>MAN IR AUKSTI</span></button>
+          <button type="button" class="btn-secondary aac-btn sos-feel-btn" data-feeling="MAN IR SLIKTA DŪŠA."><span class="sos-ico">🤢</span><span>MAN IR SLIKTA DŪŠA</span></button>
+          <button type="button" class="btn-secondary aac-btn sos-feel-btn" data-feeling="ES ESMU NOGURIS."><span class="sos-ico">😴</span><span>ES ESMU NOGURIS</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="profilesModal" class="modal-backdrop hidden">
+    <div class="modal wide">
+      <div class="modal-hdr">
+        <span>👥 SKOLĒNU PROFILI</span>
+        <button id="btnCloseProfiles" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:8px;">
+          <input id="newProfileName" type="text" placeholder="SKOLĒNA VĀRDS" style="flex:1;padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-weight:700;" />
+          <button id="btnAddProfile" type="button" class="btn-primary">➕ PIEVIENOT</button>
+        </div>
+        <div id="profilesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-hdr">
+        <span>⚙️ IESTATĪJUMI</span>
+        <button id="btnCloseSettings" type="button" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="setApiKey">GEMINI API ATSLĒGA (NEOBLIGĀTI, TIKAI GRAMATIKAS PĀRBAUDEI)</label>
+          <input id="setApiKey" type="password" placeholder="IEVIETO ATSLĒGU..." />
+        </div>
+        <div class="field">
+          <label for="setSyncUrl">GOOGLE APPS SCRIPT URL (MĀKOŅA SINHRONIZĀCIJAI)</label>
+          <input id="setSyncUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button id="btnCloudLoad" type="button" class="btn-secondary aac-btn" style="flex:1;">☁️ IELĀDĒT NO MĀKOŅA</button>
+            <button id="btnCloudSave" type="button" class="btn-secondary aac-btn" style="flex:1;">☁️ SAGLABĀT MĀKONĪ</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="setCols">POGU SKAITS RINDĀ</label>
+          <select id="setCols">
+            <option value="3">3 POGAS RINDĀ</option>
+            <option value="4">4 POGAS RINDĀ</option>
+            <option value="5">5 POGAS RINDĀ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="setSize">POGU IZMĒRS</label>
+          <select id="setSize">
+            <option value="sm">KOMPAKTS</option>
+            <option value="md">VIDĒJS</option>
+            <option value="lg">LIELS</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="setTapMode">PIESKĀRIENA REŽĪMS</label>
+          <select id="setTapMode">
+            <option value="1">VIENS PIESKĀRIENS</option>
+            <option value="2">DIVI PIESKĀRIENI</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="setDebounce">REAKCIJAS AIZTURE: <span id="debounceLbl">0.4 s</span></label>
+          <input id="setDebounce" type="range" min="0" max="1.5" step="0.1" value="0.4" />
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="setGrammarSpeak" type="checkbox" style="width:18px;height:18px;" />
+            <span>PIRMS "RUNĀT" SIMBOLU TEIKUMU PĀRVEIDOT GRAMATISKI PAREIZI (JA IR API ATSLĒGA)</span>
+          </label>
+        </div>
+        <button id="btnSaveSettings" type="button" class="btn-primary">SAGLABĀT IESTATĪJUMUS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'RunaArManiDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'appState';
+    const RECORD_KEY = 'main';
+
+    const DEFAULT_CORE_WORDS = [
+      { id: 'c_es', label: 'ES', emoji: '🙋', type: 'pronoun' },
+      { id: 'c_tu', label: 'TU', emoji: '👉', type: 'pronoun' },
+      { id: 'c_gribu', label: 'GRIBU', emoji: '🤲', type: 'verb' },
+      { id: 'c_negribu', label: 'NEGRIBU', emoji: '🙅', type: 'verb' },
+      { id: 'c_vel', label: 'VĒL', emoji: '➕', type: 'adj' },
+      { id: 'c_paliga', label: 'PALĪGĀ', emoji: '🆘', type: 'social' },
+      { id: 'c_stop', label: 'STOP', emoji: '🛑', type: 'social' },
+      { id: 'c_ja', label: 'JĀ', emoji: '✅', type: 'social' },
+      { id: 'c_ne', label: 'NĒ', emoji: '❌', type: 'social' }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'ikdiena', label: 'IKDIENA', emoji: '💬' },
+      { id: 'skola', label: 'SKOLA', emoji: '🏫' },
+      { id: 'cilveki', label: 'CILVĒKI', emoji: '👥' },
+      { id: 'ediens', label: 'ĒDIENS', emoji: '🍎' },
+      { id: 'dzerieni', label: 'DZĒRIENI', emoji: '🥤' },
+      { id: 'darbibas', label: 'DARBĪBAS', emoji: '🏃' },
+      { id: 'speles', label: 'SPĒLES', emoji: '🎲' },
+      { id: 'emocijas', label: 'EMOCIJAS', emoji: '😊' },
+      { id: 'vajadzibas', label: 'VAJADZĪBAS', emoji: '⭐' },
+      { id: 'vietas', label: 'VIETAS', emoji: '🏠' },
+      { id: 'kermenis', label: 'ĶERMENIS UN SĀPES', emoji: '🩹' },
+      { id: 'notikumi', label: 'ĪPAŠI NOTIKUMI', emoji: '🎉' }
+    ];
+
+    const DEFAULT_WORDS = [
+      { id: 'w_es_gribu', category: 'ikdiena', label: 'ES GRIBU.', emoji: '🤲', type: 'verb', fav: true },
+      { id: 'w_es_negribu', category: 'ikdiena', label: 'ES NEGRIBU.', emoji: '🙅', type: 'verb', fav: true },
+      { id: 'w_patik', category: 'ikdiena', label: 'MAN PATĪK.', emoji: '❤️', type: 'social', fav: true },
+      { id: 'w_nepatik', category: 'ikdiena', label: 'MAN NEPATĪK.', emoji: '👎', type: 'social', fav: false },
+      { id: 'w_varu', category: 'ikdiena', label: 'ES VARU.', emoji: '💪', type: 'verb', fav: false },
+      { id: 'w_nevaru', category: 'ikdiena', label: 'ES NEVARU.', emoji: '🚫', type: 'verb', fav: false },
+      { id: 'w_kas_tas', category: 'ikdiena', label: 'KAS TAS IR?', emoji: '❓', type: 'social', fav: false },
+      { id: 'w_kur_tas', category: 'ikdiena', label: 'KUR TAS IR?', emoji: '🔎', type: 'social', fav: false },
+      { id: 'w_kartiba', category: 'ikdiena', label: 'VISS KĀRTĪBĀ.', emoji: '👌', type: 'social', fav: true },
+      { id: 'w_atkartot', category: 'ikdiena', label: 'ATKĀRTO, LŪDZU.', emoji: '🔁', type: 'social', fav: false },
+      { id: 'w_nesaprotu', category: 'ikdiena', label: 'ES NESAPROTU.', emoji: '🤔', type: 'social', fav: true },
+
+      { id: 'w_sk_tualete', category: 'skola', label: 'ES GRIBU IET UZ TUALETI.', emoji: '🚻', type: 'verb', fav: true },
+      { id: 'w_sk_dzert', category: 'skola', label: 'ES GRIBU DZERT.', emoji: '💧', type: 'verb', fav: true },
+      { id: 'w_sk_est', category: 'skola', label: 'ES GRIBU ĒST.', emoji: '🍽️', type: 'verb', fav: true },
+      { id: 'w_sk_majas', category: 'skola', label: 'ES GRIBU IET MĀJĀS.', emoji: '🏠', type: 'verb', fav: false },
+      { id: 'w_sk_partr', category: 'skola', label: 'MAN VAJAG PĀRTRAUKUMU.', emoji: '⏸️', type: 'social', fav: true },
+      { id: 'w_sk_spelet', category: 'skola', label: 'ES GRIBU SPĒLĒT.', emoji: '🎲', type: 'verb', fav: false },
+      { id: 'w_sk_skol', category: 'skola', label: 'ES GRIBU RUNĀT AR SKOLOTĀJU.', emoji: '👩‍🏫', type: 'social', fav: false },
+      { id: 'w_sk_pabeidzu', category: 'skola', label: 'ES ESMU PABEIDZIS.', emoji: '✅', type: 'social', fav: true },
+
+      { id: 'w_vajag_pal', category: 'vajadzibas', label: 'MAN VAJAG PALĪDZĪBU.', emoji: '🆘', type: 'social', fav: true },
+      { id: 'w_atpusties', category: 'vajadzibas', label: 'ES GRIBU ATPŪSTIES.', emoji: '🛋️', type: 'verb', fav: true },
+      { id: 'w_viens', category: 'vajadzibas', label: 'ES GRIBU BŪT VIENS.', emoji: '🧍', type: 'adj', fav: false },
+      { id: 'w_kopa', category: 'vajadzibas', label: 'ES GRIBU BŪT KOPĀ.', emoji: '🤝', type: 'adj', fav: false },
+      { id: 'w_gruti', category: 'vajadzibas', label: 'MAN IR GRŪTI.', emoji: '😔', type: 'adj', fav: true },
+
+      { id: 'w_skolotajs', category: 'cilveki', label: 'SKOLOTĀJS', emoji: '👨‍🏫', type: 'pronoun' },
+      { id: 'w_skolotaja', category: 'cilveki', label: 'SKOLOTĀJA', emoji: '👩‍🏫', type: 'pronoun' },
+      { id: 'w_mamma', category: 'cilveki', label: 'MAMMA', emoji: '👩', type: 'pronoun' },
+      { id: 'w_tetis', category: 'cilveki', label: 'TĒTIS', emoji: '👨', type: 'pronoun' },
+      { id: 'w_draugs', category: 'cilveki', label: 'DRAUGS', emoji: '🧑‍🤝‍🧑', type: 'pronoun' },
+
+      { id: 'w_abols', category: 'ediens', label: 'ĀBOLS', emoji: '🍎', type: 'noun' },
+      { id: 'w_banans', category: 'ediens', label: 'BANĀNS', emoji: '🍌', type: 'noun' },
+      { id: 'w_maize', category: 'ediens', label: 'MAIZE', emoji: '🍞', type: 'noun' },
+      { id: 'w_zupa', category: 'ediens', label: 'ZUPA', emoji: '🍲', type: 'noun' },
+      { id: 'w_pica', category: 'ediens', label: 'PICA', emoji: '🍕', type: 'noun' },
+      { id: 'w_cepums', category: 'ediens', label: 'CEPUMS', emoji: '🍪', type: 'noun' },
+
+      { id: 'w_udens', category: 'dzerieni', label: 'ŪDENS', emoji: '💧', type: 'noun' },
+      { id: 'w_sula', category: 'dzerieni', label: 'SULA', emoji: '🧃', type: 'noun' },
+      { id: 'w_piens', category: 'dzerieni', label: 'PIENS', emoji: '🥛', type: 'noun' },
+      { id: 'w_teja', category: 'dzerieni', label: 'TĒJA', emoji: '🍵', type: 'noun' },
+
+      { id: 'w_est', category: 'darbibas', label: 'ĒST', emoji: '🍽️', type: 'verb' },
+      { id: 'w_dzert', category: 'darbibas', label: 'DZERT', emoji: '🥤', type: 'verb' },
+      { id: 'w_lasit', category: 'darbibas', label: 'LASĪT', emoji: '📖', type: 'verb' },
+      { id: 'w_zimet', category: 'darbibas', label: 'ZĪMĒT', emoji: '🎨', type: 'verb' },
+      { id: 'w_iet', category: 'darbibas', label: 'IET', emoji: '🚶', type: 'verb' },
+      { id: 'w_gulet', category: 'darbibas', label: 'GULĒT', emoji: '🛏️', type: 'verb' },
+
+      { id: 'w_bumba', category: 'speles', label: 'BUMBA', emoji: '⚽', type: 'noun' },
+      { id: 'w_kluci', category: 'speles', label: 'KLUCĪŠI', emoji: '🧱', type: 'noun' },
+      { id: 'w_puzle', category: 'speles', label: 'PUZLE', emoji: '🧩', type: 'noun' },
+      { id: 'w_plansete', category: 'speles', label: 'PLANŠETE', emoji: '📱', type: 'noun' },
+
+      { id: 'w_priecigs', category: 'emocijas', label: 'PRIECĪGS', emoji: '😊', type: 'adj' },
+      { id: 'w_bedigs', category: 'emocijas', label: 'BĒDĪGS', emoji: '😢', type: 'adj' },
+      { id: 'w_dusmigs', category: 'emocijas', label: 'DUSMĪGS', emoji: '😠', type: 'adj' },
+      { id: 'w_noguris', category: 'emocijas', label: 'NOGURIS', emoji: '😴', type: 'adj' },
+      { id: 'w_satraukts', category: 'emocijas', label: 'SATRAUKTS', emoji: '😰', type: 'adj' },
+      { id: 'w_mierigs', category: 'emocijas', label: 'MIERĪGS', emoji: '😌', type: 'adj' },
+
+      { id: 'w_majas', category: 'vietas', label: 'MĀJAS', emoji: '🏠', type: 'noun' },
+      { id: 'w_klase', category: 'vietas', label: 'KLASE', emoji: '🏫', type: 'noun' },
+      { id: 'w_tualete', category: 'vietas', label: 'TUALETE', emoji: '🚻', type: 'noun' },
+      { id: 'w_parks', category: 'vietas', label: 'PARKS', emoji: '🌳', type: 'noun' },
+      { id: 'w_edinica', category: 'vietas', label: 'ĒDNĪCA', emoji: '🍽️', type: 'noun' },
+
+      { id: 'w_sap_galva', category: 'kermenis', label: 'MAN SĀP GALVA.', emoji: '🤕', type: 'adj' },
+      { id: 'w_sap_veders', category: 'kermenis', label: 'MAN SĀP VĒDERS.', emoji: '🤢', type: 'adj' },
+      { id: 'w_karsti', category: 'kermenis', label: 'MAN IR KARSTI.', emoji: '🥵', type: 'adj' },
+      { id: 'w_auksti', category: 'kermenis', label: 'MAN IR AUKSTI.', emoji: '🥶', type: 'adj' },
+
+      { id: 'w_dzd', category: 'notikumi', label: 'DZIMŠANAS DIENA', emoji: '🎂', type: 'social' },
+      { id: 'w_eksk', category: 'notikumi', label: 'EKSKURSIJA', emoji: '🚌', type: 'social' },
+      { id: 'w_svetki', category: 'notikumi', label: 'SVĒTKI', emoji: '🎉', type: 'social' },
+      { id: 'w_brivdienas', category: 'notikumi', label: 'BRĪVDIENAS', emoji: '☀️', type: 'social' }
+    ];
+
+    const SYMBOL_DICTIONARY = {
+      'SUNS': '🐶', 'SUNĪTIS': '🐶', 'KAĶIS': '🐱', 'KAĶĪTIS': '🐱', 'ZIRGS': '🐴', 'GOVS': '🐄',
+      'CŪKA': '🐷', 'AITA': '🐑', 'KAZA': '🐐', 'VISTA': '🐔', 'GAILIS': '🐓', 'PĪLE': '🦆',
+      'ZOSIS': '🪿', 'ZAĶIS': '🐰', 'TRUSIS': '🐇', 'LĀCIS': '🐻', 'VILKS': '🐺', 'LAPSA': '🦊',
+      'EZIS': '🦔', 'VĀVERE': '🐿️', 'PELE': '🐭', 'ŽURKA': '🐀', 'PUTNS': '🐦', 'ZIVS': '🐟',
+      'VARDE': '🐸', 'ČŪSKA': '🐍', 'BRUŅURUPUCIS': '🐢', 'TAURENIS': '🦋', 'BITE': '🐝',
+      'MUŠA': '🪰', 'SKUDRA': '🐜', 'ZILONIS': '🐘', 'LAUVA': '🦁', 'TĪĢERIS': '🐯', 'PĒRTIĶIS': '🐒',
+      'ŽIRAFE': '🦒', 'ZEBRA': '🦓', 'PINGVĪNS': '🐧', 'DELFĪNS': '🐬', 'VALIS': '🐳', 'PŪCE': '🦉',
+      'BALODIS': '🕊️', 'VĀRNA': '🐦‍⬛', 'GULBIS': '🦢', 'ĒRGLIS': '🦅', 'ZIRNEKLIS': '🕷️', 'GLIEZME': '🐌',
+      'SOMA': '🎒', 'MUGURSOMA': '🎒', 'PENĀLIS': '👝', 'GRĀMATA': '📖', 'BURTNĪCA': '📓',
+      'DIENASGRĀMATA': '📅', 'ZĪMULIS': '✏️', 'PILDSPALVA': '🖊️', 'FLOMĀSTERS': '🖍️', 'DZĒŠGUMIJA': '🧽',
+      'LINEĀLS': '📏', 'ŠĶĒRES': '✂️', 'LĪME': '🧴', 'KRĀSAS': '🎨', 'OTA': '🖌️',
+      'PAPĪRS': '📄', 'TĀFELE': '📋', 'KRĪTS': '🖍️', 'GALDS': '🪑', 'KRĒSLS': '🪑', 'SKAPIS': '🗄️',
+      'DATORS': '💻', 'TELEFONS': '📱', 'PLANŠETE': '📱', 'PULKSTENIS': '⏰', 'ATSLĒGA': '🔑',
+      'BRILLES': '👓', 'LIETUSSARGS': '☂️', 'LAMPA': '💡', 'SPILVENS': '🛏️', 'SEGA': '🛏️',
+      'SPĒĻMANTIŅA': '🧸', 'LĀCĪTIS': '🧸', 'LELLE': '🪆', 'BUMBA': '⚽', 'KLUCĪŠI': '🧱', 'PUZLE': '🧩',
+      'AUSTIŅAS': '🎧', 'MIKROFONS': '🎤', 'FOTOAPARĀTS': '📷', 'BATERIJA': '🔋',
+      'MAŠĪNA': '🚗', 'AUTO': '🚗', 'AUTOBUSS': '🚌', 'VILCIENS': '🚂', 'LIDMAŠĪNA': '✈️', 'KUĢIS': '🚢',
+      'LAIVA': '🚣', 'RITENIS': '🚲', 'VELOSIPĒDS': '🚲', 'TRAKTORS': '🚜', 'KRAVAS AUTO': '🚚',
+      'STACIJA': '🚉', 'PIETURA': '🚏', 'CEĻŠ': '🛣️', 'IELA': '🏙️', 'TILTS': '🌉', 'TROTUĀRS': '🚶',
+      'LUKSOFORS': '🚦', 'PĀREJA': '🚸', 'SKREJRITENIS': '🛴', 'TRAMVAJS': '🚊', 'TROLEJBUSS': '🚎',
+      'TAKSOMETRS': '🚕', 'ĀTRĀ PALĪDZĪBA': '🚑', 'POLICIJA': '🚓', 'UGUNSDZĒSĒJI': '🚒',
+      'SAULE': '☀️', 'MĒNESS': '🌙', 'ZVAIGZNE': '⭐', 'MĀKONIS': '☁️', 'LIETUS': '🌧️',
+      'SNIEGS': '❄️', 'VĒJŠ': '💨', 'VARAVĪKSNE': '🌈', 'PĒRKONS': '⛈️', 'MIGLA': '🌫️',
+      'UGUNS': '🔥', 'ŪDENS': '💧', 'LEDUS': '🧊', 'KOKS': '🌳', 'MEŽS': '🌲', 'PUĶE': '🌸',
+      'ZIEDS': '🌺', 'ZĀLE': '🌿', 'LAPA': '🍃', 'AKMENS': '🪨', 'KALNS': '⛰️', 'JŪRA': '🌊',
+      'UPE': '🏞️', 'EZERS': '🏞️', 'SMILTIS': '🏖️', 'PAVASARIS': '🌱', 'VASARA': '☀️',
+      'RUDENS': '🍂', 'ZIEMA': '❄️', 'RĪTS': '🌅', 'DIENA': '☀️', 'VAKARS': '🌇', 'NAKTS': '🌙',
+      'ŠODIEN': '📅', 'RĪT': '➡️', 'VAKAR': '⬅️',
+      'ĀBOLS': '🍎', 'BUMBIERIS': '🍐', 'BANĀNS': '🍌', 'APELSĪNS': '🍊', 'CITRONS': '🍋',
+      'ZEMENE': '🍓', 'AVENE': '🫐', 'MELLENE': '🫐', 'MELLENES': '🫐', 'ĶIRSIS': '🍒', 'ARBŪZS': '🍉', 'VĪNOGAS': '🍇',
+      'OGA': '🫐', 'OGAS': '🫐', 'KAZENE': '🫐', 'KAZENES': '🫐', 'JĀŅOGA': '🍒', 'JĀŅOGAS': '🍒',
+      'DZĒRVENE': '🍒', 'DZĒRVENES': '🍒', 'MĒLENE': '🫐', 'MĒLENES': '🫐',
+      'PLŪME': '🍑', 'BURKĀNS': '🥕', 'KARTUPELIS': '🥔', 'TOMĀTS': '🍅', 'GURĶIS': '🥒',
+      'SĪPOLS': '🧅', 'ĶIPLOKS': '🧄', 'KĀPOSTS': '🥬', 'PAPRIKA': '🫑', 'BROKOLIS': '🥦',
+      'MAIZE': '🍞', 'BULCIŅA': '🥐', 'SIERS': '🧀', 'SVIESTS': '🧈', 'OLA': '🥚', 'GAĻA': '🥩',
+      'DESA': '🌭', 'CĪSIŅŠ': '🌭', 'ZUPA': '🍲', 'PUTRA': '🥣', 'MAKARONI': '🍝', 'RĪSI': '🍚',
+      'PICA': '🍕', 'SALDĒJUMS': '🍦', 'KŪKA': '🍰', 'ŠOKOLĀDE': '🍫', 'KONFEKTE': '🍬',
+      'CEPUMS': '🍪', 'MEDUS': '🍯', 'IEVĀRĪJUMS': '🫙', 'PIENS': '🥛', 'JOGURTS': '🥣',
+      'SULA': '🧃', 'TĒJA': '🍵', 'KAFIJA': '☕', 'KAKAO': '☕', 'LIMONĀDE': '🥤',
+      'SĀLS': '🧂', 'CUKURS': '🧂', 'KAROTE': '🥄', 'DAKŠA': '🍴', 'NAZIS': '🔪',
+      'ŠĶĪVIS': '🍽️', 'KRŪZE': '☕', 'GLĀZE': '🥛', 'PUDELĪTE': '🍼', 'KATLS': '🍲', 'PANNA': '🍳',
+      'KREKLS': '👕', 'BIKSES': '👖', 'ŠORTI': '🩳', 'KLEITA': '👗', 'SVĀRKI': '👗', 'JAKA': '🧥',
+      'MĒTELIS': '🧥', 'CEPURE': '🧢', 'CIMDI': '🧤', 'ŠALLE': '🧣', 'ZEĶES': '🧦',
+      'KURPES': '👟', 'ZĀBAKI': '🥾', 'ČĪBAS': '🥿', 'PIDŽAMA': '🛌', 'PELDBIKSES': '🩲',
+      'MAMMA': '👩', 'TĒTIS': '👨', 'MĀSA': '👧', 'BRĀLIS': '👦', 'OME': '👵', 'VECMĀMIŅA': '👵',
+      'OPIS': '👴', 'VECTĒTIŅŠ': '👴', 'BĒRNS': '🧒', 'BĒRNI': '🧒', 'ZĪDAINIS': '👶', 'ZĒNS': '👦',
+      'MEITENE': '👧', 'ĀRSTS': '👨‍⚕️', 'MEDMĀSA': '👩‍⚕️', 'ZOBĀRSTS': '🦷', 'POLICISTS': '👮',
+      'UGUNSDZĒSĒJS': '👨‍🚒', 'SKOLOTĀJS': '👨‍🏫', 'SKOLOTĀJA': '👩‍🏫', 'SKOLĒNS': '🧑‍🎓',
+      'DIREKTORS': '👔', 'DRAUGS': '🧑‍🤝‍🧑', 'LOGOPĒDS': '🗣️', 'PSIHOLOGS': '🧠', 'TRENERIS': '🏃',
+      'PĀRDEVĒJA': '👩‍💼', 'PĀRDEVĒJS': '👨‍💼', 'ŠOFERIS': '🧑‍✈️', 'PAVĀRS': '👨‍🍳', 'FRIZIERIS': '💇',
+      'MĀJA': '🏠', 'MĀJAS': '🏠', 'SKOLA': '🏫', 'KLASE': '🏫', 'SPORTA ZĀLE': '🏟️',
+      'ĒDNĪCA': '🍽️', 'BĒRNUDĀRZS': '🏫', 'VEIKALS': '🏪', 'SUPERMĀRKETS': '🛒', 'TIRGUS': '🧺',
+      'APTEIKA': '💊', 'SLIMNĪCA': '🏥', 'PARKS': '🌳', 'LAUKUMS': '🛝', 'TUALETE': '🚻',
+      'VIRTUVE': '🍳', 'ISTABA': '🛋️', 'GUĻAMISTABA': '🛏️', 'VANNASISTABA': '🛁',
+      'DURVIS': '🚪', 'LOGS': '🪟', 'DĪVĀNS': '🛋️', 'TV': '📺', 'TELEVIZORS': '📺',
+      'LEDUSSKAPIS': '🧊', 'PLĪTS': '🍳', 'DUŠA': '🚿', 'VANNA': '🛁', 'SPOGULIS': '🪞',
+      'ZIEPES': '🧼', 'ŠAMPŪNS': '🧴', 'ZOBU BIRSTE': '🪥', 'ZOBU PASTA': '🪥', 'DVIELIS': '🧺',
+      'KINO': '🎬', 'TEĀTRIS': '🎭', 'MUZEJS': '🏛️', 'BIBLIOTĒKA': '📚', 'BASEINS': '🏊',
+      'ZOOLOĢISKAIS DĀRZS': '🦁', 'CIRKS': '🎪', 'KONCERTS': '🎵', 'NAUDA': '💶', 'EURO': '💶',
+      'PIRKT': '🛍️', 'MAKSĀT': '💳', 'GROZS': '🧺', 'RATIŅI': '🛒', 'BIĻETE': '🎟️',
+      'DZIMŠANAS DIENA': '🎂', 'ZIEMASSVĒTKI': '🎄', 'LIELDIENAS': '🥚', 'JĀŅI': '🔥',
+      'IZLAIDUMS': '🎓', 'EKSKURSIJA': '🚌', 'PICNIKS': '🧺', 'CEĻOJUMS': '✈️',
+      'LATVIEŠU VALODA': '📚', 'LASĪŠANA': '📖', 'RAKSTĪŠANA': '✍️', 'LITERATŪRA': '📕',
+      'MATEMĀTIKA': '🔢', 'RĒĶINĀŠANA': '🧮', 'GEOMETRIJA': '📐', 'SPORTS': '⚽',
+      'SPORTS UN VESELĪBA': '🏃', 'VESELĪBA': '❤️', 'PELDĒŠANA': '🏊', 'DEJA': '🕺',
+      'LOGOPĒDIJA': '🗣️', 'KOMUNIKĀCIJA': '🗨️', 'DIZAINS': '🛠️', 'MĀJTURĪBA': '🧵',
+      'GATAVOŠANA': '🍳', 'DARBMĀCĪBA': '🔨', 'MĀKSLA': '🎨', 'ZĪMĒŠANA': '🖍️', 'MŪZIKA': '🎵',
+      'DZIEDĀŠANA': '🎤', 'DABASZINĪBAS': '🌿', 'BIOLOĢIJA': '🔬', 'ĢEOGRĀFIJA': '🌍',
+      'ĶĪMIJA': '🧪', 'FIZIKA': '🧲', 'VĒSTURE': '⏳', 'ANGĻU VALODA': '🇬🇧', 'DATORIKA': '💻',
+      'ROBOTIKA': '🤖', 'SENSORIKA': '✨', 'ERGOTERAPIJA': '✋', 'FIZIOTERAPIJA': '🧘',
+      'ES': '🙋', 'TU': '👉', 'MAN': '🙋', 'GRIBU': '🤲', 'NEGRIBU': '🙅', 'ĒST': '🍽️', 'DZERT': '🥤',
+      'GALVA': '🤕', 'ACIS': '👀', 'ACS': '👁️', 'DEGUNS': '👃', 'MUTE': '👄', 'AUSIS': '👂',
+      'ZOBS': '🦷', 'ZOBI': '🦷', 'ROKA': '💪', 'PLAUKSTA': '✋', 'PLAUKSTAS': '🖐️',
+      'KĀJA': '🦵', 'PĒDA': '🦶', 'PĒDAS': '🦶', 'SIRDS': '❤️', 'MATI': '💇', 'MUGURA': '🧍', 'VĒDERS': '🤢',
+      'SARKANS': '🔴', 'ZILS': '🔵', 'ZAĻŠ': '🟢', 'DZELTENS': '🟡', 'MELNS': '⚫',
+      'BALTS': '⚪', 'ORANŽS': '🟠', 'VIOLETS': '🟣', 'BRŪNS': '🟤', 'ROZĀ': '🩷', 'PELĒKS': '🩶',
+      'SKRIET': '🏃', 'LĒKT': '🤸', 'SĒDĒT': '🪑', 'STĀVĒT': '🧍', 'GULĒT': '🛏️',
+      'MAZGĀT': '🧼', 'ĢĒRBTIES': '👕', 'GRIEZT': '✂️', 'LĪMĒT': '🧴', 'RAKSTĪT': '✍️',
+      'LASĪT': '📖', 'KLAUSĪTIES': '👂', 'SKATĪTIES': '👀', 'RUNĀT': '🗣️', 'RAUDĀT': '😢',
+      'SMIETIES': '😄', 'PALĪDZĒT': '🆘', 'DOT': '🤲', 'ŅEMT': '✊', 'ATVĒRT': '📂',
+      'AIZVĒRT': '📁', 'GAIDĪT': '⏳', 'MEKLĒT': '🔎', 'ATRAST': '✨', 'SPĒLĒT': '🎲',
+      'MĪLU': '❤️', 'PATĪK': '👍', 'LABI': '👍', 'SLIKTI': '👎', 'LIELS': '🔼', 'MAZS': '🔽',
+      'KARSTS': '🥵', 'AUKSTS': '🥶', 'PRIECĪGS': '😊', 'BĒDĪGS': '😢', 'DUSMĪGS': '😠',
+      'NOGURIS': '😴', 'DZIESMA': '🎶', 'FILMA': '🎬', 'SVĒTKI': '🎉', 'DĀVANA': '🎁',
+      'BALONS': '🎈', 'SVEIKI': '👋', 'PALDIES': '🙏', 'LŪDZU': '🤲', 'JĀ': '✅', 'NĒ': '❌',
+      'KUR': '📍', 'KAD': '⏰', 'KĀPĒC': '❓', 'UN': '➕', 'VAI': '🔀', 'BET': '↩️', 'JA': '🔀',
+      'ESMU': '🙋', 'ESI': '👉', 'IR': '💬', 'BIJU': '⬅️', 'BIJI': '⬅️', 'BIJA': '⬅️',
+      'BŪŠU': '➡️', 'BŪSI': '➡️', 'BŪS': '➡️', 'ESAM': '👥', 'ESAT': '👥',
+      'MANS': '🙋', 'MANA': '🙋', 'MANI': '🙋', 'MANIEM': '🙋',
+      'TEV': '👉', 'TAVS': '👉', 'TAVA': '👉', 'MUMS': '👥', 'MŪSU': '👥', 'VIŅŠ': '👨', 'VIŅA': '👩'
+    };
+
+    function createDefaultProfile(name = 'KOPĪGAIS PROFILS') {
+      return {
+        id: 'prof_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name, photo: '',
+        coreWords: structuredClone(DEFAULT_CORE_WORDS),
+        categories: structuredClone(DEFAULT_CATEGORIES),
+        words: structuredClone(DEFAULT_WORDS),
+        hiddenIds: [],
+        settings: { cols: 3, tileSize: 'md', tapMode: 1, debounceSec: 0.4, geminiApiKey: '', syncUrl: '', grammarOnSpeak: true },
+        nowNext: { now: { label: 'MĀCĪBĀS', emoji: '📖', image: '' }, next: { label: 'SPĒLE', emoji: '🎲', image: '' } },
+        choices: { question: 'KO TU GRIBI?', items: [{ label: 'ŪDENS', emoji: '💧' }, { label: 'SULA', emoji: '🧃' }] }
+      };
+    }
+
+    let db = null;
+    let appData = { activeProfileId: null, profiles: [] };
+    let sentence = [];
+    let currentView = 'pictures';
+    let currentCategoryId = null;
+    let isTeacherMode = false;
+    let editingWordId = null;
+    let editingCatId = null;
+    let pendingDelete = null;
+    let selectedPainIntensity = 'SĀP';
+    let showWriteSymbols = true;
+    let holdTimer = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(STORE_NAME)) idb.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAppData() {
+      try {
+        db = await openDB();
+        const saved = await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(RECORD_KEY);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+        if (saved?.profiles?.length) {
+          appData = saved;
+          appData.profiles.forEach(p => {
+            if (!Array.isArray(p.categories) || p.categories.length < DEFAULT_CATEGORIES.length) {
+              const existingIds = new Set((p.categories || []).map(c => c.id));
+              DEFAULT_CATEGORIES.forEach(dc => { if (!existingIds.has(dc.id)) p.categories.push(structuredClone(dc)); });
+            }
+            if (!Array.isArray(p.words) || p.words.length < DEFAULT_WORDS.length) {
+              const existingIds = new Set((p.words || []).map(w => w.id));
+              DEFAULT_WORDS.forEach(dw => { if (!existingIds.has(dw.id)) p.words.push(structuredClone(dw)); });
+            }
+          });
+          return;
+        }
+      } catch (e) {}
+      const p = createDefaultProfile('KOPĪGAIS PROFILS');
+      appData = { activeProfileId: p.id, profiles: [p] };
+      await saveAppData();
+    }
+
+    async function saveAppData() {
+      if (!db) return;
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(appData, RECORD_KEY);
+    }
+
+    function getProfile() {
+      return appData.profiles.find(x => x.id === appData.activeProfileId) || appData.profiles[0];
+    }
+
+    function showToast(msg, ms = 2800) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), ms);
+    }
+
+    function speakText(text) {
+      if (!text || !text.trim() || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'lv-LV';
+      window.speechSynthesis.speak(u);
+    }
+
+    function getFkClass(type) {
+      return { pronoun: 'fk-pronoun', verb: 'fk-verb', noun: 'fk-noun', adj: 'fk-adj', social: 'fk-social' }[type] || 'fk-folder';
+    }
+
+    function renderSentenceBar() {
+      const wrap = document.getElementById('sentenceItems');
+      const ph = document.getElementById('sentencePlaceholder');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      if (ph) ph.classList.toggle('hidden', sentence.length > 0);
+      sentence.forEach((w, idx) => {
+        const chip = document.createElement('div');
+        chip.className = `sentence-chip ${getFkClass(w.type)}`;
+        chip.innerHTML = `<span class="chip-emoji">${w.emoji || ''}</span><span class="chip-text">${w.label}</span><button type="button" class="chip-del">✕</button>`;
+        chip.querySelector('.chip-del').onclick = (e) => { e.stopPropagation(); sentence.splice(idx, 1); renderSentenceBar(); };
+        chip.onclick = () => speakText(w.label);
+        wrap.appendChild(chip);
+      });
+    }
+
+    function renderCoreWords() {
+      const c = document.getElementById('coreWordsContainer');
+      if (!c) return;
+      c.innerHTML = '';
+      getProfile().coreWords.forEach(w => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tile core-tile aac-btn ${getFkClass(w.type)}`;
+        btn.innerHTML = `<span class="emoji">${w.emoji}</span><span class="label">${w.label}</span>`;
+        btn.onclick = () => { sentence.push({ ...w }); renderSentenceBar(); speakText(w.label); };
+        c.appendChild(btn);
+      });
+    }
+
+    function renderMainView() {
+      const p = getProfile();
+      const grid = document.getElementById('mainGrid');
+      if (!grid) return;
+      grid.className = `grid cols-${p.settings.cols || 3}`;
+      grid.innerHTML = '';
+      const backBtn = document.getElementById('btnBackCategories');
+      const title = document.getElementById('activeSectionTitle');
+
+      if (!currentCategoryId) {
+        if (backBtn) backBtn.classList.add('hidden');
+        if (title) title.textContent = '📂 KATEGORIJAS';
+        p.categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile aac-btn fk-folder';
+          btn.innerHTML = `<span class="emoji">${cat.emoji}</span><span class="label">${cat.label}</span>`;
+          if (isTeacherMode) {
+            const top = document.createElement('div');
+            top.className = 'edit-overlay';
+            top.innerHTML = `<button type="button" class="edit-mini" title="REDIĢĒT">✏️</button><button type="button" class="edit-mini" title="DZĒST">🗑️</button>`;
+            const [editB, delB] = top.children;
+            editB.onclick = (e) => { e.stopPropagation(); openCatModal(cat); };
+            delB.onclick = (e) => { e.stopPropagation(); requestDelete({ kind: 'cat', id: cat.id, label: cat.label }); };
+            btn.appendChild(top);
+          }
+          btn.onclick = () => { currentCategoryId = cat.id; renderMainView(); };
+          grid.appendChild(btn);
+        });
+      } else {
+        if (backBtn) backBtn.classList.remove('hidden');
+        const cat = p.categories.find(c => c.id === currentCategoryId);
+        if (title) title.textContent = cat ? `${cat.emoji} ${cat.label}` : 'KATEGORIJA';
+        p.words.filter(w => w.category === currentCategoryId).forEach(w => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tile aac-btn ${getFkClass(w.type)}`;
+          btn.innerHTML = `<span class="emoji">${w.emoji}</span><span class="label">${w.label}</span>`;
+          if (isTeacherMode) {
+            const top = document.createElement('div');
+            top.className = 'edit-overlay';
+            top.innerHTML = `<button type="button" class="edit-mini" title="REDIĢĒT">✏️</button><button type="button" class="edit-mini" title="DZĒST">🗑️</button>`;
+            const [editB, delB] = top.children;
+            editB.onclick = (e) => { e.stopPropagation(); openWordModal(w); };
+            delB.onclick = (e) => { e.stopPropagation(); requestDelete({ kind: 'word', id: w.id, label: w.label }); };
+            btn.appendChild(top);
+          }
+          btn.onclick = () => { sentence.push({ ...w }); renderSentenceBar(); speakText(w.label); };
+          grid.appendChild(btn);
+        });
+      }
+    }
+
+    function switchView(view) {
+      currentView = view;
+      ['pictures', 'favorites', 'school', 'nowNext', 'choices', 'write'].forEach(v => {
+        const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+        if (el) el.classList.toggle('hidden', v !== view);
+        const tab = document.getElementById('tab' + v.charAt(0).toUpperCase() + v.slice(1));
+        if (tab) tab.classList.toggle('active', v === view);
+      });
+      const isWrite = view === 'write';
+      document.getElementById('topHeader')?.classList.toggle('hidden', isWrite);
+      document.getElementById('leftSidebar')?.classList.toggle('hidden', isWrite);
+      if (view === 'nowNext') {
+        const nn = getProfile().nowNext;
+        const cNow = document.getElementById('cardNow');
+        const cNext = document.getElementById('cardNext');
+        if (cNow) cNow.innerHTML = `<div class="nn-badge">TAGAD</div><div class="nn-visual">${nn.now.emoji}</div><div class="nn-label">${nn.now.label}</div>`;
+        if (cNext) cNext.innerHTML = `<div class="nn-badge">PĒC TAM</div><div class="nn-visual">${nn.next.emoji}</div><div class="nn-label">${nn.next.label}</div>`;
+      } else if (view === 'choices') {
+        const ch = getProfile().choices;
+        const qEl = document.getElementById('choicesQuestion');
+        if (qEl) qEl.textContent = ch.question;
+        const g = document.getElementById('choicesGrid');
+        if (!g) return;
+        g.innerHTML = '';
+        ch.items.forEach(it => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-card aac-btn';
+          b.innerHTML = `<span class="emoji">${it.emoji}</span><span class="label">${it.label}</span>`;
+          b.onclick = () => { sentence.push({ label: it.label, emoji: it.emoji, type: 'noun' }); renderSentenceBar(); speakText(it.label); };
+          g.appendChild(b);
+        });
+      } else if (view === 'favorites') {
+        const g = document.getElementById('favoritesGrid');
+        if (!g) return;
+        g.innerHTML = '';
+        getProfile().words.filter(w => w.fav).forEach(w => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `tile aac-btn ${getFkClass(w.type)}`;
+          b.innerHTML = `<span class="emoji">${w.emoji}</span><span class="label">${w.label}</span>`;
+          b.onclick = () => { sentence.push({ ...w }); renderSentenceBar(); speakText(w.label); };
+          g.appendChild(b);
+        });
+      } else if (view === 'school') {
+        const g = document.getElementById('schoolGrid');
+        if (!g) return;
+        g.innerHTML = '';
+        getProfile().words.filter(w => w.category === 'skola').forEach(w => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `tile aac-btn ${getFkClass(w.type)}`;
+          b.innerHTML = `<span class="emoji">${w.emoji}</span><span class="label">${w.label}</span>`;
+          b.onclick = () => { sentence.push({ ...w }); renderSentenceBar(); speakText(w.label); };
+          g.appendChild(b);
+        });
+      } else {
+        renderMainView();
+      }
+    }
+
+    function findSymbolForWord(rawWord) {
+      const clean = rawWord.toLocaleUpperCase('lv').replace(/[.?!,;:"'()]/g, '').trim();
+      if (!clean) return null;
+      if (SYMBOL_DICTIONARY[clean]) return { emoji: SYMBOL_DICTIONARY[clean], label: clean };
+      if (clean.length >= 4) {
+        const endings = ['ĀM', 'ĒM', 'ĪM', 'OS', 'US', 'AM', 'EM', 'IM', 'AI', 'EI', 'OI', 'UI', 'A', 'E', 'I', 'U', 'Ī', 'S', 'Š'];
+        const stems = new Set([clean]);
+        for (const end of endings) {
+          if (clean.endsWith(end) && clean.length - end.length >= 3) stems.add(clean.slice(0, -end.length));
+        }
+        const keys = Object.keys(SYMBOL_DICTIONARY);
+        for (const stem of stems) {
+          if (SYMBOL_DICTIONARY[stem]) return { emoji: SYMBOL_DICTIONARY[stem], label: clean };
+          const hit = keys.find(k =>
+            k.length >= 4 &&
+            (k.startsWith(stem) || stem.startsWith(k)) &&
+            Math.abs(k.length - stem.length) <= 2
+          );
+          if (hit) return { emoji: SYMBOL_DICTIONARY[hit], label: clean };
+        }
+      }
+      return { emoji: '', label: clean };
+    }
+
+    function renderWriteSymbols() {
+      const strip = document.getElementById('writeSymbolPreview');
+      if (!showWriteSymbols) { strip.classList.add('hidden'); return; }
+      strip.classList.remove('hidden');
+      const rawText = document.getElementById('typedInput').value;
+      strip.innerHTML = '';
+      if (!rawText.trim()) { strip.innerHTML = '<span class="sym-empty">RAKSTI VĀRDU, LAI PARĀDĪTOS SIMBOLS...</span>'; return; }
+
+      const endsWithDelimiter = /[\s.?!,;:\n]$/.test(rawText);
+      const parts = rawText.split(/\s+/).filter(Boolean);
+      const completedCount = endsWithDelimiter ? parts.length : Math.max(0, parts.length - 1);
+
+      parts.slice(0, completedCount).forEach(tok => {
+        const m = findSymbolForWord(tok);
+        if (!m) return;
+        const chip = document.createElement('div');
+        chip.className = 'sym-chip';
+        chip.innerHTML = `${m.emoji ? `<span class="sym-ico">${m.emoji}</span>` : ''}<span class="sym-lbl">${m.label}</span>`;
+        strip.appendChild(chip);
+      });
+
+      if (!strip.children.length) {
+        strip.innerHTML = '<span class="sym-empty">PABEIDZ VĀRDU (AR ATSTARPI VAI PIETURZĪMI), LAI PARĀDĪTOS SIMBOLS...</span>';
+      }
+    }
+
+    function buildKeyboard() {
+      const kb = document.getElementById('lvKeyboard');
+      const input = document.getElementById('typedInput');
+      if (!kb || !input) return;
+      kb.innerHTML = '';
+      const insert = (val) => {
+        const s = input.selectionStart ?? input.value.length;
+        const e = input.selectionEnd ?? input.value.length;
+        input.setRangeText(val, s, e, 'end');
+        input.focus();
+        renderWriteSymbols();
+      };
+      [...'AĀBCČDEĒFGĢHIĪJKĶLĻMNŅOPRŖSŠTUŪVZŽ'].forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'kb-key aac-btn'; btn.textContent = ch;
+        btn.onclick = () => insert(ch); kb.appendChild(btn);
+      });
+      const space = document.createElement('button');
+      space.type = 'button'; space.className = 'kb-key wide aac-btn'; space.textContent = 'ATSTARPE';
+      space.onclick = () => insert(' '); kb.appendChild(space);
+      ['.', '?', '!', ','].forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'kb-key punct aac-btn'; btn.textContent = p;
+        btn.onclick = () => insert(p); kb.appendChild(btn);
+      });
+    }
+
+    function renderProfilesList() {
+      const list = document.getElementById('profilesList');
+      list.innerHTML = '';
+      appData.profiles.forEach(p => {
+        const active = p.id === appData.activeProfileId;
+        const row = document.createElement('div');
+        row.className = 'profile-row' + (active ? ' active' : '');
+        row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;';
+        row.innerHTML = `<div class="profile-avatar">👤</div><div style="flex:1;"><strong>${p.name}</strong></div>`;
+        if (!active) {
+          const b = document.createElement('button');
+          b.className = 'btn-primary';
+          b.textContent = 'IZVĒLĒTIES';
+          b.onclick = () => {
+            appData.activeProfileId = p.id;
+            saveAppData();
+            renderProfilesList();
+            renderAll();
+          };
+          row.appendChild(b);
+        }
+        list.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      const p = getProfile();
+      const badgeName = document.getElementById('badgeName');
+      if (badgeName) badgeName.textContent = p.name;
+      renderCoreWords();
+      renderSentenceBar();
+      renderMainView();
+      const banner = document.getElementById('teacherBanner');
+      if (banner) banner.classList.toggle('hidden', !isTeacherMode);
+    }
+
+    async function fixGrammarText(text, apiKey) {
+      const delays = [1000, 2000, 4000];
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const payload = {
+        systemInstruction: {
+          parts: [{
+            text: 'Pārveido lietotāja ievadīto tekstu gramatiski pareizā, dabiskā latviešu valodas teikumā, saglabājot sākotnējo domu. Atgriez TIKAI pārveidoto teikumu bez paskaidrojumiem un pēdiņām.'
+          }]
+        },
+        contents: [{ parts: [{ text }] }]
+      };
+
+      let res = null;
+      for (let attempt = 0; attempt < delays.length; attempt++) {
+        res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.status !== 429 && res.status < 500) break;
+        if (attempt < delays.length - 1) {
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      if (!res || !res.ok) throw new Error('API pieprasījums neizdevās.');
+      const data = await res.json();
+      const fixed = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!fixed) throw new Error('Nav saņemts rezultāts.');
+      return fixed;
+    }
+
+    function renderSymbolPickerGrid(gridId, query = '', onSelect) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      const q = query.toLocaleUpperCase('lv').trim();
+      grid.innerHTML = '';
+      const entries = Object.entries(SYMBOL_DICTIONARY)
+        .filter(([k]) => !q || k.includes(q))
+        .slice(0, 80);
+      entries.forEach(([word, emoji]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn-secondary aac-btn';
+        b.style.cssText = 'display:flex;flex-direction:column;align-items:center;padding:6px 4px;font-size:10px;gap:2px;';
+        b.innerHTML = `<span style="font-size:24px;line-height:1;">${emoji}</span><span style="word-break:break-word;line-height:1.1;">${word}</span>`;
+        b.onclick = () => onSelect(word, emoji);
+        grid.appendChild(b);
+      });
+    }
+
+    function bindEvents() {
+      const bindClick = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.onclick = fn;
+      };
+
+      bindClick('btnPickSymbol', () => {
+        const box = document.getElementById('symbolPickerBox');
+        if (!box) return;
+        const opening = box.classList.toggle('hidden') === false;
+        if (opening) {
+          const inp = document.getElementById('symbolSearchInput');
+          if (inp) inp.value = '';
+          renderSymbolPickerGrid('symbolPickerGrid', '', (word, emoji) => {
+            const em = document.getElementById('wEmoji');
+            if (em) em.value = emoji;
+            const lbl = document.getElementById('wLabel');
+            if (lbl && !lbl.value.trim()) lbl.value = word;
+            box.classList.add('hidden');
+          });
+          if (inp) inp.focus();
+        }
+      });
+      document.getElementById('symbolSearchInput')?.addEventListener('input', (e) => {
+        renderSymbolPickerGrid('symbolPickerGrid', e.target.value, (word, emoji) => {
+          const em = document.getElementById('wEmoji');
+          if (em) em.value = emoji;
+          const lbl = document.getElementById('wLabel');
+          if (lbl && !lbl.value.trim()) lbl.value = word;
+          document.getElementById('symbolPickerBox')?.classList.add('hidden');
+        });
+      });
+
+      bindClick('btnPickCatSymbol', () => {
+        const box = document.getElementById('catSymbolPickerBox');
+        if (!box) return;
+        const opening = box.classList.toggle('hidden') === false;
+        if (opening) {
+          const inp = document.getElementById('catSymbolSearchInput');
+          if (inp) inp.value = '';
+          renderSymbolPickerGrid('catSymbolPickerGrid', '', (word, emoji) => {
+            const em = document.getElementById('cEmoji');
+            if (em) em.value = emoji;
+            const lbl = document.getElementById('cLabel');
+            if (lbl && !lbl.value.trim()) lbl.value = word;
+            box.classList.add('hidden');
+          });
+          if (inp) inp.focus();
+        }
+      });
+      document.getElementById('catSymbolSearchInput')?.addEventListener('input', (e) => {
+        renderSymbolPickerGrid('catSymbolPickerGrid', e.target.value, (word, emoji) => {
+          const em = document.getElementById('cEmoji');
+          if (em) em.value = emoji;
+          const lbl = document.getElementById('cLabel');
+          if (lbl && !lbl.value.trim()) lbl.value = word;
+          document.getElementById('catSymbolPickerBox')?.classList.add('hidden');
+        });
+      });
+
+      let nnTarget = 'now';
+      const openNNPicker = (target) => {
+        nnTarget = target;
+        const box = document.getElementById('nnSymbolPickerBox');
+        if (box) box.classList.remove('hidden');
+        const inp = document.getElementById('nnSymbolSearchInput');
+        if (inp) inp.value = '';
+        renderSymbolPickerGrid('nnSymbolPickerGrid', '', (word, emoji) => {
+          if (nnTarget === 'now') {
+            const em = document.getElementById('nnNowEmoji');
+            const lbl = document.getElementById('nnNowLabel');
+            if (em) em.value = emoji;
+            if (lbl && !lbl.value.trim()) lbl.value = word;
+          } else {
+            const em = document.getElementById('nnNextEmoji');
+            const lbl = document.getElementById('nnNextLabel');
+            if (em) em.value = emoji;
+            if (lbl && !lbl.value.trim()) lbl.value = word;
+          }
+          if (box) box.classList.add('hidden');
+        });
+        if (inp) inp.focus();
+      };
+      document.getElementById('btnPickNNNow')?.addEventListener('click', () => openNNPicker('now'));
+      document.getElementById('btnPickNNNext')?.addEventListener('click', () => openNNPicker('next'));
+      document.getElementById('nnSymbolSearchInput')?.addEventListener('input', (e) => {
+        renderSymbolPickerGrid('nnSymbolPickerGrid', e.target.value, (word, emoji) => {
+          if (nnTarget === 'now') {
+            const em = document.getElementById('nnNowEmoji');
+            const lbl = document.getElementById('nnNowLabel');
+            if (em) em.value = emoji;
+            if (lbl && !lbl.value.trim()) lbl.value = word;
+          } else {
+            const em = document.getElementById('nnNextEmoji');
+            const lbl = document.getElementById('nnNextLabel');
+            if (em) em.value = emoji;
+            if (lbl && !lbl.value.trim()) lbl.value = word;
+          }
+          document.getElementById('nnSymbolPickerBox')?.classList.add('hidden');
+        });
+      });
+
+      const requestDelete = (item) => {
+        pendingDelete = item;
+        const p = getProfile();
+        if (item.kind === 'word') {
+          p.words = p.words.filter(w => w.id !== item.id);
+          saveAppData();
+          renderAll();
+          if (currentView === 'favorites') switchView('favorites');
+          if (currentView === 'school') switchView('school');
+          showToast(`IZDZĒSTS VĀRDS: ${item.label}`);
+        } else if (item.kind === 'cat') {
+          p.categories = p.categories.filter(c => c.id !== item.id);
+          p.words = p.words.filter(w => w.category !== item.id);
+          if (currentCategoryId === item.id) currentCategoryId = null;
+          saveAppData();
+          renderAll();
+          showToast(`IZDZĒSTA KATEGORIJA: ${item.label}`);
+        }
+        pendingDelete = null;
+      };
+
+      const openWordModal = (word = null) => {
+        editingWordId = word ? word.id : null;
+        const p = getProfile();
+        const catSel = document.getElementById('wCategory');
+        if (catSel) {
+          catSel.innerHTML = '';
+          p.categories.forEach(cat => {
+            const opt = document.createElement('option');
+            opt.value = cat.id;
+            opt.textContent = cat.label;
+            if (currentCategoryId && cat.id === currentCategoryId) opt.selected = true;
+            catSel.appendChild(opt);
+          });
+        }
+        const title = document.getElementById('wordModalTitle');
+        if (title) title.textContent = word ? '✏️ REDIĢĒT VĀRDU' : '➕ PIEVIENOT JAUNU VĀRDU';
+        const lbl = document.getElementById('wLabel');
+        if (lbl) lbl.value = word ? word.label : '';
+        const em = document.getElementById('wEmoji');
+        if (em) em.value = word ? (word.emoji || '⭐') : '⭐';
+        const tp = document.getElementById('wType');
+        if (tp) tp.value = word ? (word.type || 'noun') : 'noun';
+        const fav = document.getElementById('wFav');
+        if (fav) fav.checked = word ? !!word.fav : false;
+        if (catSel && word?.category) catSel.value = word.category;
+        document.getElementById('symbolPickerBox')?.classList.add('hidden');
+        document.getElementById('wordModal')?.classList.remove('hidden');
+      };
+
+      const openCatModal = (cat = null) => {
+        editingCatId = cat ? cat.id : null;
+        const title = document.getElementById('catModalTitle');
+        if (title) title.textContent = cat ? '✏️ REDIĢĒT KATEGORIJU' : '📁 JAUNA KATEGORIJA';
+        const lbl = document.getElementById('cLabel');
+        if (lbl) lbl.value = cat ? cat.label : '';
+        const em = document.getElementById('cEmoji');
+        if (em) em.value = cat ? (cat.emoji || '📁') : '📁';
+        document.getElementById('catSymbolPickerBox')?.classList.add('hidden');
+        document.getElementById('catModal')?.classList.remove('hidden');
+      };
+
+      bindClick('btnOpenAddWord', () => openWordModal(null));
+      bindClick('btnOpenAddCat', () => openCatModal(null));
+      bindClick('btnCloseWordModal', () => { editingWordId = null; document.getElementById('wordModal')?.classList.add('hidden'); });
+      bindClick('btnCloseCatModal', () => { editingCatId = null; document.getElementById('catModal')?.classList.add('hidden'); });
+
+      bindClick('btnSaveWord', () => {
+        const label = (document.getElementById('wLabel')?.value || '').trim().toLocaleUpperCase('lv');
+        if (!label) return showToast('IEVADI VĀRDU VAI FRĀZI.');
+        const category = document.getElementById('wCategory')?.value || 'ikdiena';
+        const type = document.getElementById('wType')?.value || 'noun';
+        const emoji = (document.getElementById('wEmoji')?.value || '⭐').trim() || '⭐';
+        const fav = !!document.getElementById('wFav')?.checked;
+        const p = getProfile();
+        if (editingWordId) {
+          const existing = p.words.find(w => w.id === editingWordId);
+          if (existing) {
+            existing.label = label;
+            existing.category = category;
+            existing.type = type;
+            existing.emoji = emoji;
+            existing.fav = fav;
+          }
+          showToast(`ATJAUNINĀTS VĀRDS: ${label}`);
+        } else {
+          p.words.push({
+            id: 'w_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            category, label, emoji, type, fav
+          });
+          showToast(`PIEVIENOTS VĀRDS: ${label}`);
+        }
+        editingWordId = null;
+        saveAppData();
+        document.getElementById('wordModal')?.classList.add('hidden');
+        renderAll();
+        if (currentView === 'favorites') switchView('favorites');
+        if (currentView === 'school') switchView('school');
+      });
+
+      bindClick('btnSaveCat', () => {
+        const label = (document.getElementById('cLabel')?.value || '').trim().toLocaleUpperCase('lv');
+        if (!label) return showToast('IEVADI KATEGORIJAS NOSAUKUMU.');
+        const emoji = (document.getElementById('cEmoji')?.value || '📁').trim() || '📁';
+        const p = getProfile();
+        if (editingCatId) {
+          const existing = p.categories.find(c => c.id === editingCatId);
+          if (existing) {
+            existing.label = label;
+            existing.emoji = emoji;
+          }
+          showToast(`ATJAUNINĀTA KATEGORIJA: ${label}`);
+        } else {
+          const id = 'cat_' + Date.now();
+          p.categories.push({ id, label, emoji });
+          showToast(`PIEVIENOTA KATEGORIJA: ${label}`);
+        }
+        editingCatId = null;
+        saveAppData();
+        document.getElementById('catModal')?.classList.add('hidden');
+        switchView('pictures');
+        renderAll();
+      });
+
+      bindClick('btnSwapNowNext', () => {
+        const nn = getProfile().nowNext;
+        const tmp = nn.now;
+        nn.now = nn.next;
+        nn.next = tmp;
+        saveAppData();
+        switchView('nowNext');
+      });
+      bindClick('btnEditNowNext', () => {
+        const nn = getProfile().nowNext;
+        const nLbl = document.getElementById('nnNowLabel');
+        const nEm = document.getElementById('nnNowEmoji');
+        const xLbl = document.getElementById('nnNextLabel');
+        const xEm = document.getElementById('nnNextEmoji');
+        if (nLbl) nLbl.value = nn.now.label || '';
+        if (nEm) nEm.value = nn.now.emoji || '📖';
+        if (xLbl) xLbl.value = nn.next.label || '';
+        if (xEm) xEm.value = nn.next.emoji || '🎲';
+        document.getElementById('nnSymbolPickerBox')?.classList.add('hidden');
+        document.getElementById('nowNextModal')?.classList.remove('hidden');
+      });
+      bindClick('btnCloseNN', () => document.getElementById('nowNextModal')?.classList.add('hidden'));
+      bindClick('btnSaveNN', () => {
+        const nn = getProfile().nowNext;
+        nn.now.label = (document.getElementById('nnNowLabel')?.value || 'TAGAD').trim().toLocaleUpperCase('lv');
+        nn.now.emoji = (document.getElementById('nnNowEmoji')?.value || '📖').trim();
+        nn.next.label = (document.getElementById('nnNextLabel')?.value || 'PĒC TAM').trim().toLocaleUpperCase('lv');
+        nn.next.emoji = (document.getElementById('nnNextEmoji')?.value || '🎲').trim();
+        saveAppData();
+        document.getElementById('nowNextModal')?.classList.add('hidden');
+        switchView('nowNext');
+        showToast('SAGLABĀTS TAGAD – PĒC TAM.');
+      });
+
+      let draftChoices = [];
+      const renderDraftChoices = () => {
+        const list = document.getElementById('choicesEditList');
+        if (!list) return;
+        list.innerHTML = '';
+        draftChoices.forEach((it, idx) => {
+          const r = document.createElement('div');
+          r.style.cssText = 'display:flex;gap:6px;align-items:center;';
+          r.innerHTML =
+            `<input type="text" value="${it.emoji || '⭐'}" style="width:58px;text-align:center;padding:8px;border:2px solid var(--line);border-radius:10px;"/>` +
+            `<input type="text" value="${it.label || ''}" style="flex:1;padding:8px;border:2px solid var(--line);border-radius:10px;font-weight:700;"/>` +
+            `<button type="button" class="btn-danger" style="padding:8px 10px;">✕</button>`;
+          const [emIn, lblIn, delBtn] = r.children;
+          emIn.oninput = () => { it.emoji = emIn.value; };
+          lblIn.oninput = () => { it.label = lblIn.value; };
+          delBtn.onclick = () => { draftChoices.splice(idx, 1); renderDraftChoices(); };
+          list.appendChild(r);
+        });
+      };
+      bindClick('btnEditChoices', () => {
+        const ch = getProfile().choices;
+        const qIn = document.getElementById('choicesQInput');
+        if (qIn) qIn.value = ch.question || 'KO TU GRIBI?';
+        draftChoices = structuredClone(ch.items || []);
+        renderDraftChoices();
+        document.getElementById('choicesModal')?.classList.remove('hidden');
+      });
+      bindClick('btnAddChoiceRow', () => {
+        draftChoices.push({ label: 'JAUNA IZVĒLE', emoji: '⭐' });
+        renderDraftChoices();
+      });
+      bindClick('btnCloseChoicesModal', () => document.getElementById('choicesModal')?.classList.add('hidden'));
+      bindClick('btnSaveChoices', () => {
+        const ch = getProfile().choices;
+        ch.question = (document.getElementById('choicesQInput')?.value || 'KO TU GRIBI?').trim().toLocaleUpperCase('lv');
+        ch.items = draftChoices.map(x => ({
+          label: (x.label || '').trim().toLocaleUpperCase('lv') || 'IZVĒLE',
+          emoji: (x.emoji || '⭐').trim() || '⭐'
+        }));
+        saveAppData();
+        document.getElementById('choicesModal')?.classList.add('hidden');
+        switchView('choices');
+        showToast('IZVĒLES SAGLABĀTAS.');
+      });
+
+      bindClick('btnSpeak', async () => {
+        if (!sentence.length) return;
+        const rawText = sentence.map(w => w.label).join(' ').replace(/\s+([.?!,])/g, '$1').trim();
+        const settings = getProfile().settings || {};
+        const apiKey = (settings.geminiApiKey || '').trim();
+        const shouldFix = settings.grammarOnSpeak !== false && !!apiKey;
+
+        if (!shouldFix) {
+          speakText(rawText);
+          return;
+        }
+
+        const btn = document.getElementById('btnSpeak');
+        const oldHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="ico">⏳</span><span>LABO...</span>';
+        try {
+          const fixed = await fixGrammarText(rawText, apiKey);
+          speakText(fixed);
+          showToast(`🗣️ ${fixed.toLocaleUpperCase('lv')}`);
+        } catch (err) {
+          speakText(rawText);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = oldHtml;
+        }
+      });
+      bindClick('btnDeleteLast', () => { sentence.pop(); renderSentenceBar(); });
+      bindClick('btnClearAll', () => { sentence = []; renderSentenceBar(); });
+      bindClick('btnSaveFav', () => {
+        if (!sentence.length) return showToast('VISPIRMS IZVEIDO TEIKUMU.');
+        const txt = sentence.map(w => w.label).join(' ');
+        getProfile().words.push({ id: 'fav_' + Date.now(), category: 'ikdiena', label: txt, emoji: '⭐', type: 'social', fav: true });
+        saveAppData();
+        showToast('SAGLABĀTS MĪĻĀKAJĀS FRĀZĒS!');
+      });
+      document.querySelectorAll('[data-punct]').forEach(b => b.onclick = () => { sentence.push({ label: b.dataset.punct, type: 'social' }); renderSentenceBar(); });
+
+      bindClick('btnGlobalHome', () => { currentCategoryId = null; switchView('pictures'); });
+      bindClick('btnBackCategories', () => { currentCategoryId = null; renderMainView(); });
+      bindClick('tabPictures', () => switchView('pictures'));
+      bindClick('tabFavorites', () => switchView('favorites'));
+      bindClick('tabSchool', () => switchView('school'));
+      bindClick('tabNowNext', () => switchView('nowNext'));
+      bindClick('tabChoices', () => switchView('choices'));
+      bindClick('tabWrite', () => switchView('write'));
+
+      buildKeyboard();
+      document.getElementById('typedInput')?.addEventListener('input', renderWriteSymbols);
+      bindClick('btnToggleWriteSymbols', () => {
+        showWriteSymbols = !showWriteSymbols;
+        const btn = document.getElementById('btnToggleWriteSymbols');
+        if (btn) btn.textContent = showWriteSymbols ? '🖼️ SIMBOLI: IESLĒGTI' : '🖼️ SIMBOLI: IZSLĒGTI';
+        renderWriteSymbols();
+      });
+      bindClick('btnSpeakTyped', () => speakText(document.getElementById('typedInput')?.value || ''));
+      bindClick('btnDeleteTyped', () => {
+        const inp = document.getElementById('typedInput');
+        if (!inp) return;
+        inp.value = inp.value.slice(0, -1);
+        renderWriteSymbols();
+      });
+      bindClick('btnClearTyped', () => {
+        const inp = document.getElementById('typedInput');
+        if (inp) inp.value = '';
+        renderWriteSymbols();
+      });
+
+      bindClick('btnFixGrammarTyped', async () => {
+        const inp = document.getElementById('typedInput');
+        const text = (inp?.value || '').trim();
+        if (!text) return showToast('VISPIRMS UZRAKSTI TEIKUMU.');
+        const apiKey = (getProfile().settings?.geminiApiKey || '').trim();
+        if (!apiKey) return showToast('IEVIETO GEMINI API ATSLĒGU: SKOLOTĀJS → IESTATĪJUMI.');
+        const btn = document.getElementById('btnFixGrammarTyped');
+        if (!btn) return;
+        const oldHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="ico">⏳</span><span>LABO...</span>';
+        try {
+          const fixed = await fixGrammarText(text, apiKey);
+          inp.value = fixed.toLocaleUpperCase('lv');
+          renderWriteSymbols();
+          showToast('TEIKUMS PĀRVEIDOTS GRAMATISKI PAREIZI.');
+        } catch (err) {
+          showToast('NEIZDEVĀS PĀRVEIDOT (PĀRBAUDI ATSLĒGU VAI INTERNETU).');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = oldHtml;
+        }
+      });
+
+      bindClick('btnOpenSOS', () => document.getElementById('sosModal')?.classList.remove('hidden'));
+      const closeSosModal = () => {
+        document.getElementById('sosModal')?.classList.add('hidden');
+        currentCategoryId = null;
+        switchView('pictures');
+      };
+      bindClick('btnCloseSOS', () => document.getElementById('sosModal')?.classList.add('hidden'));
+      bindClick('btnDoneSOS', closeSosModal);
+      document.querySelectorAll('.intensity-btn[data-intensity]').forEach(btn => {
+        btn.onclick = () => {
+          selectedPainIntensity = btn.dataset.intensity;
+          document.querySelectorAll('.intensity-btn[data-intensity]').forEach(b => b.classList.toggle('active', b === btn));
+        };
+      });
+      bindClick('btnBodyFront', () => {
+        document.getElementById('bodySvgFront')?.classList.remove('hidden');
+        document.getElementById('bodySvgBack')?.classList.add('hidden');
+        const f = document.getElementById('btnBodyFront');
+        const b = document.getElementById('btnBodyBack');
+        if (f) f.className = 'btn-primary aac-btn';
+        if (b) b.className = 'btn-secondary aac-btn';
+      });
+      bindClick('btnBodyBack', () => {
+        document.getElementById('bodySvgBack')?.classList.remove('hidden');
+        document.getElementById('bodySvgFront')?.classList.add('hidden');
+        const f = document.getElementById('btnBodyFront');
+        const b = document.getElementById('btnBodyBack');
+        if (f) f.className = 'btn-secondary aac-btn';
+        if (b) b.className = 'btn-primary aac-btn';
+      });
+      document.querySelectorAll('[data-bodybtn], .body-part[data-part]').forEach(el => {
+        el.onclick = () => {
+          const part = el.dataset.bodybtn || el.dataset.part;
+          const phrase = `MAN ${selectedPainIntensity} ${part}.`;
+          sentence.push({ label: phrase, emoji: '🩹', type: 'adj' });
+          renderSentenceBar(); speakText(phrase);
+          showToast(`PIEVIENOTS: ${phrase}`);
+        };
+      });
+      document.querySelectorAll('[data-feeling]').forEach(el => {
+        el.onclick = () => {
+          const phrase = el.dataset.feeling;
+          sentence.push({ label: phrase, emoji: '🩺', type: 'adj' });
+          renderSentenceBar(); speakText(phrase);
+          showToast(`PIEVIENOTS: ${phrase}`);
+        };
+      });
+
+      const holdBtn = document.getElementById('btnHoldAdmin');
+      if (holdBtn) {
+        holdBtn.addEventListener('mousedown', () => {
+          if (isTeacherMode) { isTeacherMode = false; renderAll(); return; }
+          holdTimer = setTimeout(() => { isTeacherMode = true; renderAll(); showToast('🔒 SKOLOTĀJA REŽĪMS IESLĒGTS'); }, 1500);
+        });
+        ['mouseup', 'mouseleave'].forEach(ev => holdBtn.addEventListener(ev, () => clearTimeout(holdTimer)));
+      }
+      bindClick('btnExitTeacher', () => { isTeacherMode = false; renderAll(); });
+
+      bindClick('activeProfileBadge', () => { renderProfilesList(); document.getElementById('profilesModal')?.classList.remove('hidden'); });
+      bindClick('btnOpenProfiles', () => { renderProfilesList(); document.getElementById('profilesModal')?.classList.remove('hidden'); });
+      bindClick('btnCloseProfiles', () => document.getElementById('profilesModal')?.classList.add('hidden'));
+      bindClick('btnAddProfile', () => {
+        const inp = document.getElementById('newProfileName');
+        const name = (inp?.value || '').trim().toLocaleUpperCase('lv');
+        if (!name) return;
+        const p = createDefaultProfile(name);
+        appData.profiles.push(p); appData.activeProfileId = p.id;
+        if (inp) inp.value = '';
+        saveAppData(); renderProfilesList(); renderAll();
+      });
+
+      bindClick('btnOpenSettings', () => {
+        const s = getProfile().settings;
+        const apiEl = document.getElementById('setApiKey');
+        if (apiEl) apiEl.value = s.geminiApiKey || '';
+        const syncEl = document.getElementById('setSyncUrl');
+        if (syncEl) syncEl.value = s.syncUrl || '';
+        const colsEl = document.getElementById('setCols');
+        if (colsEl) colsEl.value = s.cols || 3;
+        const sizeEl = document.getElementById('setSize');
+        if (sizeEl) sizeEl.value = s.tileSize || 'md';
+        const tapEl = document.getElementById('setTapMode');
+        if (tapEl) tapEl.value = s.tapMode || 1;
+        const debEl = document.getElementById('setDebounce');
+        if (debEl) debEl.value = s.debounceSec ?? 0.4;
+        const debLbl = document.getElementById('debounceLbl');
+        if (debLbl) debLbl.textContent = `${s.debounceSec ?? 0.4} s`;
+        const grEl = document.getElementById('setGrammarSpeak');
+        if (grEl) grEl.checked = s.grammarOnSpeak !== false;
+        document.getElementById('settingsModal')?.classList.remove('hidden');
+      });
+      bindClick('btnCloudLoad', async () => {
+        const url = (document.getElementById('setSyncUrl')?.value || '').trim();
+        if (!url) return showToast('VISPIRMS IEVIETO GOOGLE APPS SCRIPT URL.');
+        try {
+          showToast('IELĀDĒ NO MĀKOŅA...');
+          const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'key=main');
+          const json = await res.json();
+          if (json?.ok && json?.data?.profiles?.length) {
+            appData = json.data;
+            getProfile().settings.syncUrl = url;
+            await saveAppData();
+            renderAll();
+            showToast('☁️ DATI IELĀDĒTI NO MĀKOŅA!');
+          } else {
+            showToast('MĀKONĪ VĒL NAV SAGLABĀTU DATU.');
+          }
+        } catch (err) {
+          showToast('NEIZDEVĀS IELĀDĒT (PĀRBAUDI URL VAI INTERNETU).');
+        }
+      });
+      bindClick('btnCloudSave', async () => {
+        const url = (document.getElementById('setSyncUrl')?.value || '').trim();
+        if (!url) return showToast('VISPIRMS IEVIETO GOOGLE APPS SCRIPT URL.');
+        try {
+          getProfile().settings.syncUrl = url;
+          await saveAppData();
+          showToast('SAGLABĀ MĀKONĪ...');
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ key: 'main', data: appData })
+          });
+          const json = await res.json();
+          if (json?.ok) {
+            showToast('☁️ DATI SAGLABĀTI MĀKONĪ!');
+          } else {
+            showToast('NEIZDEVĀS SAGLABĀT MĀKONĪ.');
+          }
+        } catch (err) {
+          showToast('NEIZDEVĀS SAGLABĀT (PĀRBAUDI URL VAI INTERNETU).');
+        }
+      });
+      document.getElementById('setDebounce')?.addEventListener('input', (e) => {
+        const lbl = document.getElementById('debounceLbl');
+        if (lbl) lbl.textContent = `${e.target.value} s`;
+      });
+      bindClick('btnCloseSettings', () => document.getElementById('settingsModal')?.classList.add('hidden'));
+      bindClick('btnSaveSettings', () => {
+        const s = getProfile().settings;
+        s.geminiApiKey = (document.getElementById('setApiKey')?.value || '').trim();
+        s.syncUrl = (document.getElementById('setSyncUrl')?.value || '').trim();
+        s.cols = parseInt(document.getElementById('setCols')?.value || '3', 10);
+        s.tileSize = document.getElementById('setSize')?.value || 'md';
+        s.tapMode = parseInt(document.getElementById('setTapMode')?.value || '1', 10);
+        s.debounceSec = parseFloat(document.getElementById('setDebounce')?.value || '0.4');
+        s.grammarOnSpeak = !!document.getElementById('setGrammarSpeak')?.checked;
+        saveAppData();
+        document.getElementById('settingsModal')?.classList.add('hidden');
+        renderAll();
+        showToast('IESTATĪJUMI SAGLABĀTI.');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadAppData();
+      bindEvents();
+      renderAll();
+    });
+  </script>
+<!-- Poga atgriešanai uz Mācību krātuvi -->
+<a href="platforma.html" style="
+    position: fixed;
+    bottom: 22px;
+    right: 18%;
+    z-index: 9999;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 3px solid #2563EB;
+    border-radius: 18px;
+    padding: 14px 26px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+">
+    🏠 Sākums
+</a>
+</body>
+</html>
