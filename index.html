@@ -8,6 +8,15 @@
 <script src="paligriki.js"></script>
 
 <style>
+@font-face {
+    font-family: 'SkolasCipari';
+    src: url('cipari.ttf');
+}
+@font-face {
+    font-family: 'SkolasCipariPunktoti';
+    src: url('cipari_punktoti.ttf');
+}
+
 :root { --bg: #F1F5F9; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --primary: #2563EB; --border: #CBD5E1; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; user-select: none; }
 body { background-color: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
@@ -349,9 +358,17 @@ function drawTraceTemplate(letter) {
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
 
+    const isDigit = /^[0-9]$/.test(letter);
+    const sampleEl = document.getElementById('traceCornerSample');
+    if (sampleEl) {
+        sampleEl.style.fontFamily = isDigit ? "'SkolasCipari', sans-serif" : "'Segoe UI', Arial, sans-serif";
+    }
+
     if (currentLevel === 1) {
-        ctx.fillStyle = '#CBD5E1';
-        ctx.font = 'bold 185px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = isDigit ? '#94A3B8' : '#CBD5E1';
+        ctx.font = isDigit
+            ? '185px "SkolasCipariPunktoti", "SkolasCipari", sans-serif'
+            : 'bold 185px "Segoe UI", Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(letter, c.width / 2 + 25, c.height / 2 + 12);
