@@ -570,6 +570,12 @@
     document.getElementById("end-icon-sit").innerHTML = pecsSvg("sit", 64);
     document.getElementById("end-icon-walk").innerHTML = pecsSvg("walk", 64);
     document.getElementById("end-icon-water").innerHTML = pecsSvg("water", 64);
+    function renderCategories() {
+      document.getElementById("categories").innerHTML = CATEGORIES.map(c => `
+        <button class="cat-btn ${c.id === activeCategory ? "active" : ""}" type="button" onclick="selectCategory('${c.id}')">
+          ${pecsSvg(c.icon, 28)}<span>${c.label}</span>
+        </button>`).join("");
+    }
     renderCategories();
     renderActivities();
   </script>
