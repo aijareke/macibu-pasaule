@@ -6,646 +6,196 @@
   <title>Miera brīdis</title>
   <style>
     :root {
-      --bg: #f6f4ee;
-      --surface: #ffffff;
-      --ink: #2c3531;
-      --muted: #5d6963;
-      --border: #e0dbd0;
-      --accent: #4f7d63;
-      --accent-soft: #e6efe9;
-      --bell: #c89d3c;
-      --bell-soft: #fbf4e2;
-      --shadow: 0 8px 24px rgba(44, 53, 49, 0.08);
+      --bg: #f6f4ee; --surface: #ffffff; --ink: #2c3531; --muted: #5d6963;
+      --border: #e0dbd0; --accent: #4f7d63; --accent-soft: #e6efe9;
+      --bell: #c89d3c; --bell-soft: #fbf4e2; --shadow: 0 8px 24px rgba(44, 53, 49, 0.08);
     }
-
     body.high-contrast {
-      --bg: #e9eee9;
-      --surface: #ffffff;
-      --ink: #121815;
-      --muted: #2c3832;
-      --border: #9eb0a5;
-      --accent: #26543d;
-      --accent-soft: #d1e3d8;
-      --bell: #8f6510;
-      --bell-soft: #f6e7c4;
+      --bg: #e9eee9; --surface: #ffffff; --ink: #121815; --muted: #2c3832;
+      --border: #9eb0a5; --accent: #26543d; --accent-soft: #d1e3d8;
+      --bell: #8f6510; --bell-soft: #f6e7c4;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.4s ease, color 0.3s ease;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); min-height: 100vh; overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent; transition: background 0.4s ease, color 0.3s ease;
     }
-
-    /* Zvaniņa pulss pa visu ekrānu */
     #bell-pulse {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 250;
-      opacity: 0;
+      position: fixed; inset: 0; pointer-events: none; z-index: 250; opacity: 0;
       background: radial-gradient(circle at center, rgba(200, 157, 60, 0.28) 0%, rgba(200, 157, 60, 0) 70%);
     }
     #bell-pulse.active { animation: bellPulse 2.6s ease-out forwards; }
-    @keyframes bellPulse {
-      0% { opacity: 0; transform: scale(0.95); }
-      25% { opacity: 1; transform: scale(1.02); }
-      100% { opacity: 0; transform: scale(1.08); }
-    }
-
-    /* Kluss "Enkurs" gaismas vilnis (2.2s) */
+    @keyframes bellPulse { 0% { opacity: 0; transform: scale(0.95); } 25% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1.08); } }
     #anchor-cue {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 240;
-      opacity: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; pointer-events: none; z-index: 240; opacity: 0;
+      display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, rgba(255, 249, 224, 0.52) 0%, rgba(255, 249, 224, 0) 64%);
     }
     #anchor-cue::after {
-      content: "";
-      width: min(46vw, 360px);
-      height: min(46vw, 360px);
-      border-radius: 50%;
+      content: ""; width: min(46vw, 360px); height: min(46vw, 360px); border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 252, 235, 0.96) 0%, rgba(212, 168, 67, 0.42) 55%, rgba(212, 168, 67, 0) 78%);
       box-shadow: 0 0 0 6px rgba(212, 168, 67, 0.5), 0 0 80px rgba(212, 168, 67, 0.4);
-      transform: scale(0.35);
-      opacity: 0;
+      transform: scale(0.35); opacity: 0;
     }
     #anchor-cue.pulse { animation: anchorGlow 2.2s ease-out forwards; }
     #anchor-cue.pulse::after { animation: anchorRing 2.2s ease-out forwards; }
-    @keyframes anchorGlow {
-      0% { opacity: 0; }
-      22% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    @keyframes anchorRing {
-      0% { opacity: 0; transform: scale(0.32); }
-      25% { opacity: 1; transform: scale(0.95); }
-      100% { opacity: 0; transform: scale(1.7); }
-    }
-
-    /* Galvenā izvēlnes galvene */
+    @keyframes anchorGlow { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes anchorRing { 0% { opacity: 0; transform: scale(0.32); } 25% { opacity: 1; transform: scale(0.95); } 100% { opacity: 0; transform: scale(1.7); } }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 22px;
-      background: rgba(246, 244, 238, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--border);
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 22px; background: rgba(246, 244, 238, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border); flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.42rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .brand-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 6px var(--accent-soft);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 1.42rem; font-weight: 800; }
+    .brand-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px;
+      padding: 10px 16px; font-size: 0.96rem; font-weight: 700; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform 0.14s ease, background 0.2s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn.active-toggle {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .btn-sound.on {
-      background: var(--bell);
-      color: #fff;
-      border-color: var(--bell);
-    }
-
-    main {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 20px 22px 64px;
-    }
-
-    .categories {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-      scrollbar-width: none;
-    }
+    .btn.active-toggle { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-sound.on { background: var(--bell); color: #fff; border-color: var(--bell); }
+    main { max-width: 1240px; margin: 0 auto; padding: 20px 22px 84px; }
+    .categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; scrollbar-width: none; }
     .categories::-webkit-scrollbar { display: none; }
-
     .cat-btn {
-      flex: 0 0 auto;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 20px;
-      padding: 13px 18px;
-      font-size: 1.04rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.2s ease;
+      flex: 0 0 auto; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 20px; padding: 13px 18px; font-size: 1.04rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; transition: all 0.2s ease;
     }
-    .cat-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(79, 125, 99, 0.22);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 20px rgba(79, 125, 99, 0.22); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
     .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 20px 18px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 20px 18px;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
       transition: transform 0.18s ease, border-color 0.2s ease;
     }
     .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .card:active { transform: scale(0.98); }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .pecs-box {
-      width: 66px;
-      height: 66px;
-      border-radius: 18px;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .card-num {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pecs-box { width: 66px; height: 66px; border-radius: 18px; background: var(--bg); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card-num { font-size: 0.85rem; font-weight: 700; color: var(--muted); background: var(--bg); padding: 5px 10px; border-radius: 999px; }
     .card-title { font-size: 1.24rem; font-weight: 800; line-height: 1.25; }
     .card-desc { font-size: 0.98rem; color: var(--muted); line-height: 1.4; }
-
-    /* PILNEKRĀNA AKTIVITĀTES SKATS */
-    #activity-view {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--bg);
-      overflow: hidden;
-    }
+    #activity-view { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
     #activity-view.open { display: block; }
-
-    /* Fona Canvas (lietus, vējš, jūras viļņi, sniegs) */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-      display: block;
-    }
-
-    /* Kustīgie "Lēnie plankumi" fona slānī */
-    #ambient-bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-    }
+    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block; }
+    #ambient-bg-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.8s ease; }
     #ambient-bg-layer.active { opacity: 1; }
-    .lava-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(56px);
-      opacity: 0.68;
-      will-change: transform, background-color;
-    }
-
-    /* FIKSĒTA AUGŠĒJĀ VADĪBAS JOSLA */
+    .lava-blob { position: absolute; border-radius: 50%; filter: blur(56px); opacity: 0.68; will-change: transform, background-color; }
     .act-topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 150;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid rgba(44, 53, 49, 0.12);
-      flex-wrap: wrap;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 150; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 18px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(44, 53, 49, 0.12); flex-wrap: wrap;
     }
-    #activity-view.dark-mode .act-topbar {
-      background: rgba(22, 29, 44, 0.82);
-      border-bottom-color: rgba(255, 255, 255, 0.14);
-    }
-
-    /* Centrālā skatuve */
+    #activity-view.dark-mode .act-topbar { background: rgba(22, 29, 44, 0.82); border-bottom-color: rgba(255, 255, 255, 0.14); }
     .act-center {
-      position: fixed;
-      top: 74px;
-      bottom: 108px;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 14px;
-      padding: 12px 20px;
+      position: fixed; top: 74px; bottom: 108px; left: 0; right: 0; z-index: 20;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 12px 20px;
     }
-    .act-title {
-      font-size: clamp(1.9rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-shadow: 0 2px 16px rgba(255,255,255,0.45);
-    }
-    #activity-view.dark-mode .act-title {
-      text-shadow: 0 2px 16px rgba(0,0,0,0.5);
-    }
-    .act-instruction {
-      font-size: clamp(1.15rem, 2vw, 1.65rem);
-      color: var(--muted);
-      max-width: 820px;
-      line-height: 1.35;
-    }
+    .act-title { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; text-shadow: 0 2px 16px rgba(255,255,255,0.45); }
+    #activity-view.dark-mode .act-title { text-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+    .act-instruction { font-size: clamp(1.15rem, 2vw, 1.65rem); color: var(--muted); max-width: 820px; line-height: 1.35; }
     #activity-view.dark-mode .act-instruction { color: #cbd5e1; }
-
-    .act-center.no-text .act-title,
-    .act-center.no-text .act-instruction {
-      display: none;
-    }
-
-    .stage {
-      width: 100%;
-      max-width: 1040px;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: opacity 1.2s ease;
-    }
-
-    /* FIKSĒTA APAKŠĒJĀ TAIMERA JOSLA */
+    .act-center.no-text .act-title, .act-center.no-text .act-instruction { display: none; }
+    .stage { width: 100%; max-width: 1040px; flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
     .act-bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 160;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border-top: 1.5px solid rgba(44, 53, 49, 0.12);
-      padding: 10px 18px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 160; background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px); border-top: 1.5px solid rgba(44, 53, 49, 0.12); padding: 10px 18px 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
-    #activity-view.dark-mode .act-bottom-bar {
-      background: rgba(22, 29, 44, 0.88);
-      border-top-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .progress-track {
-      width: 100%;
-      max-width: 860px;
-      height: 7px;
-      background: rgba(44, 53, 49, 0.15);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    #activity-view.dark-mode .progress-track {
-      background: rgba(255, 255, 255, 0.2);
-    }
-    .progress-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.12s linear;
-    }
-
-    .timer-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    #activity-view.dark-mode .act-bottom-bar { background: rgba(22, 29, 44, 0.88); border-top-color: rgba(255, 255, 255, 0.14); }
+    .progress-track { width: 100%; max-width: 860px; height: 7px; background: rgba(44, 53, 49, 0.15); border-radius: 999px; overflow: hidden; }
+    #activity-view.dark-mode .progress-track { background: rgba(255, 255, 255, 0.2); }
+    .progress-fill { height: 100%; width: 100%; background: var(--accent); border-radius: 999px; transition: width 0.12s linear; }
+    .timer-controls { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .timer-readout {
-      font-size: 1.25rem;
-      font-weight: 800;
-      padding: 10px 18px;
-      border-radius: 16px;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      min-width: 92px;
-      text-align: center;
+      font-size: 1.25rem; font-weight: 800; padding: 10px 18px; border-radius: 16px; background: var(--bg);
+      border: 1.5px solid var(--border); color: var(--ink); font-variant-numeric: tabular-nums; min-width: 92px; text-align: center;
     }
-
     .timer-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: #1f2924;
-      border-radius: 16px;
-      padding: 11px 20px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 92px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      transition: transform 0.12s ease, background 0.2s ease;
+      border: 1.5px solid var(--border); background: #fff; color: #1f2924; border-radius: 16px;
+      padding: 11px 20px; font-size: 1.08rem; font-weight: 700; cursor: pointer; min-width: 92px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
-    .timer-btn:active { transform: scale(0.96); }
-    .timer-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .timer-btn.stop-btn {
-      background: #f5f2eb;
-      color: #3a4540;
-    }
-
-    /* Asimetriskā elpošana (~4s ieelpa, ~1s pauze, ~6s izelpa) */
+    .timer-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .timer-btn.stop-btn { background: #f5f2eb; color: #3a4540; }
     .breath-circle {
-      width: min(40vw, 290px);
-      height: min(40vw, 290px);
-      border-radius: 50%;
+      width: min(40vw, 290px); height: min(40vw, 290px); border-radius: 50%;
       background: radial-gradient(circle, #b5dfc6 0%, #4b8062 100%);
       animation: breatheLong 11s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      font-weight: 700;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700;
       box-shadow: 0 0 60px rgba(79, 125, 99, 0.32);
     }
-    @keyframes breatheLong {
-      0% { transform: scale(0.75); }
-      36% { transform: scale(1.24); }
-      46% { transform: scale(1.24); }
-      100% { transform: scale(0.75); }
-    }
-
+    @keyframes breatheLong { 0% { transform: scale(0.75); } 36% { transform: scale(1.24); } 46% { transform: scale(1.24); } 100% { transform: scale(0.75); } }
     .bubble-circle {
-      width: min(34vw, 240px);
-      height: min(34vw, 240px);
-      border-radius: 50%;
+      width: min(34vw, 240px); height: min(34vw, 240px); border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #fffbe8 0%, #f0d27a 55%, #c99733 100%);
-      animation: floatBubbleLong 11s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-      box-shadow: 0 18px 48px rgba(201, 151, 51, 0.38);
+      animation: floatBubbleLong 11s cubic-bezier(0.37, 0, 0.63, 1) infinite; box-shadow: 0 18px 48px rgba(201, 151, 51, 0.38);
     }
-    @keyframes floatBubbleLong {
-      0% { transform: translateY(10vh) scale(0.84); }
-      36% { transform: translateY(-10vh) scale(1.16); }
-      46% { transform: translateY(-8vh) scale(1.14); }
-      100% { transform: translateY(10vh) scale(0.84); }
-    }
-
-    /* Rīsi un pupas */
-    .sort-scene {
-      width: min(92vw, 780px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-    .sort-bins {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
+    @keyframes floatBubbleLong { 0% { transform: translateY(10vh) scale(0.84); } 36% { transform: translateY(-10vh) scale(1.16); } 46% { transform: translateY(-8vh) scale(1.14); } 100% { transform: translateY(10vh) scale(0.84); } }
+    .sort-scene { width: min(92vw, 780px); display: flex; flex-direction: column; align-items: center; gap: 16px; position: relative; }
+    .sort-bins { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .sort-bin {
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      min-height: 140px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.9); border: 2px solid var(--border); border-radius: 24px; padding: 14px;
+      min-height: 130px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); transition: border-color 0.3s;
     }
-    .sort-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      min-height: 68px;
-    }
-    .grain-rice {
-      width: 24px;
-      height: 11px;
-      border-radius: 999px;
-      background: #fffdf7;
-      border: 1.5px solid #cfc8b8;
-    }
-    .grain-bean {
-      width: 20px;
-      height: 14px;
-      border-radius: 50%;
-      background: #8c5a3c;
-      border: 1.5px solid #5e3822;
-    }
+    .sort-items { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 58px; }
+    .grain-rice { width: 24px; height: 11px; border-radius: 999px; background: #fffdf7; border: 1.5px solid #cfc8b8; display: inline-block; }
+    .grain-bean { width: 20px; height: 14px; border-radius: 50%; background: #8c5a3c; border: 1.5px solid #5e3822; display: inline-block; }
     .sort-bowl {
-      width: min(68vw, 360px);
-      min-height: 86px;
-      border-radius: 0 0 140px 140px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2.5px solid var(--border);
-      padding: 14px 24px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
+      width: min(68vw, 360px); min-height: 82px; border-radius: 0 0 140px 140px; background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid var(--border); padding: 14px 24px 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
     }
-
-    .ripple-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 3px solid rgba(63, 124, 156, 0.58);
-      pointer-events: none;
-    }
-
-    /* Pārejas ekrāns "Pēc miera brīža" */
+    .ripple-ring { position: absolute; border-radius: 50%; border: 3px solid rgba(63, 124, 156, 0.58); pointer-events: none; }
     #end-transition {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(246, 244, 238, 0.98);
-      z-index: 260;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      padding: 24px;
-      text-align: center;
-      color: var(--ink);
+      display: none; position: fixed; inset: 0; background: rgba(246, 244, 238, 0.98); z-index: 260;
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; color: var(--ink);
     }
     #end-transition.open { display: flex; }
-
-    .end-choices {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(160px, 230px));
-      gap: 18px;
-      width: 100%;
-      max-width: 760px;
-    }
+    .end-choices { display: grid; grid-template-columns: repeat(3, minmax(160px, 230px)); gap: 18px; width: 100%; max-width: 760px; }
     .end-card {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 26px;
-      padding: 26px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      font-size: 1.25rem;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-      color: var(--ink);
+      background: #fff; border: 2px solid var(--border); border-radius: 26px; padding: 26px 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: pointer; font-size: 1.25rem; font-weight: 700; box-shadow: var(--shadow); color: var(--ink);
     }
-
-    @media (max-width: 720px) {
-      .end-choices { grid-template-columns: 1fr; }
-      .sort-bins { grid-template-columns: 1fr; }
-      .act-center { top: 112px; bottom: 132px; }
-    }
+    @media (max-width: 720px) { .end-choices { grid-template-columns: 1fr; } .sort-bins { grid-template-columns: 1fr; } .act-center { top: 112px; bottom: 132px; } }
   </style>
 </head>
 <body>
   <div id="bell-pulse"></div>
   <div id="anchor-cue"></div>
-
-  <!-- Sākuma izvēlne -->
   <header>
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>Miera brīdis</span>
-    </div>
+    <div class="brand"><span class="brand-dot"></span><span>Miera brīdis</span></div>
     <div class="top-actions">
       <button class="btn" id="top-no-text" type="button" onclick="toggleNoText()">Bez teksta</button>
       <button class="btn" id="top-contrast" type="button" onclick="toggleContrast()">☀️ Kontrasts</button>
       <button class="btn" type="button" onclick="toggleFullscreen()">Pilnekrāns</button>
     </div>
   </header>
-
   <main>
     <div class="categories" id="categories"></div>
     <div class="grid" id="activities-grid"></div>
   </main>
-
-  <!-- Pilnekrāna aktivitātes skats -->
   <div id="activity-view">
     <canvas id="bg-canvas"></canvas>
     <div id="ambient-bg-layer"></div>
-
-    <!-- Vienmēr redzama augšējā josla -->
     <div class="act-topbar">
       <button class="btn" type="button" onclick="closeActivity()">← Atpakaļ</button>
       <div class="top-actions">
         <button class="btn btn-sound" id="sound-toggle-btn" type="button" onclick="toggleSound()">🔇 Skaņa: Izsl.</button>
-        <button class="btn" type="button" onclick="triggerAnchorReturn()" title="Kluss vizuāls atspīdums skatiena atgriešanai">👁️ Enkurs</button>
+        <button class="btn" type="button" onclick="triggerAnchorReturn()">👁️ Enkurs</button>
         <button class="btn" id="act-no-text" type="button" onclick="toggleNoText()">Bez teksta</button>
         <button class="btn" id="act-contrast" type="button" onclick="toggleContrast()">☀️ Kontrasts</button>
       </div>
     </div>
-
-    <!-- Centrālā aina -->
     <div class="act-center" id="act-center">
       <div class="act-title" id="act-title"></div>
       <div class="stage" id="act-stage"></div>
       <div class="act-instruction" id="act-instruction"></div>
     </div>
-
-    <!-- Vienmēr redzama apakšējā taimera josla -->
     <div class="act-bottom-bar">
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="timer-controls">
         <span class="timer-readout" id="timer-display">00:00</span>
         <button class="timer-btn" id="tbtn-60" type="button" onclick="startTimer(60)">1 min</button>
@@ -655,35 +205,22 @@
       </div>
     </div>
   </div>
-
-  <!-- Noslēguma pārejas ekrāns "Pēc miera brīža" -->
   <div id="end-transition">
     <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;">Pēc miera brīža</h2>
     <div class="end-choices">
-      <button class="end-card" type="button" onclick="closeActivity()">
-        <span id="end-icon-sit"></span>
-        <span>Sēžam</span>
-      </button>
-      <button class="end-card" type="button" onclick="closeActivity()">
-        <span id="end-icon-walk"></span>
-        <span>Ejam</span>
-      </button>
-      <button class="end-card" type="button" onclick="closeActivity()">
-        <span id="end-icon-water"></span>
-        <span>Dzeram ūdeni</span>
-      </button>
+      <button class="end-card" type="button" onclick="closeActivity()"><span id="end-icon-sit"></span><span>Sēžam</span></button>
+      <button class="end-card" type="button" onclick="closeActivity()"><span id="end-icon-walk"></span><span>Ejam</span></button>
+      <button class="end-card" type="button" onclick="closeActivity()"><span id="end-icon-water"></span><span>Dzeram ūdeni</span></button>
     </div>
   </div>
-
   <script>
-    /* PECS / Widgit stila SVG piktogrammas */
     function pecsSvg(type, size = 56) {
       const s = size;
       const map = {
         breath: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#cfe6d8" stroke="#4f7d63" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#4f7d63" opacity="0.55"/></svg>`,
         bubble: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="21" fill="#f7e2a0" stroke="#c89d3c" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#fffdf5"/></svg>`,
         snow: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M32 10v44M10 32h44M17 17l30 30M47 17L17 47" stroke="#5a87a8" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#dcebf5" stroke="#5a87a8" stroke-width="2.5"/></svg>`,
-        hands: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="#fce4cf"/><path d="M18 36c0-6 4-12 9-12h4v18H18z" fill="#e6b08a" stroke="#7c5338" stroke-width="2.2"/><path d="M46 36c0-6-4-12-9-12h-4v18h13z" fill="#e6b08a" stroke="#7c5338" stroke-width="2.2"/></svg>`,
+        hands: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" fill="#fce4cf" opacity="0.55"/><g fill="#e6b08a" stroke="#7c5338" stroke-width="1.8"><rect x="11" y="21" width="3.2" height="11" rx="1.6"/><rect x="14.5" y="17" width="3.4" height="14" rx="1.7"/><rect x="18.2" y="15" width="3.5" height="16" rx="1.75"/><rect x="22" y="18" width="3.3" height="13" rx="1.65"/><path d="M11 30h14.3v9a7 7 0 0 1-14.3 0v-9z"/><rect x="24.5" y="30" width="6.5" height="3.2" rx="1.6" transform="rotate(-28 24.5 30)"/></g><g fill="#e6b08a" stroke="#7c5338" stroke-width="1.8"><rect x="49.8" y="21" width="3.2" height="11" rx="1.6"/><rect x="46.1" y="17" width="3.4" height="14" rx="1.7"/><rect x="42.3" y="15" width="3.5" height="16" rx="1.75"/><rect x="38.7" y="18" width="3.3" height="13" rx="1.65"/><path d="M38.7 30H53v9a7 7 0 0 1-14.3 0v-9z"/><rect x="33.5" y="27" width="6.5" height="3.2" rx="1.6" transform="rotate(28 33.5 27)"/></g></svg>`,
         heart: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M32 52S12 39 12 24a11 11 0 0 1 20-6.3A11 11 0 0 1 52 24c0 15-20 28-20 28z" fill="#f3c5c0" stroke="#a64f47" stroke-width="3"/></svg>`,
         quiet: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M22 14h20v6l-8 12 8 12v6H22v-6l8-12-8-12v-6z" fill="#f3ead2" stroke="#6b5012" stroke-width="3" stroke-linejoin="round"/></svg>`,
         rain: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none"><path d="M18 34h28a10 10 0 0 0 0-20 13 13 0 0 0-25-3A9 9 0 0 0 18 34z" fill="#d9e7f0" stroke="#537891" stroke-width="2.8"/><path d="M23 41l-3 10M32 41l-3 10M41 41l-3 10" stroke="#4f86ab" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -705,7 +242,6 @@
       return map[type] || map.breath;
     }
 
-    /* 5 kategorijas */
     const CATEGORIES = [
       { id: "breath", label: "Elpošana", icon: "breath" },
       { id: "sound", label: "Skaņas un daba", icon: "rain" },
@@ -713,42 +249,31 @@
       { id: "touch", label: "Maņas un pieskārieni", icon: "sort" },
       { id: "quiet", label: "Klusuma brīži", icon: "quiet" }
     ];
-
-    /* 30 mierīgas aktivitātes */
     const ACTIVITIES = [
-      // 1. Elpošana (6)
       { id: "b1", cat: "breath", title: "Lēns aplis", desc: "Garāka izelpa kopā ar apli.", icon: "breath", bg: "#e8f2ec", kind: "breath", sound: "waves" },
       { id: "b2", cat: "breath", title: "Zelta burbulis", desc: "Burbulis ceļas un lēni rimst.", icon: "bubble", bg: "#faf3e0", kind: "bubble", sound: "bell" },
       { id: "b3", cat: "breath", title: "Sniegpārsliņa", desc: "Mierīga sniegšana bez steigas.", icon: "snow", bg: "#eaf2f7", kind: "snow", sound: "wind" },
       { id: "b4", cat: "breath", title: "Siltās rokas", desc: "Plaukstas uz acīm vai galda.", icon: "hands", bg: "#f9ece2", kind: "pecs", sound: "bell" },
       { id: "b5", cat: "breath", title: "Roka uz sirds", desc: "Sajūtam mierīgu ritmu.", icon: "heart", bg: "#faeceb", kind: "pecs", sound: "waves" },
       { id: "b6", cat: "breath", title: "Lēnie pleci", desc: "Pleci lejā un atbrīvojas.", icon: "breath", bg: "#edf2ef", kind: "breath", sound: "wind" },
-
-      // 2. Skaņas un daba (6)
       { id: "s1", cat: "sound", title: "Lietus skaņas", desc: "Maigs lietus ar pilieniem.", icon: "rain", bg: "#dfe9f2", kind: "rain", sound: "rain" },
       { id: "s2", cat: "sound", title: "Meža vējš", desc: "Viļņojoša vējšalkoņa un lapas.", icon: "wind", bg: "#e3eee8", kind: "wind", sound: "wind" },
       { id: "s3", cat: "sound", title: "Jūras viļņi", desc: "Ritmiska pieplūde un atplūde.", icon: "waves", bg: "#dcebf2", kind: "waves", sound: "waves" },
       { id: "s4", cat: "sound", title: "Zvaniņa atbalss", desc: "Klausāmies atbalsi līdz klusumam.", icon: "bell", bg: "#f8f0dc", kind: "bell", sound: "bell" },
       { id: "s5", cat: "sound", title: "Vakara lietus", desc: "Ļoti kluss lietus aiz loga.", icon: "rain", bg: "#e2e8f0", kind: "rain", sound: "rain" },
       { id: "s6", cat: "sound", title: "Klusā jūra", desc: "Tālu viļņu elpa.", icon: "waves", bg: "#e0edf0", kind: "waves", sound: "waves" },
-
-      // 3. Skatiens un kustība (6)
       { id: "v1", cat: "gaze", title: "Mākoņa ceļš", desc: "Mākonis lēni slīd un samazinās.", icon: "cloud", bg: "#eef1f7", kind: "cloud", sound: "wind" },
       { id: "v2", cat: "gaze", title: "Lēnie plankumi", desc: "Krāsas lēni peld aiz teksta.", icon: "blobs", bg: "#efeef7", kind: "blobs", lava: true, sound: "waves" },
-      { id: "v3", cat: "gaze", title: "Zvaigžņu mirdzums", desc: "Zvaigznes pakāpeniski nodziest.", icon: "stars", bg: "#1e2536", dark: true, kind: "stars", sound: "bell" },
-      { id: "v4", cat: "gaze", title: "Ūdens apļi", desc: "Koncentriski viļņi.", icon: "ripples", bg: "#e7f2f7", kind: "ripples", sound: "rain" },
+      { id: "v3", cat: "gaze", title: "Zvaigžņu mirdzums", desc: "Zvaigznes pa vienai iedegas un nodziest.", icon: "stars", bg: "#1e2536", dark: true, kind: "stars", sound: "bell" },
+      { id: "v4", cat: "gaze", title: "Ūdens apļi", desc: "Koncentriski viļņi.", icon: "ripples", bg: "#e7f2f7", kind: "ripples", sound: "waves" },
       { id: "v5", cat: "gaze", title: "Mēness ceļš", desc: "Zelta punkts pa izliektu taku.", icon: "moon", bg: "#1b2233", dark: true, kind: "moon", sound: "bell" },
       { id: "v6", cat: "gaze", title: "Koka zari", desc: "Zari lēni šūpojas.", icon: "tree", bg: "#e8f0eb", kind: "tree", sound: "wind" },
-
-      // 4. Maņas un pieskārieni (6)
-      { id: "t1", cat: "touch", title: "Rīsi un pupas", desc: "Lēna šķirošana uz ekrāna.", icon: "sort", bg: "#f4efe5", kind: "sort", sound: "rain" },
+      { id: "t1", cat: "touch", title: "Rīsi un pupas", desc: "Lēna šķirošana pa traukiem.", icon: "sort", bg: "#f4efe5", kind: "sort", sound: "sort" },
       { id: "t2", cat: "touch", title: "Kājas uz grīdas", desc: "Stabils atbalsts pēdām.", icon: "feet", bg: "#ecebe6", kind: "pecs", sound: "waves" },
       { id: "t3", cat: "touch", title: "Silti vaigi", desc: "Maigs siltums ap seju.", icon: "hands", bg: "#f9ece2", kind: "pecs", sound: "bell" },
       { id: "t4", cat: "touch", title: "Sajūtu bumbiņa", desc: "Lēna saspiešana un atlaišana.", icon: "bubble", bg: "#f5efe1", kind: "bubble", sound: "waves" },
       { id: "t5", cat: "touch", title: "Maigs glāsts", desc: "Vienmērīgs pieskāriens.", icon: "heart", bg: "#f7ecea", kind: "pecs", sound: "wind" },
       { id: "t6", cat: "touch", title: "Auksts–silts", desc: "Mierīga temperatūras izjūta.", icon: "snow", bg: "#ebf2f5", kind: "snow", sound: "wind" },
-
-      // 5. Klusuma brīži (6)
       { id: "q1", cat: "quiet", title: "Klusuma minūte", desc: "Smilšu pulkstenis klusumā.", icon: "quiet", bg: "#f4efe2", kind: "quiet", sound: "bell" },
       { id: "q2", cat: "quiet", title: "Krāsu elpa", desc: "Lēna toņu maiņa pa ekrānu.", icon: "blobs", bg: "#eaf2ef", kind: "colorbreath", sound: "waves" },
       { id: "q3", cat: "quiet", title: "Kakla atpūta", desc: "Bez straujām kustībām.", icon: "moon", bg: "#eef0f4", kind: "ripples", sound: "wind" },
@@ -756,80 +281,38 @@
       { id: "q5", cat: "quiet", title: "Pēdu pārlikšana", desc: "Mierīgs līdzsvars.", icon: "feet", bg: "#ecece6", kind: "pecs", sound: "bell" },
       { id: "q6", cat: "quiet", title: "Noslēguma stiepšanās", desc: "Lēna iziešana no miera.", icon: "tree", bg: "#ebf2ec", kind: "tree", sound: "wind" }
     ];
-
-    /* Stāvoklis */
-    let activeCategory = "breath";
-    let currentActivity = ACTIVITIES[0];
-    let noTextMode = false;
-    let highContrastMode = false;
-
-    /* Skaņa (Web Audio API) */
-    let audioCtx = null;
-    let ambientNodes = null;
-    let soundEnabled = false;
-    let currentSoundType = "rain";
-    let bellLoopTimer = null;
-
-    /* Taimeris un animācijas */
-    let timerTotal = 0;
-    let timerLeft = 0;
-    let timerEndAt = 0;
-    let lastDisplayedSec = -1;
-    let lastFadeSec = -1;
-    let timerRafId = null;
-    let sceneRafId = null;
-    let canvasRafId = null;
-    let lavaRafId = null;
-    let sortInterval = null;
-    let colorInterval = null;
-    let endPauseTimeout = null;
-    let lastTimeRatio = 1;
-    let sortProgress = 0;
+    let activeCategory = "breath", currentActivity = ACTIVITIES[0], noTextMode = false, highContrastMode = false;
+    let audioCtx = null, ambientNodes = null, soundEnabled = false, currentSoundType = "rain", bellLoopTimer = null;
+    let timerTotal = 0, timerLeft = 0, timerEndAt = 0, lastDisplayedSec = -1, lastFadeSec = -1;
+    let timerRafId = null, sceneRafId = null, canvasRafId = null, lavaRafId = null, sortInterval = null, colorInterval = null, endPauseTimeout = null;
+    let lastTimeRatio = 1, sortStep = 0;
 
     function ensureAudio() {
       try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
+        if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       } catch (e) {}
     }
 
     function updateSoundButton() {
       const btn = document.getElementById("sound-toggle-btn");
       if (!btn) return;
-      if (soundEnabled) {
-        btn.classList.add("on");
-        btn.textContent = "🔊 Skaņa: Iesl.";
-      } else {
-        btn.classList.remove("on");
-        btn.textContent = "🔇 Skaņa: Izsl.";
-      }
+      btn.classList.toggle("on", soundEnabled);
+      btn.textContent = soundEnabled ? "🔊 Skaņa: Iesl." : "🔇 Skaņa: Izsl.";
     }
 
     function toggleSound() {
-      if (soundEnabled) {
-        soundEnabled = false;
-        stopAmbientSound();
-      } else {
-        soundEnabled = true;
-        ensureAudio();
-        startAmbientSound(currentSoundType || "rain");
-      }
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) { ensureAudio(); startAmbientSound(currentSoundType || "rain"); }
+      else stopAmbientSound();
       updateSoundButton();
     }
 
     function stopAmbientSound() {
-      clearTimeout(bellLoopTimer);
-      bellLoopTimer = null;
+      clearTimeout(bellLoopTimer); bellLoopTimer = null;
       if (ambientNodes) {
         try {
-          if (audioCtx) {
-            ambientNodes.master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
-          }
+          if (audioCtx) ambientNodes.master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
           const ref = ambientNodes;
           setTimeout(() => { try { ref.stopFn(); } catch (e) {} }, 600);
         } catch (e) {}
@@ -839,60 +322,53 @@
 
     function fadeOutAmbientSound(secondsLeft) {
       if (!ambientNodes || !audioCtx) return;
-      try {
-        const gain = Math.max(0.002, (secondsLeft / 10) * 0.16);
-        ambientNodes.master.gain.setTargetAtTime(gain, audioCtx.currentTime, 0.5);
-      } catch (e) {}
+      try { ambientNodes.master.gain.setTargetAtTime(Math.max(0.002, (secondsLeft / 10) * 0.16), audioCtx.currentTime, 0.5); } catch (e) {}
     }
 
     function playBell(singleShot = false) {
       const pulse = document.getElementById("bell-pulse");
-      if (pulse) {
-        pulse.classList.remove("active");
-        void pulse.offsetWidth;
-        pulse.classList.add("active");
-      }
+      if (pulse) { pulse.classList.remove("active"); void pulse.offsetWidth; pulse.classList.add("active"); }
       if (!soundEnabled && !singleShot) return;
       ensureAudio();
       try {
         if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const master = audioCtx.createGain();
+        const now = audioCtx.currentTime, master = audioCtx.createGain();
         master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(0.18, now + 0.1);
+        master.gain.exponentialRampToValueAtTime(0.16, now + 0.1);
         master.gain.exponentialRampToValueAtTime(0.0001, now + 5.8);
         master.connect(audioCtx.destination);
         [220, 442, 661].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = idx === 0 ? "sine" : "triangle";
-          osc.frequency.setValueAtTime(freq, now);
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle"; osc.frequency.setValueAtTime(freq, now);
           g.gain.setValueAtTime(idx === 0 ? 0.6 : 0.16 / (idx + 1), now);
-          osc.connect(g);
-          g.connect(master);
-          osc.start(now);
-          osc.stop(now + 6.0);
+          osc.connect(g); g.connect(master); osc.start(now); osc.stop(now + 6.0);
         });
       } catch (e) {}
-
       if (!singleShot && soundEnabled && currentSoundType === "bell") {
         clearTimeout(bellLoopTimer);
-        bellLoopTimer = setTimeout(() => {
-          if (soundEnabled && currentSoundType === "bell" && (timerTotal === 0 || timerLeft > 10)) {
-            playBell(false);
-          }
-        }, 8500);
+        bellLoopTimer = setTimeout(() => { if (soundEnabled && currentSoundType === "bell" && (timerTotal === 0 || timerLeft > 10)) playBell(false); }, 8500);
       }
+    }
+
+    function playSortGrainSound(isBean) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      try {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(isBean ? 290 : 540, now);
+        osc.frequency.exponentialRampToValueAtTime(isBean ? 180 : 380, now + 0.09);
+        g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.07, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.12);
+      } catch (e) {}
     }
 
     function startAmbientSound(type) {
       stopAmbientSound();
       if (!soundEnabled) return;
       ensureAudio();
-      if (type === "bell") {
-        playBell(false);
-        return;
-      }
+      if (type === "sort") return;
+      if (type === "bell") { playBell(false); return; }
       try {
         if (!audioCtx) return;
         const bufferSize = audioCtx.sampleRate * 3;
@@ -905,72 +381,29 @@
           lastOut = data[i];
           data[i] *= 2.6;
         }
-        const src = audioCtx.createBufferSource();
-        src.buffer = noiseBuffer;
-        src.loop = true;
-
-        const filter = audioCtx.createBiquadFilter();
-        const lfo = audioCtx.createOscillator();
-        const lfoGain = audioCtx.createGain();
-        const master = audioCtx.createGain();
+        const src = audioCtx.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
+        const filter = audioCtx.createBiquadFilter(), lfo = audioCtx.createOscillator(), lfoGain = audioCtx.createGain(), master = audioCtx.createGain();
         master.gain.setValueAtTime(0.14, audioCtx.currentTime);
-
-        if (type === "rain") {
-          filter.type = "bandpass";
-          filter.frequency.value = 1450;
-          filter.Q.value = 0.65;
-          lfo.frequency.value = 0.35;
-          lfoGain.gain.value = 260;
-        } else if (type === "wind") {
-          filter.type = "bandpass";
-          filter.frequency.value = 420;
-          filter.Q.value = 2.0;
-          lfo.frequency.value = 0.1;
-          lfoGain.gain.value = 200;
-        } else {
-          filter.type = "lowpass";
-          filter.frequency.value = 500;
-          lfo.frequency.value = 0.13;
-          lfoGain.gain.value = 320;
-        }
-
-        lfo.connect(lfoGain);
-        lfoGain.connect(filter.frequency);
-        src.connect(filter);
-        filter.connect(master);
-        master.connect(audioCtx.destination);
-        src.start();
-        lfo.start();
-        ambientNodes = {
-          master,
-          stopFn: () => { try { src.stop(); lfo.stop(); } catch (e) {} }
-        };
+        if (type === "rain") { filter.type = "bandpass"; filter.frequency.value = 1450; filter.Q.value = 0.65; lfo.frequency.value = 0.35; lfoGain.gain.value = 260; }
+        else if (type === "wind") { filter.type = "bandpass"; filter.frequency.value = 420; filter.Q.value = 2.0; lfo.frequency.value = 0.1; lfoGain.gain.value = 200; }
+        else { filter.type = "lowpass"; filter.frequency.value = 500; lfo.frequency.value = 0.13; lfoGain.gain.value = 320; }
+        lfo.connect(lfoGain); lfoGain.connect(filter.frequency); src.connect(filter); filter.connect(master); master.connect(audioCtx.destination);
+        src.start(); lfo.start();
+        ambientNodes = { master, stopFn: () => { try { src.stop(); lfo.stop(); } catch (e) {} } };
       } catch (e) {}
     }
 
     function triggerAnchorReturn() {
       const el = document.getElementById("anchor-cue");
-      if (el) {
-        el.classList.remove("pulse");
-        void el.offsetWidth;
-        el.classList.add("pulse");
-      }
+      if (el) { el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
       if (soundEnabled) {
         ensureAudio();
         try {
           if (audioCtx) {
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(528, now);
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-            osc.connect(g);
-            g.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 1.6);
+            const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.type = "sine"; osc.frequency.setValueAtTime(528, now);
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.06, now + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+            osc.connect(g); g.connect(audioCtx.destination); osc.start(now); osc.stop(now + 1.6);
           }
         } catch (e) {}
       }
@@ -992,11 +425,8 @@
 
     function toggleFullscreen() {
       try {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-          document.exitFullscreen().catch(() => {});
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
       } catch (e) {}
     }
 
@@ -1005,17 +435,10 @@
       return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
-    /* CANVAS ANIMĀCIJAS (Lietus, Vējš, Jūras viļņi, Sniegs) */
     function stopCanvasAnimation() {
-      if (canvasRafId) {
-        cancelAnimationFrame(canvasRafId);
-        canvasRafId = null;
-      }
+      if (canvasRafId) { cancelAnimationFrame(canvasRafId); canvasRafId = null; }
       const c = document.getElementById("bg-canvas");
-      if (c) {
-        const ctx = c.getContext("2d");
-        ctx.clearRect(0, 0, c.width, c.height);
-      }
+      if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
     }
 
     function startCanvasAnimation(mode) {
@@ -1023,108 +446,58 @@
       const canvas = document.getElementById("bg-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
       resize();
       window.addEventListener("resize", resize);
 
       if (mode === "rain") {
-        const drops = Array.from({ length: 85 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          len: 16 + Math.random() * 20,
-          speed: 4.5 + Math.random() * 4.5
-        }));
+        const drops = Array.from({ length: 85 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, len: 16 + Math.random() * 20, speed: 4.5 + Math.random() * 4.5 }));
         function drawRain() {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.strokeStyle = "rgba(63, 124, 156, 0.38)";
-          ctx.lineWidth = 2;
-          ctx.lineCap = "round";
+          ctx.strokeStyle = "rgba(63, 124, 156, 0.38)"; ctx.lineWidth = 2; ctx.lineCap = "round";
           const damp = timerTotal > 0 ? Math.max(0.35, lastTimeRatio) : 1;
           drops.forEach(d => {
-            ctx.beginPath();
-            ctx.moveTo(d.x, d.y);
-            ctx.lineTo(d.x - 2, d.y + d.len);
-            ctx.stroke();
-            d.y += d.speed * damp;
-            d.x -= 0.4;
-            if (d.y > canvas.height) {
-              d.y = -25;
-              d.x = Math.random() * canvas.width;
-            }
+            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.len); ctx.stroke();
+            d.y += d.speed * damp; d.x -= 0.4;
+            if (d.y > canvas.height) { d.y = -25; d.x = Math.random() * canvas.width; }
           });
           canvasRafId = requestAnimationFrame(drawRain);
         }
         canvasRafId = requestAnimationFrame(drawRain);
       } else if (mode === "snow") {
-        const flakes = Array.from({ length: 55 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: 2.5 + Math.random() * 4.5,
-          speed: 0.7 + Math.random() * 1.1,
-          phase: Math.random() * Math.PI * 2
-        }));
+        const flakes = Array.from({ length: 55 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 2.5 + Math.random() * 4.5, speed: 0.7 + Math.random() * 1.1, phase: Math.random() * Math.PI * 2 }));
         let t = 0;
         function drawSnow() {
-          t += 0.015;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "rgba(90, 135, 168, 0.45)";
+          t += 0.015; ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "rgba(90, 135, 168, 0.45)";
           flakes.forEach(f => {
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fill();
-            f.y += f.speed;
-            f.x += Math.sin(t + f.phase) * 0.65;
-            if (f.y > canvas.height + 10) {
-              f.y = -10;
-              f.x = Math.random() * canvas.width;
-            }
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+            f.y += f.speed; f.x += Math.sin(t + f.phase) * 0.65;
+            if (f.y > canvas.height + 10) { f.y = -10; f.x = Math.random() * canvas.width; }
           });
           canvasRafId = requestAnimationFrame(drawSnow);
         }
         canvasRafId = requestAnimationFrame(drawSnow);
       } else if (mode === "wind") {
-        const leaves = Array.from({ length: 24 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          size: 8 + Math.random() * 10,
-          speed: 1.4 + Math.random() * 1.6,
-          phase: Math.random() * Math.PI * 2
-        }));
+        const leaves = Array.from({ length: 24 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: 8 + Math.random() * 10, speed: 1.4 + Math.random() * 1.6, phase: Math.random() * Math.PI * 2 }));
         let t = 0;
         function drawWind() {
-          t += 0.018;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.strokeStyle = "rgba(79, 125, 99, 0.25)";
-          ctx.lineWidth = 3;
+          t += 0.018; ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = "rgba(79, 125, 99, 0.25)"; ctx.lineWidth = 3;
           for (let i = 0; i < 4; i++) {
             const baseY = canvas.height * (0.22 + i * 0.18);
             ctx.beginPath();
             for (let x = 0; x <= canvas.width; x += 24) {
               const y = baseY + Math.sin(x * 0.008 + t + i) * 26;
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             }
             ctx.stroke();
           }
           ctx.fillStyle = "rgba(79, 125, 99, 0.45)";
           leaves.forEach(l => {
-            ctx.save();
-            ctx.translate(l.x, l.y);
-            ctx.rotate(Math.sin(t + l.phase) * 0.8);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, l.size, l.size * 0.45, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-            l.x += l.speed;
-            l.y += Math.sin(t + l.phase) * 0.9;
-            if (l.x > canvas.width + 20) {
-              l.x = -20;
-              l.y = Math.random() * canvas.height;
-            }
+            ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(Math.sin(t + l.phase) * 0.8);
+            ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.45, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            l.x += l.speed; l.y += Math.sin(t + l.phase) * 0.9;
+            if (l.x > canvas.width + 20) { l.x = -20; l.y = Math.random() * canvas.height; }
           });
           canvasRafId = requestAnimationFrame(drawWind);
         }
@@ -1132,48 +505,33 @@
       } else if (mode === "waves") {
         let t = 0;
         function drawWaves() {
-          t += 0.014;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          t += 0.014; ctx.clearRect(0, 0, canvas.width, canvas.height);
           for (let i = 0; i < 4; i++) {
             const baseY = canvas.height * (0.52 + i * 0.11);
             ctx.fillStyle = i % 2 === 0 ? "rgba(63, 124, 156, 0.14)" : "rgba(127, 179, 204, 0.18)";
-            ctx.beginPath();
-            ctx.moveTo(0, canvas.height);
+            ctx.beginPath(); ctx.moveTo(0, canvas.height);
             for (let x = 0; x <= canvas.width; x += 24) {
               const y = baseY + Math.sin(x * 0.007 + t * (1 + i * 0.25) + i) * 24;
               ctx.lineTo(x, y);
             }
-            ctx.lineTo(canvas.width, canvas.height);
-            ctx.closePath();
-            ctx.fill();
+            ctx.lineTo(canvas.width, canvas.height); ctx.closePath(); ctx.fill();
           }
           canvasRafId = requestAnimationFrame(drawWaves);
         }
         canvasRafId = requestAnimationFrame(drawWaves);
       }
     }
-
-    /* Kustīgie "Lēnie plankumi" */
     function startLavaAnimation() {
       stopLavaAnimation();
       const layer = document.getElementById("ambient-bg-layer");
-      layer.innerHTML = "";
-      layer.classList.add("active");
-      const palettes = [
-        ["#8375c9", "#5da6be", "#8ac9a4"],
-        ["#6fa3c7", "#a594d6", "#7ec4b6"],
-        ["#95b8d1", "#c2a8d8", "#9fd3c7"]
-      ];
+      layer.innerHTML = ""; layer.classList.add("active");
+      const palettes = [["#8375c9", "#5da6be", "#8ac9a4"], ["#6fa3c7", "#a594d6", "#7ec4b6"], ["#95b8d1", "#c2a8d8", "#9fd3c7"]];
       const blobs = [0, 1, 2].map((i) => {
-        const el = document.createElement("div");
-        el.className = "lava-blob";
+        const el = document.createElement("div"); el.className = "lava-blob";
         const size = i === 0 ? 420 : i === 1 ? 370 : 340;
-        el.style.width = size + "px";
-        el.style.height = size + "px";
-        el.style.left = (i * 28) + "%";
-        el.style.top = (i === 1 ? 40 : 12) + "%";
-        el.style.backgroundColor = palettes[0][i];
-        layer.appendChild(el);
+        el.style.width = size + "px"; el.style.height = size + "px";
+        el.style.left = (i * 28) + "%"; el.style.top = (i === 1 ? 40 : 12) + "%";
+        el.style.backgroundColor = palettes[0][i]; layer.appendChild(el);
         return { el, phase: i * 2.1, i };
       });
       const t0 = performance.now();
@@ -1193,385 +551,40 @@
     }
 
     function stopLavaAnimation() {
-      if (lavaRafId) {
-        cancelAnimationFrame(lavaRafId);
-        lavaRafId = null;
-      }
+      if (lavaRafId) { cancelAnimationFrame(lavaRafId); lavaRafId = null; }
       const layer = document.getElementById("ambient-bg-layer");
-      if (layer) {
-        layer.classList.remove("active");
-        layer.innerHTML = "";
-      }
+      if (layer) { layer.classList.remove("active"); layer.innerHTML = ""; }
     }
 
-    /* Rīsi un pupas */
-    function renderSortScene(stage) {
-      stopSortAnimation();
-      sortProgress = 0;
-      stage.innerHTML = `
-        <div class="sort-scene">
-          <div class="sort-bins">
-            <div class="sort-bin"><div style="font-weight:750;">Rīsi</div><div class="sort-items" id="bin-rice"></div></div>
-            <div class="sort-bin"><div style="font-weight:750;">Pupas</div><div class="sort-items" id="bin-beans"></div></div>
-          </div>
-          <div class="sort-bowl" id="sort-bowl"></div>
-        </div>
-      `;
-      updateSortScene(0);
-      sortInterval = setInterval(() => {
-        if (timerTotal === 0) {
-          sortProgress = (sortProgress + 0.04) % 1;
-          updateSortScene(sortProgress);
-        }
-      }, 900);
-    }
+    const SORT_SEQ = ["rice","bean","rice","rice","bean","rice","bean","rice","bean","rice","bean","rice","bean","rice","bean","rice","bean","rice"];
 
-    function updateSortScene(progress) {
-      const bowl = document.getElementById("sort-bowl");
-      const binRice = document.getElementById("bin-rice");
-      const binBeans = document.getElementById("bin-beans");
-      if (!bowl || !binRice || !binBeans) return;
-      const p = Math.max(0, Math.min(1, progress));
-      const totalRice = 10, totalBeans = 8;
-      const sortedRice = Math.round(totalRice * p);
-      const sortedBeans = Math.round(totalBeans * p);
-      binRice.innerHTML = Array.from({ length: sortedRice }, () => `<span class="grain-rice"></span>`).join("");
-      binBeans.innerHTML = Array.from({ length: sortedBeans }, () => `<span class="grain-bean"></span>`).join("");
-      bowl.innerHTML =
-        Array.from({ length: totalRice - sortedRice }, () => `<span class="grain-rice"></span>`).join("") +
-        Array.from({ length: totalBeans - sortedBeans }, () => `<span class="grain-bean"></span>`).join("");
-    }
-
-    function stopSortAnimation() {
-      if (sortInterval) {
-        clearInterval(sortInterval);
-        sortInterval = null;
-      }
-    }
-
-    function setMoonPosition(p) {
-      const progress = Math.max(0, Math.min(1, p));
-      const x = 90 + progress * 620;
-      const y = 142 - Math.sin(progress * Math.PI) * 82;
-      const dot = document.getElementById("moon-dot");
-      const halo = document.getElementById("moon-halo");
-      if (dot) { dot.setAttribute("cx", String(x)); dot.setAttribute("cy", String(y)); }
-      if (halo) { halo.setAttribute("cx", String(x)); halo.setAttribute("cy", String(y)); }
-    }
-
-    function startSceneMotion() {
-      stopSceneMotion();
-      const t0 = performance.now();
-      function tick(now) {
-        const sec = (now - t0) / 1000;
-        const ratio = Number.isFinite(lastTimeRatio) ? lastTimeRatio : 1;
-        const damping = timerTotal > 0 ? Math.max(0.25, 0.35 + ratio * 0.65) : 1;
-
-        if (currentActivity.kind === "cloud") {
-          const el = document.getElementById("cloud-path-obj");
-          if (el) {
-            const x = timerTotal > 0 ? (-300 + (1 - ratio) * 600) : Math.sin(sec * 0.24) * 260;
-            const y = Math.sin(sec * 0.5) * 16 * damping;
-            const scale = timerTotal > 0 ? (0.48 + ratio * 0.58) : 1;
-            el.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${scale})`;
-          }
-        } else if (currentActivity.kind === "moon" && timerTotal === 0) {
-          setMoonPosition((Math.sin(sec * 0.16) + 1) * 0.5);
-        } else if (currentActivity.kind === "ripples") {
-          const rings = document.querySelectorAll("#ripple-stage .ripple-ring");
-          rings.forEach((ring, i) => {
-            const phase = (sec * 0.22 + i / rings.length) % 1;
-            ring.style.transform = `scale(${0.45 + phase * 2.5})`;
-            ring.style.opacity = String(Math.max(0, (1 - phase) * 0.65));
-          });
-        } else if (currentActivity.kind === "stars") {
-          const stars = document.querySelectorAll("#stars-wrap .star-item");
-          stars.forEach((st, i) => {
-            st.style.transform = `translateY(${Math.sin(sec * 0.9 + i) * 7 * damping}px)`;
-          });
-        } else if (currentActivity.kind === "tree") {
-          const obj = document.getElementById("time-obj");
-          if (obj) obj.style.transform = `rotate(${Math.sin(sec * 0.6) * 9 * damping}deg)`;
-        }
-        sceneRafId = requestAnimationFrame(tick);
-      }
-      sceneRafId = requestAnimationFrame(tick);
-    }
-
-    function stopSceneMotion() {
-      if (sceneRafId) {
-        cancelAnimationFrame(sceneRafId);
-        sceneRafId = null;
-      }
-    }
-
-    /* Aktivitātes atvēršana un aizvēršana */
-    function openActivityById(id) {
-      const act = ACTIVITIES.find(a => a.id === id) || ACTIVITIES[0];
-      currentActivity = act;
-      currentSoundType = act.sound || "rain";
-
-      stopTimer();
-      stopCanvasAnimation();
-      stopLavaAnimation();
-      stopSortAnimation();
-      stopSceneMotion();
-      clearInterval(colorInterval);
-
-      const view = document.getElementById("activity-view");
-      view.classList.toggle("dark-mode", !!act.dark);
-      view.style.background = act.bg;
-      view.style.color = act.dark ? "#f5f7fa" : "var(--ink)";
-
-      document.getElementById("act-title").textContent = act.title;
-      document.getElementById("act-instruction").textContent = act.desc;
-      document.getElementById("act-center").classList.toggle("no-text", noTextMode);
-      document.getElementById("end-transition").classList.remove("open");
-
-      const stage = document.getElementById("act-stage");
-      stage.style.opacity = "1";
-      stage.innerHTML = "";
-
-      if (act.kind === "rain") startCanvasAnimation("rain");
-      else if (act.kind === "snow") startCanvasAnimation("snow");
-      else if (act.kind === "wind") startCanvasAnimation("wind");
-      else if (act.kind === "waves") startCanvasAnimation("waves");
-
-      if (act.lava) startLavaAnimation();
-
-      if (act.kind === "breath") {
-        stage.innerHTML = `<div class="breath-circle" id="time-obj">Miers</div>`;
-      } else if (act.kind === "bubble") {
-        stage.innerHTML = `<div class="bubble-circle" id="time-obj"></div>`;
-      } else if (act.kind === "quiet") {
-        stage.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;gap:14px;">${pecsSvg("quiet", 150)}</div>`;
-      } else if (act.kind === "cloud") {
-        stage.innerHTML = `<div style="width:min(90vw,860px);height:220px;position:relative;overflow:hidden;"><div id="cloud-path-obj" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);">${pecsSvg("cloud", 230)}</div></div>`;
-      } else if (act.kind === "stars") {
-        stage.innerHTML = `<div id="stars-wrap" style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;">${[0,1,2,3,4].map(() => `<span class="star-item">${pecsSvg("stars", 104)}</span>`).join("")}</div>`;
-      } else if (act.kind === "moon") {
-        stage.innerHTML = `<svg viewBox="0 0 800 220" style="width:100%;max-width:840px;height:auto;"><path d="M60 155 Q 400 35 740 155" stroke="rgba(255,255,255,0.3)" stroke-width="6" stroke-dasharray="10 10" fill="none"/><circle id="moon-halo" cx="90" cy="142" r="42" fill="rgba(243,210,122,0.2)"/><circle id="moon-dot" cx="90" cy="142" r="24" fill="#f3d27a"/></svg>`;
-      } else if (act.kind === "ripples") {
-        stage.innerHTML = `<div id="ripple-stage" style="position:relative;width:min(80vw,500px);height:min(46vh,340px);display:flex;align-items:center;justify-content:center;"><div class="ripple-ring" style="width:120px;height:120px;"></div><div class="ripple-ring" style="width:120px;height:120px;"></div><div class="ripple-ring" style="width:120px;height:120px;"></div></div>`;
-      } else if (act.kind === "colorbreath") {
-        const colors = ["#dcebe5", "#e4e2f2", "#f5ebd6", "#dcecf2"];
-        let idx = 0;
-        stage.innerHTML = `<div id="color-panel" style="width:min(80vw,660px);height:min(42vh,320px);border-radius:36px;background:${colors[0]};transition:background 2.5s ease;box-shadow:0 18px 50px rgba(0,0,0,0.08);"></div>`;
-        colorInterval = setInterval(() => {
-          idx = (idx + 1) % colors.length;
-          const el = document.getElementById("color-panel");
-          if (el) el.style.background = colors[idx];
-        }, 4200);
-      } else if (act.kind === "sort") {
-        renderSortScene(stage);
-      } else if (act.kind === "tree") {
-        stage.innerHTML = `<div id="time-obj">${pecsSvg("tree", 220)}</div>`;
-      } else {
-        stage.innerHTML = `<div id="time-obj">${pecsSvg(act.icon, 160)}</div>`;
-      }
-
-      timerTotal = 0;
-      timerLeft = 0;
-      lastTimeRatio = 1;
-      document.getElementById("timer-display").textContent = "00:00";
-      document.getElementById("progress-fill").style.width = "100%";
-      updateTimerButtons(0);
-      updateSoundButton();
-
-      view.classList.add("open");
-      startSceneMotion();
-      if (soundEnabled) startAmbientSound(currentSoundType);
-    }
-
-    function closeActivity() {
-      stopTimer();
-      stopCanvasAnimation();
-      stopLavaAnimation();
-      stopSortAnimation();
-      stopSceneMotion();
-      stopAmbientSound();
-      clearInterval(colorInterval);
-      document.getElementById("end-transition").classList.remove("open");
-      document.getElementById("activity-view").classList.remove("open");
-    }
-
-    function updateTimerButtons(activeSec) {
-      [60, 120, 180].forEach(s => {
-        const b = document.getElementById("tbtn-" + s);
-        if (b) b.classList.toggle("active", activeSec === s);
-      });
-    }
-
-    function startTimer(seconds) {
-      stopTimer();
-      document.getElementById("end-transition").classList.remove("open");
-      timerTotal = seconds;
-      timerLeft = seconds;
-      lastDisplayedSec = seconds;
-      lastFadeSec = -1;
-      lastTimeRatio = 1;
-      timerEndAt = performance.now() + seconds * 1000;
-
-      updateTimerButtons(seconds);
-      document.getElementById("timer-display").textContent = formatTime(seconds);
-      document.getElementById("progress-fill").style.width = "100%";
-
-      function tick(now) {
-        if (timerTotal <= 0) return;
-        const remainingMs = Math.max(0, timerEndAt - now);
-        const remainingSec = Math.ceil(remainingMs / 1000);
-        const ratio = Math.max(0, Math.min(1, remainingMs / (timerTotal * 1000)));
-        lastTimeRatio = ratio;
-        timerLeft = remainingSec;
-
-        document.getElementById("progress-fill").style.width = (ratio * 100) + "%";
-        if (remainingSec !== lastDisplayedSec) {
-          lastDisplayedSec = remainingSec;
-          document.getElementById("timer-display").textContent = formatTime(remainingSec);
-        }
-
-        if (currentActivity.kind === "stars") {
-          const stars = document.querySelectorAll("#stars-wrap .star-item");
-          const vis = Math.max(1, Math.ceil(ratio * stars.length));
-          stars.forEach((s, i) => { s.style.opacity = i < vis ? "1" : "0.14"; });
-        } else if (currentActivity.kind === "moon") {
-          setMoonPosition(1 - ratio);
-        } else if (currentActivity.kind === "sort") {
-          updateSortScene(1 - ratio);
-        }
-
-        if (remainingSec > 0 && remainingSec <= 10 && remainingSec !== lastFadeSec) {
-          lastFadeSec = remainingSec;
-          fadeOutAmbientSound(remainingSec);
-        }
-
-        if (remainingMs <= 0) {
-          stopTimer();
-          stopAmbientSound();
-          playBell(true);
-          endPauseTimeout = setTimeout(() => {
-            document.getElementById("end-transition").classList.add("open");
-          }, 3000);
-          return;
-        }
-        timerRafId = requestAnimationFrame(tick);
-      }
-      timerRafId = requestAnimationFrame(tick);
-    }
-
-    function stopTimer() {
-      clearTimeout(endPauseTimeout);
-      if (timerRafId) {
-        cancelAnimationFrame(timerRafId);
-        timerRafId = null;
-      }
-      endPauseTimeout = null;
-    }
-
-    function stopTimerAndReset() {
-      stopTimer();
-      timerTotal = 0;
-      timerLeft = 0;
-      lastTimeRatio = 1;
-      document.getElementById("timer-display").textContent = "00:00";
-      document.getElementById("progress-fill").style.width = "100%";
-      updateTimerButtons(0);
-    }
-
-    function renderCategories() {
-      const wrap = document.getElementById("categories");
-      wrap.innerHTML = CATEGORIES.map(c => `
-        <button class="cat-btn ${c.id === activeCategory ? "active" : ""}" type="button" onclick="selectCategory('${c.id}')">
-          ${pecsSvg(c.icon, 28)}
-          <span>${c.label}</span>
-        </button>
-      `).join("");
-    }
-
-    function selectCategory(id) {
-      activeCategory = id;
-      renderCategories();
-      renderActivities();
-    }
-
-    function renderActivities() {
-      const grid = document.getElementById("activities-grid");
+        function renderActivities() {
       const list = ACTIVITIES.filter(a => a.cat === activeCategory);
-      grid.innerHTML = list.map((a, idx) => `
+      document.getElementById("activities-grid").innerHTML = list.map((a, idx) => `
         <button class="card" type="button" onclick="openActivityById('${a.id}')">
-          <div class="card-top">
-            <div class="pecs-box">${pecsSvg(a.icon, 46)}</div>
-            <span class="card-num">${String(idx + 1).padStart(2, "0")}</span>
-          </div>
-          <div class="card-title">${a.title}</div>
-          <div class="card-desc">${a.desc}</div>
-        </button>
-      `).join("");
+          <div class="card-top"><div class="pecs-box">${pecsSvg(a.icon, 46)}</div><span class="card-num">${String(idx + 1).padStart(2, "0")}</span></div>
+          <div class="card-title">${a.title}</div><div class="card-desc">${a.desc}</div>
+        </button>`).join("");
     }
 
     document.getElementById("end-icon-sit").innerHTML = pecsSvg("sit", 64);
     document.getElementById("end-icon-walk").innerHTML = pecsSvg("walk", 64);
     document.getElementById("end-icon-water").innerHTML = pecsSvg("water", 64);
-
     renderCategories();
     renderActivities();
   </script>
-<!-- Poga atgriešanai uz Mācību krātuvi -->
-<a href="platforma.html" style="
-    position: fixed;
-    bottom: 22px;
-    right: 30px;
-    z-index: 9999;
-    background-color: #FFFFFF;
-    color: #0F172A;
-    border: 3px solid #2563EB;
-    border-radius: 18px;
-    padding: 14px 26px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    font-size: 1.25rem;
-    font-weight: 800;
-    text-decoration: none;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-">
-    
-🏠 Sākums
-</a>
-<!-- Poga Atpakaļ (parādās tikai pašos vingrinājumos) -->
-<button id="ergoBackBtn" onclick="
-    const orig = Array.from(document.querySelectorAll('button')).find(b => b.id !== 'ergoBackBtn' && b.textContent.includes('Atpakaļ'));
-    if (orig) orig.click();
-" style="
-    position: fixed;
-    bottom: 22px;
-    left: 30px;
-    z-index: 9999;
-    background-color: #FFFFFF;
-    color: #0F172A;
-    border: 3px solid #64748B;
-    border-radius: 18px;
-    padding: 14px 26px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    font-size: 1.25rem;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    display: none;
-    align-items: center;
-    gap: 10px;
-">
-    ← Atpakaļ
-</button>
 
-<script>
-setInterval(() => {
-    const orig = Array.from(document.querySelectorAll('button')).find(b => b.id !== 'ergoBackBtn' && b.textContent.includes('Atpakaļ'));
-    const btn = document.getElementById('ergoBackBtn');
-    if (btn) btn.style.display = (orig && orig.offsetParent !== null) ? 'flex' : 'none';
-}, 300);
-</script>
+  <a href="index.html" style="position:fixed;bottom:22px;right:30px;z-index:9999;background:#fff;color:#0F172A;border:3px solid #2563EB;border-radius:18px;padding:14px 26px;font-family:'Segoe UI',Arial,sans-serif;font-size:1.25rem;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.18);display:flex;align-items:center;gap:10px;">🏠 Sākums</a>
 
+  <button id="ergoBackBtn" onclick="const orig=Array.from(document.querySelectorAll('button')).find(b=>b.id!=='ergoBackBtn'&&b.textContent.includes('Atpakaļ'));if(orig)orig.click();" style="position:fixed;bottom:22px;left:30px;z-index:9999;background:#fff;color:#0F172A;border:3px solid #64748B;border-radius:18px;padding:14px 26px;font-family:'Segoe UI',Arial,sans-serif;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.18);display:none;align-items:center;gap:10px;">← Atpakaļ</button>
+
+  <script>
+    setInterval(() => {
+      const orig = Array.from(document.querySelectorAll('button')).find(b => b.id !== 'ergoBackBtn' && b.textContent.includes('Atpakaļ'));
+      const btn = document.getElementById('ergoBackBtn');
+      if (btn) btn.style.display = (orig && orig.offsetParent !== null) ? 'flex' : 'none';
+    }, 300);
+  </script>
 </body>
 </html>
+
