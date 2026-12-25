@@ -58,5 +58,75 @@
     .end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 720px; }
   </style>
 </head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-dot"></span><span>Miera brīža krātuve</span></div>
+    <div class="top-actions">
+      <button class="btn" id="top-no-text" type="button" onclick="toggleNoText()">Bez teksta</button>
+      <button class="btn" id="top-contrast" type="button" onclick="toggleContrast()">☀️ Kontrasts</button>
+      <button class="btn" type="button" onclick="toggleFullscreen()">Pilnekrāns</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="subtitle">Izvēlies, ko šobrīd vēlies darīt.</div>
+    <div class="categories" id="categories"></div>
+    <div class="grid" id="activities-grid"></div>
+  </main>
+
+  <div id="activity-view">
+    <canvas id="bg-canvas"></canvas>
+    <div class="act-topbar">
+      <button class="btn" type="button" onclick="closeActivity()">← Atpakaļ</button>
+      <div class="top-actions">
+        <button class="btn btn-sound" id="sound-toggle-btn" type="button" onclick="toggleSound()">🔇 Skaņa: Izsl.</button>
+        <label class="vol-box" title="Skaļums">🔉 <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.6" oninput="setVolume(this.value)" style="width:74px; accent-color:var(--accent);"></label>
+        <button class="btn" id="motion-btn" type="button" onclick="toggleReducedMotion()">🌿 Kustība: Parasta</button>
+        <button class="btn" type="button" onclick="openAnchor()">👁️ Enkurs</button>
+        <button class="btn" id="act-no-text" type="button" onclick="toggleNoText()">Bez teksta</button>
+        <button class="btn" id="act-contrast" type="button" onclick="toggleContrast()">☀️ Kontrasts</button>
+      </div>
+    </div>
+
+    <div class="act-center" id="act-center">
+      <div class="act-title" id="act-title"></div>
+      <div class="stage" id="act-stage"></div>
+      <div class="act-instruction" id="act-instruction"></div>
+    </div>
+
+    <div class="act-bottom-bar">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="timer-controls">
+        <span class="timer-readout" id="timer-display">00:00</span>
+        <button class="timer-btn" id="tbtn-60" type="button" onclick="startTimer(60)">1 min</button>
+        <button class="timer-btn" id="tbtn-120" type="button" onclick="startTimer(120)">2 min</button>
+        <button class="timer-btn" id="tbtn-180" type="button" onclick="startTimer(180)">3 min</button>
+        <button class="timer-btn" id="pause-btn" type="button" onclick="togglePauseTimer()">Pauze</button>
+        <button class="timer-btn" type="button" onclick="resetTimer()">Sākt no jauna</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="anchor-overlay" onclick="closeAnchor()">
+    <div class="anchor-circle">🌿</div>
+    <h2 style="font-size:1.8rem; font-weight:800;">Atgriežamies mierā</h2>
+    <p style="font-size:1.15rem; color:var(--muted);">Paskaties uz apli un pieskaries tam, lai turpinātu.</p>
+  </div>
+
+  <div id="end-transition">
+    <div style="font-size:3.2rem;">🌿</div>
+    <h2 style="font-size:clamp(1.8rem, 4vw, 2.6rem); font-weight:800;">Miera brīdis noslēdzies!</h2>
+    <p style="font-size:1.2rem; color:var(--muted);">Tagad vari turpināt savu dienu.</p>
+    <div class="end-btns">
+      <button class="btn" type="button" onclick="repeatActivity()" style="font-size:1.1rem; padding:14px 22px;">↻ Atkārtot</button>
+      <button class="btn" type="button" onclick="closeActivity()" style="font-size:1.1rem; padding:14px 22px;">← Izvēlēties citu aktivitāti</button>
+      <a class="btn" href="index.html" style="font-size:1.1rem; padding:14px 22px; text-decoration:none;">🏠 Uz sākumu</a>
+    </div>
+  </div>
+
+  <a href="index.html" style="position:fixed;bottom:22px;right:30px;z-index:50;background:#fff;color:#0F172A;border:3px solid #2563EB;border-radius:18px;padding:12px 22px;font-size:1.15rem;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;gap:8px;">🏠 Sākums</a>
+
+  <script src="miera_kratuve.js"></script>
 </body>
 </html>
+
