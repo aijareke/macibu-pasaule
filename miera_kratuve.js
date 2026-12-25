@@ -38,6 +38,12 @@ const ACTIVITIES = [
   { id: "t5", cat: "touch", title: "Rīsi un pupas", desc: "Velc rīsus un pupas pareizajos traukos.", icon: "🥣", bg: "#f4efe5", kind: "sort_game", sound: "none" },
   { id: "t6", cat: "touch", title: "Roku vilnis", desc: "Lēni pacel rokas un nolaid.", icon: "🌊", bg: "#e6f0f4", kind: "arm_wave", sound: "none" },
   { id: "t7", cat: "touch", title: "Pirkstu lietus", desc: "Viegli pieskaries ekrānam un vēro apļus.", icon: "💧", bg: "#e7f2f7", kind: "touch_ripples", sound: "water_drops" },
+  { id: "t8", cat: "touch", title: "Bumbiņas ceļš uz mājām", desc: "Seko ar acīm bumbiņai, līdz tā nonāk mājiņā.", icon: "🏠", bg: "#eef6f0", kind: "ball_home", sound: "none" },
+  { id: "t9", cat: "touch", title: "Krāsu apļi", desc: "Skaties, kā krāsainie apļi piebriest un pārplīst.", icon: "🟣", bg: "#f4f0fa", kind: "pop_circles", sound: "none" },
+  { id: "t10", cat: "touch", title: "Mirdzošā zvaigzne", desc: "Vēro košo zvaigzni uz tumšā fona.", icon: "🌟", bg: "#141926", dark: true, kind: "attention_beam", sound: "none" },
+  { id: "t11", cat: "touch", title: "Krāsu uzplaiksnījums", desc: "Pieskaries ekrānam jebkurā vietā un vēro krāsu.", icon: "🌈", bg: "#1e2433", dark: true, kind: "touch_flash", sound: "none" },
+  { id: "t12", cat: "touch", title: "Burvju simboli", desc: "Pieskaries ekrānam jebkurā vietā — parādīsies simbols.", icon: "🦋", bg: "#faf5eb", kind: "touch_symbol", sound: "none" },
+  { id: "t13", cat: "touch", title: "Gaismas dzirksteles", desc: "Pieskaries vai pārvelc roku jebkur pa ekrānu.", icon: "✨", bg: "#181d2c", dark: true, kind: "touch_sparks", sound: "none" },
 
   // 5. MIRKLIS SEV (4)
   { id: "q1", cat: "quiet", title: "Smilšu pulkstenis", desc: "Skaties, kā smiltis lēni birst lejup.", icon: "⏳", bg: "#f4efe2", kind: "hourglass", sound: "none" },
@@ -102,19 +108,18 @@ function playSingleBell() {
   try {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
-    const master = audioCtx.createGain();
-    const peak = Math.max(0.001, 0.22 * soundVolume);
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(peak, now + 0.12);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 6.5);
-    master.connect(audioCtx.destination);
-    [220, 442, 661].forEach((freq, idx) => {
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // Maigs C-E-G-C zvaniņu akords
+    notes.forEach((freq, idx) => {
+      const start = now + idx * 0.42;
       const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-      osc.type = idx === 0 ? "sine" : "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      g.gain.setValueAtTime(idx === 0 ? 0.65 : 0.18 / (idx + 1), now);
-      osc.connect(g); g.connect(master);
-      osc.start(now); osc.stop(now + 6.8);
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      const peak = Math.max(0.001, (0.14 - idx * 0.015) * soundVolume);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(peak, start + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 4.8);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(start); osc.stop(start + 5.0);
     });
   } catch (e) {}
 }
@@ -195,7 +200,10 @@ function startAmbientSound(type) {
       b1 = 0.985 * b1 + white * 0.032;
       b2 = 0.950 * b2 + white * 0.048;
       let sample = (b0 + b1 + b2) * 0.65;
-      if (type === "fire" && Math.random() < 0.0008) sample += (Math.random() * 2 - 1) * 0.55;
+            if (type === "fire") {
+        sample *= 0.45;
+        if (Math.random() < 0.0016) sample += (Math.random() * 2 - 1) * 0.95;
+      }
       data[i] = sample;
     }
     const src = audioCtx.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
@@ -639,7 +647,25 @@ function openActivityById(id) {
     const b = document.getElementById("sq-ball");
     b.onpointerdown = () => { b.style.transform = "scale(0.76)"; b.textContent = "Saspiežam..."; playWaterDropSound(0.75); };
     b.onpointerup = b.onpointerleave = () => { b.style.transform = "scale(1)"; b.textContent = "Pieskaries un turi"; };
-  } else if (act.kind === "stars") {
+    } else if (act.kind === "ball_home") {
+    stage.innerHTML = `<canvas id="home-canvas" width="800" height="340" style="max-width:94vw;border-radius:28px;background:rgba(255,255,255,0.85);border:2px solid #cbd5e1;"></canvas>`;
+    initBallHomeCanvas();
+  } else if (act.kind === "pop_circles") {
+    stage.innerHTML = `<div id="pop-area" style="width:min(95vw,920px);height:min(62vh,460px);border-radius:28px;background:rgba(255,255,255,0.7);border:2px solid #ddd6fe;position:relative;overflow:hidden;"></div>`;
+    initPopCircles();
+  } else if (act.kind === "attention_beam") {
+    stage.innerHTML = `<canvas id="beam-canvas" width="800" height="380" style="max-width:95vw;border-radius:28px;background:#0f172a;border:2px solid #334155;"></canvas>`;
+    initAttentionBeam();
+  } else if (act.kind === "touch_flash") {
+    stage.innerHTML = `<div id="flash-pad" style="width:min(95vw,940px);height:min(64vh,480px);border-radius:28px;background:#1e293b;border:3px solid #475569;position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:1.3rem;font-weight:700;">Pieskaries jebkurā vietā</div>`;
+    initTouchFlash();
+  } else if (act.kind === "touch_symbol") {
+    stage.innerHTML = `<div id="sym-pad" style="width:min(95vw,940px);height:min(64vh,480px);border-radius:28px;background:#fffbeb;border:3px solid #fde68a;position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#92400e;font-size:1.3rem;font-weight:700;">Pieskaries jebkurā vietā</div>`;
+    initTouchSymbol();
+  } else if (act.kind === "touch_sparks") {
+    stage.innerHTML = `<div id="spark-pad" style="width:min(95vw,940px);height:min(64vh,480px);border-radius:28px;background:#0f172a;border:3px solid #334155;position:relative;overflow:hidden;cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:1.3rem;font-weight:700;">Pieskaries vai pārvelc roku</div>`;
+    initTouchSparks();
+} else if (act.kind === "stars") {
     stage.innerHTML = `<div id="stars-wrap" style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center;">${[0,1,2,3,4].map(() => `<span class="star-item" style="font-size:4.2rem;opacity:0.15;">⭐</span>`).join("")}</div>`;
   } else if (act.kind === "hourglass") {
     stage.innerHTML = `<canvas id="hg-canvas" width="260" height="280"></canvas>`;
@@ -722,3 +748,133 @@ function renderActivities() {
   document.getElementById("activities-grid").innerHTML = list.map((a, idx) => `<button class="card" type="button" onclick="openActivityById('${a.id}')"><div class="card-top"><div class="pecs-box">${a.icon}</div><span class="card-num">${String(idx + 1).padStart(2, "0")}</span></div><div class="card-title">${a.title}</div><div class="card-desc">${a.desc}</div></button>`).join("");
 }
 renderCategories(); renderActivities();
+/* 6 JAUNĀS UZMANĪBAS UN PIESKĀRIENU AKTIVITĀTES */
+function initBallHomeCanvas() {
+  const c = document.getElementById("home-canvas"); if (!c) return;
+  const ctx = c.getContext("2d");
+  let prog = 0, pauseTimer = 0;
+  function draw() {
+    if (!document.getElementById("home-canvas")) return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 10; ctx.setLineDash([14, 14]);
+    ctx.beginPath();
+    for (let x = 80; x <= 680; x += 10) {
+      const t = (x - 80) / 600, y = 180 + Math.sin(t * Math.PI * 2) * 75;
+      x === 80 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = "54px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("🏠", 715, 175);
+
+    if (!reducedMotion && !timerPaused) {
+      if (pauseTimer > 0) { pauseTimer--; if (pauseTimer === 0) prog = 0; }
+      else {
+        prog += 0.0032;
+        if (prog >= 1) { prog = 1; pauseTimer = 75; playWaterDropSound(1.25); }
+      }
+    }
+    const bx = 80 + prog * 600, by = 180 + Math.sin(prog * Math.PI * 2) * 75;
+    ctx.fillStyle = pauseTimer > 0 ? "#22c55e" : "#f97316";
+    ctx.beginPath(); ctx.arc(bx, by, pauseTimer > 0 ? 28 : 22, 0, Math.PI * 2); ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+function initPopCircles() {
+  const area = document.getElementById("pop-area"); if (!area) return;
+  const colors = ["#ef4444", "#3b82f6", "#eab308", "#22c55e", "#a855f7", "#ec4899"];
+  const spawn = () => {
+    if (!document.getElementById("pop-area")) return;
+    if (!reducedMotion && !timerPaused) {
+      const el = document.createElement("div");
+      const size = 65 + Math.random() * 55;
+      const col = colors[Math.floor(Math.random() * colors.length)];
+      el.style.cssText = `position:absolute;left:${10 + Math.random() * 78}%;top:${10 + Math.random() * 72}%;width:${size}px;height:${size}px;border-radius:50%;background:${col};opacity:0.85;transform:scale(0.3);transition:transform 2.6s ease-out, opacity 0.35s ease;box-shadow:0 8px 24px rgba(0,0,0,0.15);`;
+      area.appendChild(el);
+      requestAnimationFrame(() => { el.style.transform = "scale(1.35)"; });
+      setTimeout(() => {
+        if (!el.parentNode) return;
+        el.style.transform = "scale(1.85)"; el.style.opacity = "0";
+        playWaterDropSound(1.3);
+        setTimeout(() => el.remove(), 380);
+      }, 2700);
+    }
+    setTimeout(spawn, 1600);
+  };
+  spawn();
+}
+
+function initAttentionBeam() {
+  const c = document.getElementById("beam-canvas"); if (!c) return;
+  const ctx = c.getContext("2d");
+  let t = 0;
+  function draw() {
+    if (!document.getElementById("beam-canvas")) return;
+    ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    if (!reducedMotion && !timerPaused) t += 0.018;
+    const x = c.width / 2 + Math.sin(t) * (c.width * 0.34);
+    const y = c.height / 2 + Math.sin(t * 1.4) * (c.height * 0.28);
+    const r = 34 + Math.sin(t * 4) * 8;
+    const grad = ctx.createRadialGradient(x, y, 4, x, y, r * 2.4);
+    grad.addColorStop(0, "#fef08a"); grad.addColorStop(0.5, "rgba(250, 204, 21, 0.45)"); grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(x, y, r * 0.65, 0, Math.PI * 2); ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+function initTouchFlash() {
+  const pad = document.getElementById("flash-pad"); if (!pad) return;
+  const cols = ["#ef4444", "#3b82f6", "#22c55e", "#eab308", "#a855f7", "#f97316"];
+  let idx = 0;
+  pad.onpointerdown = (e) => {
+    const col = cols[idx++ % cols.length];
+    pad.style.background = col;
+    pad.textContent = "";
+    playWaterDropSound(0.8 + (idx % 5) * 0.12);
+    setTimeout(() => { if (pad) pad.style.background = "#1e293b"; }, 950);
+  };
+}
+
+function initTouchSymbol() {
+  const pad = document.getElementById("sym-pad"); if (!pad) return;
+  const syms = ["☀️", "🦋", "⭐", "❤️", "🦉", "🌸", "🎵", "🌈"];
+  const notes = [261.6, 293.7, 329.6, 349.2, 392.0, 440.0, 493.9, 523.3];
+  let idx = 0;
+  pad.onpointerdown = (e) => {
+    const rect = pad.getBoundingClientRect();
+    const sym = syms[idx % syms.length];
+    const freq = notes[idx % notes.length];
+    idx++;
+    playWaterDropSound(freq / 380);
+    const el = document.createElement("div");
+    el.textContent = sym;
+    el.style.cssText = `position:absolute;left:${e.clientX - rect.left}px;top:${e.clientY - rect.top}px;transform:translate(-50%,-50%) scale(0.3);font-size:6.5rem;pointer-events:none;transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);`;
+    pad.innerHTML = "";
+    pad.appendChild(el);
+    requestAnimationFrame(() => { el.style.transform = "translate(-50%,-50%) scale(1.15)"; });
+  };
+}
+
+function initTouchSparks() {
+  const pad = document.getElementById("spark-pad"); if (!pad) return;
+  const cols = ["#fde047", "#38bdf8", "#f472b6", "#4ade80", "#fb923c"];
+  let lastSound = 0;
+  const spawnSpark = (e) => {
+    const rect = pad.getBoundingClientRect();
+    const now = performance.now();
+    if (now - lastSound > 180) { lastSound = now; playWaterDropSound(0.9 + Math.random() * 0.6); }
+    const sp = document.createElement("div");
+    sp.textContent = "✨";
+    sp.style.cssText = `position:absolute;left:${e.clientX - rect.left}px;top:${e.clientY - rect.top}px;transform:translate(-50%,-50%) scale(0.6);font-size:3.2rem;color:${cols[Math.floor(Math.random()*cols.length)]};pointer-events:none;transition:all 1.1s ease-out;opacity:1;`;
+    pad.appendChild(sp);
+    requestAnimationFrame(() => { sp.style.transform = `translate(${-50 + (Math.random()*60-30)}%, -140%) scale(1.5)`; sp.style.opacity = "0"; });
+    setTimeout(() => sp.remove(), 1150);
+  };
+  pad.onpointerdown = (e) => { pad.textContent = ""; spawnSpark(e); };
+  pad.onpointermove = (e) => { if (e.buttons > 0 || e.pointerType === "touch") spawnSpark(e); };
+}
+
