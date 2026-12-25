@@ -39,7 +39,7 @@ const ACTIVITIES = [
   { id: "t6", cat: "touch", title: "Roku vilnis", desc: "Lēni pacel rokas un nolaid.", icon: "🌊", bg: "#e6f0f4", kind: "arm_wave", sound: "none" },
   { id: "t7", cat: "touch", title: "Pirkstu lietus", desc: "Viegli pieskaries ekrānam un vēro apļus.", icon: "💧", bg: "#e7f2f7", kind: "touch_ripples", sound: "water_drops" },
   { id: "t8", cat: "touch", title: "Bumbiņas ceļš uz mājām", desc: "Seko ar acīm bumbiņai, līdz tā nonāk mājiņā.", icon: "🏠", bg: "#eef6f0", kind: "ball_home", sound: "none" },
-  { id: "t9", cat: "touch", title: "Krāsu apļi", desc: "Skaties, kā krāsainie apļi piebriest un pārplīst.", icon: "🟣", bg: "#f4f0fa", kind: "pop_circles", sound: "none" },
+  { id: "t9", cat: "touch", title: "Krāsu apļi", desc: "Skaties, kā krāsainie apļi pārplīst.", icon: "🟣", bg: "#f4f0fa", kind: "pop_circles", sound: "none" },
   { id: "t10", cat: "touch", title: "Mirdzošā zvaigzne", desc: "Vēro košo zvaigzni uz tumšā fona.", icon: "🌟", bg: "#141926", dark: true, kind: "attention_beam", sound: "none" },
   { id: "t11", cat: "touch", title: "Krāsu uzplaiksnījums", desc: "Pieskaries ekrānam jebkurā vietā un vēro krāsu.", icon: "🌈", bg: "#1e2433", dark: true, kind: "touch_flash", sound: "none" },
   { id: "t12", cat: "touch", title: "Burvju simboli", desc: "Pieskaries ekrānam jebkurā vietā — parādīsies simbols.", icon: "🦋", bg: "#faf5eb", kind: "touch_symbol", sound: "none" },
