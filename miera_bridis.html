@@ -1,442 +1,62 @@
-1. Kas man visvairāk nepatīk pašreizējos formulējumos
-Piemēram:
-Pašreizējais nosaukums	Mana piezīme
-Lēns aplis	Nav īsti skaidrs, ko bērnam darīt.
-Sniegpārsliņa	Apraksts „Mierīga sniegšana” nav labs latviešu valodā.
-Siltās rokas	Nosaukums un norāde par plaukstu likšanu uz acīm nav gluži viens un tas pats.
-Roka uz sirds	„Sajūtam mierīgu ritmu” ir pārāk abstrakti.
-Lēnie pleci	Nav skaidrs, ko bērnam darīt ar pleciem.
-Vējšalkoņa un lapas	Formulējums nav dabisks.
-Lēnie plankumi	Nosaukums neko daudz neizsaka.
-Maigs glāsts	Nav skaidrs, ko tieši bērnam jāglāsta.
-Auksts–silts	Ekrānā mainās krāsas, bet bērns nejūt ne aukstumu, ne siltumu.
-Kakla atpūta	Nav dota nekāda darbība kaklam.
-Pēdu pārlikšana	Nav skaidras norādes, ko darīt.
-Noslēguma stiepšanās	Ekrānā redzama koka zaru kustība, nevis stiepšanās.
-Šeit es gribētu daudz vienkāršāku un konkrētāku valodu. Nevis abstraktas frāzes, bet īsas, bērnam saprotamas norādes.
-
-Piemēram:
-- „Paskaties, kā aplis kļūst lielāks un mazāks.”
-- „Ieklausies lietus skaņās.”
-- „Sajūti, kā pēdas balstās pret grīdu.”
-- „Lēnām saspied bumbiņu un atlaid.”
-- „Atpūtini rokas un pavēro kustīgo attēlu.”
-2. Kas jāmaina pašās aktivitātēs
-Te ir vairākas lietas, kuras pamanīju, pārbaudot kodu.
-Jāizlabo
-Rīsi un pupas
-
-Šī aktivitāte automātiski pārvieto rīsus un pupas traukos ik pēc 2,2 sekundēm. Bērns var arī pieskarties graudiņiem, bet pati šķirošana notiek automātiski. Turklāt kodā ir 18 elementu secība, bet sākumā tiek attēloti tikai 10 graudiņi.
-
-Es to pārveidotu par īstu šķirošanas spēli: bērns pats velk rīsu uz vienu trauku, pupu uz otru. Beigās saņem mierīgu uzmundrinājumu.
-Jāizlabo
-Maigs glāsts
-
-Pašlaik pa līniju automātiski pārvietojas aplītis. Bērnam nav jāseko tam ar pirkstu, lai gan nosaukums un apraksts rada šādu iespaidu.
-
-Es izveidotu īstu pirksta vadīšanas aktivitāti – bērns ar pirkstu seko lēnai, izliektai līnijai.
-Jāizlabo
-Siltās rokas un Roka uz sirds
-
-Abas aktivitātes pašlaik izmanto gandrīz vienādu vizuālo risinājumu – pulsējošu attēlu. Tās īsti neatšķiras pēc darbības.
-
-Es vienu veidotu kā plaukstu sildīšanas vingrinājumu, otru – kā mierīgas elpošanas un sirdspukstu ievērošanas aktivitāti, bet bez sarežģītiem apgalvojumiem par sirdsdarbības nomierināšanu.
-Jāpārdomā
-Auksts–silts
-
-Krāsu maiņa pati par sevi ir interesanta, bet tā nav īsti maņu aktivitāte. Es to pārdēvētu par „Krāsu maiņa” un ievietotu vizuālo aktivitāšu grupā.
-Jāpārdomā
-Kakla atpūta un Noslēguma stiepšanās
-
-Ja aktivitātes nosaukums sola fizisku darbību, tai jābūt redzamai un saprotamai. Citādi labāk tās pārdēvēt par vizuālu atpūtu.
-3. Es pārveidotu arī pašu sadaļu iedalījumu
-Pašlaik ir piecas kategorijas:
-- Elpošana
-- Skaņas un daba
-- Skatiens un kustība
-- Maņas un pieskārieni
-- Klusuma brīži
-Manuprāt, tās nav gluži vienādas pēc būtības. Piemēram, „Klusuma brīži” pārklājas ar pārējām kategorijām.
-
-Es piedāvātu šādu struktūru:
-MIERA BRĪŽA KRĀTUVE
-Piecas skaidras aktivitāšu grupas
-🌬️
-ELPOŠANAS VINGRINĀJUMI
-
-Lēna elpa, elpošanas aplis, burbulis.
-🎵
-SKAŅU PASAULE
-
-Lietus, vējš, jūra, zvaniņš, daba.
-👀
-VIZUĀLĀ ATPŪTA
-
-Mākoņi, ūdens apļi, krāsas, zvaigznes.
-🤲
-KUSTĪBAS UN PIESKĀRIENI
-
-Plaukstas, pēdas, bumbiņa, pirkstu kustības.
-🌿
-MIRKLIS SEV
-
-Klusums, smilšu pulkstenis, mierīga atpūta.
-4. Tehniskie uzlabojumi, kurus es noteikti veiktu
-Pārbaudot kodu, pamanīju vēl dažas lietas.
-1. Taimeris. Poga „Apturēt” faktiski atiestata taimeri. Vajadzētu atšķirt pauzi, turpināšanu un atiestatīšanu.
-2. Skaņa. Kad taimeris beidzas, zvaniņš tiek atskaņots arī tad, ja skaņa ir izslēgta. Es to labotu.
-3. Bez teksta režīms. Tas paslēpj arī elpošanas norādes „Ieelpa”, „Pauze” un „Garā izelpa”. Tādējādi bērns var zaudēt svarīgu vizuālo vadību. Vajadzētu atsevišķi kontrolēt teksta norādes un vizuālos simbolus.
-4. Enkurs. Pašlaik poga tikai parāda gaismas pulsāciju un, ja ieslēgta skaņa, atskaņo toni. Būtu vērtīgi izveidot saprotamu vizuālu atgriešanās pie miera signālu, ko bērns var izmantot pats.
-5. Animācijas. Vajadzētu iespēju samazināt vai izslēgt kustību, jo ne visiem bērniem lēni kustīgi attēli ir patīkami.
-5. Ko es vēl pievienotu
-Man šķiet, ka šajā sadaļā pietrūkst dažas ļoti vienkāršas, bet noderīgas aktivitātes.
-Lielais un mazais aplis
-
-Vēro, kā aplis lēnām palielinās un samazinās.
-Burbuļu vērošana
-
-Vēro, kā burbuļi lēnām paceļas un pazūd.
-Lietus uz ūdens
-
-Vēro, kā ūdenī rodas apļi.
-Smilšu pulkstenis
-
-Vēro, kā smiltis lēnām birst lejup.
-Vieglā spalviņa
-
-Vēro, kā spalviņa lēnām šūpojas.
-Krāsu pārejas
-
-Vēro, kā viena krāsa lēnām pāriet citā.
-6. Mans piedāvājums – kā mēs to pārtaisām
-Es negribētu tagad uzreiz pārrakstīt visus 30 vingrinājumus, pirms esam vienojušies par to, kādu Miera brīža krātuvi vēlamies.
-
-Man ir trīs principi, kurus es ievērotu visā sadaļā:
-- Vienkārša valoda. Bērns saprot, kas jādara, bez skolotāja garas skaidrošanas.
-- Patiesa darbība. Ja rakstīts „pieskaries”, tad tiešām jāpieskaras. Ja rakstīts „seko”, tad bērns pats seko.
-- Nav obligāti jāizpilda. Dažās aktivitātēs bērns vienkārši vēro, citās piedalās. Abas iespējas ir vienlīdz vērtīgas.
-Un es gribētu tev uzdot vienu jautājumu, pirms ķeramies pie koda.
-
-Kādu Miera brīža krātuvi tu pati visvairāk vēlies?
-Pārsvarā mierīgas vizuālas aktivitātes – vērošana, krāsas, daba, skaņas.
-Praktiski vingrinājumi – elpošana, kustības, pieskārieni, darbības ar pirkstiem.
-Abu veidu apvienojums – gan vērošana, gan aktīva darbošanās.
-Sensorā pieredze – dažādas skaņas, kustības, formas, krāsas un sajūtas.
-Vēl kāda piebilde (nav obligāti)
-Visu iepriekš minēto, bet ar īpaši vienkāršu valodu un ļoti pārskatāmu izpildījumu. un ar taviem ieteikumiem
-Nosūtīt izvēli
-Mans mērķis būtu panākt, lai šī sadaļa nav vienkārši skaista animāciju kolekcija, bet patiešām pārdomāta vieta, kur bērns var atrast sev piemērotu atpūtas veidu. Un lai skolotājai nav jāstāsta priekšā, ko katrā ekrānā darīt.
-
-Miera brīža krātuvei izvēlos: abu veidu apvienojumu. Papildus: Visu iepriekš minēto, bet ar īpaši vienkāršu valodu un ļoti pārskatāmu izpildījumu. un ar taviem ieteikumiem
-. Lūdzu, sagatavo pārstrādāto aktivitāšu struktūru un formulējumus.
-Domāja 34s
-Lieliski! Tad es Miera brīža krātuvi veidotu kā daudzveidīgu atpūtas un nomierināšanās vietu, kur bērnam nav visu laiku kaut kas jāizpilda. Dažreiz viņš vēro, dažreiz klausās, dažreiz darbojas pats.
-
-Un es gribu ievērot vienu svarīgu principu: bērnam nav jāuzmin, kas jādara. Katrā aktivitātē ir viens īss nosaukums, viena vienkārša norāde un atbilstoša vizuālā darbība.
-
-Es saglabātu esošo dizainu, pūces identitāti, taimeri, skaņas ieslēgšanu, kontrastu un pilnekrāna režīmu. Mainītu aktivitāšu saturu, iedalījumu un dažas tehniskās funkcijas.
-Miera brīža krātuve – jaunā struktūra
-Es piedāvāju piecas sadaļas.
-MIERA BRĪŽA KRĀTUVE
-Izvēlies, ko šobrīd vēlies darīt.
-🌬️
-ELPOŠANAS BRĪDIS
-
-Elpojam lēni un mierīgi.
-🎵
-SKAŅU PASAULE
-
-Klausāmies dabas skaņās.
-👀
-VĒROŠANAS BRĪDIS
-
-Skatāmies un sekojam.
-🤲
-KUSTĪBAS UN PIESKĀRIENI
-
-Darbojamies ar rokām un ķermeni.
-🌿
-MIRKLIS SEV
-
-Atpūšamies, vērojam un baudām klusumu.
-1. Elpošanas brīdis
-Šeit saglabātu esošo elpošanas apli un burbuli, bet instrukcijas padarītu konkrētākas. Elpošanu nevajadzētu uzspiest vai prasīt aizturēt elpu.
-1. Lielais un mazais aplis
-
-Skaties, kā aplis kļūst lielāks un mazāks.
-
-Vizuāli: aplis lēni palielinās un samazinās. Var elpot līdzi, ja vēlas.
-2. Zelta burbulis
-
-Skaties, kā burbulis lēni paceļas un nolaižas.
-
-Vizuāli: liels, maigi kustīgs burbulis.
-3. Lidojošā sniegpārsliņa
-
-Skaties, kā sniegpārsliņa lēni krīt.
-
-Vizuāli: viena vai dažas lielas sniegpārslas, bez straujas kustības.
-4. Vieglā pūciņa
-
-Pūciņa lēni peld gaisā. Vari tai sekot ar acīm.
-
-Vizuāli: viena pūciņa lēni pārvietojas pa ekrānu.
-2. Skaņu pasaule
-Šajā sadaļā galvenais ir klausīties. Es noteikti saglabātu dabas skaņas, jo tās ir laba alternatīva ekrāna aktivitātēm.
-Aktivitāte	Teksts bērnam
-Lietus lāses	Klausies, kā līst lietus.
-Meža skaņas	Klausies vēja un lapu skaņās.
-Jūras viļņi	Klausies, kā viļņi šalc.
-Mazais zvaniņš	Klausies zvaniņa skaņu, līdz tā apklust.
-Kamīna uguns	Klausies, kā sprakšķ uguns.
-Vasaras vakars	Klausies sienāžu dziesmās.
-Svarīga izmaiņa: zvaniņa aktivitātē nevajag atkārtotu skaņu bez pārtraukuma. Labāk viens maigs zvaniņš, tad pauze, lai bērns var saklausīt skaņas izdzišanu.
-
-Skaņām jābūt izslēdzamām, ar regulējamu skaļumu, un tās nedrīkst automātiski sākt skanēt.
-3. Vērošanas brīdis
-Šī varētu kļūt par vienu no skaistākajām sadaļām. Te bērnam nav nekas jādara, tikai jāskatās.
-1. Mākoņa ceļš
-
-Skaties, kā mākonis peld pa debesīm.
-2. Krāsu dejas
-
-Skaties, kā krāsas lēni mainās.
-3. Zvaigžņu mirdzums
-
-Skaties, kā iemirdzas zvaigznes.
-4. Ūdens apļi
-
-Skaties, kā ūdenī rodas apļi.
-5. Mēness ceļš
-
-Seko mēnesim ar acīm.
-6. Šūpojošie zari
-
-Skaties, kā zari lēni šūpojas.
-7. Burbuļu vērošana
-
-Skaties, kā burbuļi lido un pazūd.
-4. Kustības un pieskārieni
-Šeit gribētu īstas darbības, nevis tikai animācijas, kas darbojas bērna vietā.
-Aktivitāte	Teksts bērnam	Darbība
-Siltās plaukstas	Saberzē plaukstas kopā.	Bērns pats saberzē rokas.
-Pēdas uz grīdas	Sajūti, kā pēdas pieskaras grīdai.	Pēdu atbalsts pret grīdu.
-Sajūtu bumbiņa	Saspied bumbiņu un atlaid.	Interaktīva bumbiņa, kas reaģē uz pieskārienu; vēl labāk, ja ir arī īsta bumbiņa.
-Pirksta ceļš	Velc pirkstu pa līkumoto ceļu.	Bērns pats seko līnijai.
-Rīsi un pupas	Ievieto rīsus un pupas pareizajos traukos.	Īsta šķirošana, velkot graudiņus.
-Roku vilnis	Lēni pacel rokas un nolaid.	Viegla kustība pēc izvēles.
-Pirkstu lietus	Viegli pieskaries pilieniem.	Ekrānā parādās maigi ūdens apļi.
-Šeit būtu viena būtiska piebilde: bērnam nav obligāti jāveic kustības, kuras viņam nav ērtas. Var izmantot arī tikai skatīšanos vai pieskārienu ekrānam.
-5. Mirklis sev
-Šī sadaļa paredzēta situācijām, kad bērnam vienkārši vajag pauzi.
-1. Smilšu pulkstenis
-
-Skaties, kā smiltis lēni birst.
-
-1, 2 vai 3 minūtes.
-2. Krāsu pārejas
-
-Skaties, kā viena krāsa pāriet citā.
-3. Vieglā spalviņa
-
-Skaties, kā spalviņa lēni šūpojas.
-4. Klusais brīdis
-
-Vari vienkārši atpūsties.
-
-Bez uzdevuma, bez skaņas, bez prasības kaut ko izpildīt.
-6. Kas notiek, kad aktivitāte beidzas?
-Šo daļu es arī mainītu. Pašlaik noslēguma ekrāns ir diezgan tehnisks. Gribētos, lai bērnam ir patīkama pāreja atpakaļ uz mācībām.
-
-Es piedāvātu šādus īsus tekstus, kurus var mainīt:
-🌿
-Miera brīdis noslēdzies!
-Tagad vari turpināt savu dienu.
-TURPINĀT
-VĒL ATPŪSTIES
-Noslēguma ekrāna ideja.
-Es pievienotu arī iespēju:
-- atkārtot to pašu aktivitāti;
-- izvēlēties citu aktivitāti;
-- atgriezties mācību uzdevumā;
-- doties uz sākumu.
-Nevajag obligāti paziņot, ka bērns ir kļuvis mierīgs vai ka viņam tagad jābūt gatavam strādāt. Katrs bērns atpūšas citādi.
-7. Tehniskās izmaiņas, kuras iekļautu jaunajā versijā
-Šīs ir svarīgas, lai viss būtu ne tikai skaists, bet arī ērti lietojams.
-Funkcija	Ko mainīt
-Taimeris	Atsevišķas pogas Pauze, Turpināt, Sākt no jauna.
-Skaņa	Izslēgta skaņa nozīmē, ka nav arī noslēguma zvaniņa.
-Skaļums	Atsevišķa skaļuma regulēšana.
-Bez teksta	Paslēpj tikai tekstu, nevis būtiskās vizuālās norādes.
-Kontrasts	Pietiekami izteiktas krāsas un salasāmi simboli.
-Pilnekrāns	Ērta atgriešanās bez nejaušas aizvēršanas.
-Pieskārieni	Visas darbības darbojas gan ar pirkstu, gan peli.
-Animācijas	Iespēja samazināt kustību vai apturēt animāciju.
-Enkurs	Vienmēr pieejama atsevišķa, vienkārša atgriešanās pie izvēlētās aktivitātes.
-Par enkuru: es to saglabātu kā atsevišķu pogu, nevis vēl vienu obligātu uzdevumu. Piemēram, pieskaroties enkuram, parādās mierīgs, pazīstams simbols, kas lēni pulsē. Bērns var uz to paskatīties, pieskarties un atgriezties pie tā, ko darīja.
-8. Ko saglabājam un ko pārveidojam?
-Lai būtu skaidrs, kā rīkoties ar esošo failu:
-Esošā aktivitāte	Lēmums
-Lēns aplis	Pārdēvēt par Lielo un mazo apli
-Zelta burbulis	Saglabāt, mainīt norādi
-Sniegpārsliņa	Saglabāt, mainīt norādi
-Siltās rokas	Pārveidot par Siltajām plaukstām
-Roka uz sirds	Izņemt vai pārveidot, lai nav dublēšanās
-Lēnie pleci	Izņemt no šīs versijas
-Lietus, vējš, viļņi, zvaniņš	Saglabāt
-Kamīns, vasaras vakars	Saglabāt
-Mākoņi, zvaigznes, ūdens apļi, mēness, zari	Saglabāt
-Lēnie plankumi	Pārdēvēt par Krāsu dejām
-Rīsi un pupas	Pārveidot par īstu šķirošanas spēli
-Kājas uz grīdas	Saglabāt, vienkāršot norādi
-Silti vaigi	Pārdēvēt un pārveidot
-Sajūtu bumbiņa	Saglabāt
-Maigs glāsts	Pārveidot par Pirksta ceļu
-Auksts–silts	Izņemt, jo ekrāna krāsas nerada temperatūras sajūtu
-Klusuma minūte	Saglabāt kā Smilšu pulksteni
-Krāsu elpa	Apvienot ar Krāsu pārejām
-Kakla atpūta	Izņemt
-Roku vilnis	Saglabāt un precizēt darbību
-Pēdu pārlikšana	Aizstāt ar Pēdām uz grīdas
-Noslēguma stiepšanās	Izņemt, aizstāt ar brīvas atpūtas aktivitāti
-9. Mans galīgais ieteikums
-Ieteicamais jaunās versijas apjoms
-28
-Aktivitātes
-
-Piecas skaidras grupas
-3
-Laika izvēles
-
-1, 2 un 3 minūtes
-Es vēl gribētu ievērot četrus noteikumus visā krātuvē:
-1. Vienā ekrānā tikai viena galvenā darbība.
-2. Norādes īsas, ar vienkāršiem vārdiem un lielu burtu izmēru.
-3. Nekādu mirgojošu, strauju vai pārlieku kustīgu animāciju.
-4. Bērns drīkst aktivitāti pārtraukt jebkurā brīdī.
-Un vēl viena lieta, kuru es uzskatu par ļoti svarīgu: nevajag visām 28 aktivitātēm izmantot vienu un to pašu animācijas principu. Ja visur tikai kaut kas lēni pulsē, bērnam ātri kļūst garlaicīgi. Vienā aktivitātē jāvēro, citā jāklausās, citā jāseko ar pirkstu, citā jāšķiro, citā vienkārši jāatpūšas.
-
-Tādējādi Miera brīža krātuve būs patiesi daudzveidīga.
-
-Es ieteiktu šo struktūru apstiprināt kā jaunās versijas pamatu un pēc tam pārveidot visu esošo HTML failu, saglabājot tā pašreizējo vizuālo identitāti un strādājošās funkcijas. Nevis veidot jaunu, atsevišķu lapu, bet uzlabot tieši esošo failu.    #activity-view { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miera brīža krātuve</title>
+  <style>
+    :root { --bg: #f6f4ee; --surface: #ffffff; --ink: #2c3531; --muted: #5d6963; --border: #e0dbd0; --accent: #4f7d63; --accent-soft: #e6efe9; --bell: #c89d3c; --shadow: 0 8px 24px rgba(44, 53, 49, 0.08); }
+    body.high-contrast { --bg: #e9eee9; --surface: #ffffff; --ink: #121815; --muted: #2c3832; --border: #7d9486; --accent: #26543d; --accent-soft: #d1e3d8; --bell: #8f6510; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; user-select: none; }
+    header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; background: rgba(246, 244, 238, 0.95); backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--border); flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; font-weight: 800; }
+    .brand-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 10px 16px; font-size: 0.96rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform 0.14s ease, background 0.2s ease; }
+    .btn:active { transform: scale(0.97); }
+    .btn.active-toggle { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-sound.on { background: var(--bell); color: #fff; border-color: var(--bell); }
+    main { max-width: 1240px; margin: 0 auto; padding: 20px 22px 96px; }
+    .subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 16px; font-weight: 600; }
+    .categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; scrollbar-width: none; }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn { flex: 0 0 auto; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 20px; padding: 13px 18px; font-size: 1.04rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 20px rgba(79, 125, 99, 0.22); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 20px 18px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); transition: transform 0.18s ease, border-color 0.2s ease; }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .pecs-box { width: 64px; height: 64px; border-radius: 18px; background: var(--bg); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+    .card-num { font-size: 0.85rem; font-weight: 700; color: var(--muted); background: var(--bg); padding: 5px 10px; border-radius: 999px; }
+    .card-title { font-size: 1.24rem; font-weight: 800; line-height: 1.25; }
+    .card-desc { font-size: 1.02rem; color: var(--muted); line-height: 1.4; }
+    #activity-view { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
     #activity-view.open { display: block; }
     #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .act-topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 150; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 12px 18px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid rgba(44, 53, 49, 0.12); flex-wrap: wrap;
-    }
+    .act-topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px); border-bottom: 1.5px solid rgba(44, 53, 49, 0.12); flex-wrap: wrap; }
     #activity-view.dark-mode .act-topbar { background: rgba(22, 29, 44, 0.86); border-bottom-color: rgba(255, 255, 255, 0.14); }
     .vol-box { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1.5px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
-    .act-center {
-      position: fixed; top: 76px; bottom: 112px; left: 0; right: 0; z-index: 20;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 12px 20px;
-    }
+    .act-center { position: fixed; top: 76px; bottom: 112px; left: 0; right: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 12px 20px; }
     .act-title { font-size: clamp(1.85rem, 3.8vw, 2.8rem); font-weight: 800; }
     .act-instruction { font-size: clamp(1.2rem, 2.2vw, 1.7rem); color: var(--muted); max-width: 820px; line-height: 1.35; font-weight: 600; }
     #activity-view.dark-mode .act-instruction { color: #cbd5e1; }
     .act-center.no-text .act-title, .act-center.no-text .act-instruction { display: none; }
     .stage { width: 100%; max-width: 1040px; flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
-    .act-bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 160; background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px); border-top: 1.5px solid rgba(44, 53, 49, 0.12); padding: 10px 18px 14px;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
+    .act-bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 160; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-top: 1.5px solid rgba(44, 53, 49, 0.12); padding: 10px 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     #activity-view.dark-mode .act-bottom-bar { background: rgba(22, 29, 44, 0.9); border-top-color: rgba(255, 255, 255, 0.14); }
     .progress-track { width: 100%; max-width: 860px; height: 7px; background: rgba(44, 53, 49, 0.15); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 100%; background: var(--accent); border-radius: 999px; transition: width 0.15s linear; }
     .timer-controls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    .timer-readout {
-      font-size: 1.2rem; font-weight: 800; padding: 9px 16px; border-radius: 14px; background: var(--bg);
-      border: 1.5px solid var(--border); color: var(--ink); font-variant-numeric: tabular-nums; min-width: 86px; text-align: center;
-    }
-    .timer-btn {
-      border: 1.5px solid var(--border); background: #fff; color: #1f2924; border-radius: 14px;
-      padding: 10px 16px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
+    .timer-readout { font-size: 1.2rem; font-weight: 800; padding: 9px 16px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--border); color: var(--ink); font-variant-numeric: tabular-nums; min-width: 86px; text-align: center; }
+    .timer-btn { border: 1.5px solid var(--border); background: #fff; color: #1f2924; border-radius: 14px; padding: 10px 16px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .timer-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    #anchor-overlay, #end-transition {
-      display: none; position: fixed; inset: 0; background: rgba(246, 244, 238, 0.97); z-index: 260;
-      flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; color: var(--ink);
-    }
+    #anchor-overlay, #end-transition { display: none; position: fixed; inset: 0; background: rgba(246, 244, 238, 0.97); z-index: 260; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; color: var(--ink); }
     #anchor-overlay.open, #end-transition.open { display: flex; }
-    .anchor-circle {
-      width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, #fffbe8 0%, #e6efe9 70%, #4f7d63 100%);
-      display: flex; align-items: center; justify-content: center; font-size: 3.4rem; cursor: pointer;
-      box-shadow: 0 0 0 12px rgba(79, 125, 99, 0.15); animation: anchorPulse 4s ease-in-out infinite;
-    }
+    .anchor-circle { width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, #fffbe8 0%, #e6efe9 70%, #4f7d63 100%); display: flex; align-items: center; justify-content: center; font-size: 3.4rem; cursor: pointer; box-shadow: 0 0 0 12px rgba(79, 125, 99, 0.15); animation: anchorPulse 4s ease-in-out infinite; }
     @keyframes anchorPulse { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.08); } }
     .end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 720px; }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand"><span class="brand-dot"></span><span>Miera brīža krātuve</span></div>
-    <div class="top-actions">
-      <button class="btn" id="top-no-text" type="button" onclick="toggleNoText()">Bez teksta</button>
-      <button class="btn" id="top-contrast" type="button" onclick="toggleContrast()">☀️ Kontrasts</button>
-      <button class="btn" type="button" onclick="toggleFullscreen()">Pilnekrāns</button>
-    </div>
-  </header>
-
-  <main>
-    <div class="subtitle">Izvēlies, ko šobrīd vēlies darīt.</div>
-    <div class="categories" id="categories"></div>
-    <div class="grid" id="activities-grid"></div>
-  </main>
-
-  <div id="activity-view">
-    <canvas id="bg-canvas"></canvas>
-    <div class="act-topbar">
-      <button class="btn" type="button" onclick="closeActivity()">← Atpakaļ</button>
-      <div class="top-actions">
-        <button class="btn btn-sound" id="sound-toggle-btn" type="button" onclick="toggleSound()">🔇 Skaņa: Izsl.</button>
-        <label class="vol-box" title="Skaļums">🔉 <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.6" oninput="setVolume(this.value)" style="width:74px; accent-color:var(--accent);"></label>
-        <button class="btn" id="motion-btn" type="button" onclick="toggleReducedMotion()">🌿 Kustība: Parasta</button>
-        <button class="btn" type="button" onclick="openAnchor()">👁️ Enkurs</button>
-        <button class="btn" id="act-no-text" type="button" onclick="toggleNoText()">Bez teksta</button>
-        <button class="btn" id="act-contrast" type="button" onclick="toggleContrast()">☀️ Kontrasts</button>
-      </div>
-    </div>
-
-    <div class="act-center" id="act-center">
-      <div class="act-title" id="act-title"></div>
-      <div class="stage" id="act-stage"></div>
-      <div class="act-instruction" id="act-instruction"></div>
-    </div>
-
-    <div class="act-bottom-bar">
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="timer-controls">
-        <span class="timer-readout" id="timer-display">00:00</span>
-        <button class="timer-btn" id="tbtn-60" type="button" onclick="startTimer(60)">1 min</button>
-        <button class="timer-btn" id="tbtn-120" type="button" onclick="startTimer(120)">2 min</button>
-        <button class="timer-btn" id="tbtn-180" type="button" onclick="startTimer(180)">3 min</button>
-        <button class="timer-btn" id="pause-btn" type="button" onclick="togglePauseTimer()">Pauze</button>
-        <button class="timer-btn" type="button" onclick="resetTimer()">Sākt no jauna</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="anchor-overlay" onclick="closeAnchor()">
-    <div class="anchor-circle">🌿</div>
-    <h2 style="font-size:1.8rem; font-weight:800;">Atgriežamies mierā</h2>
-    <p style="font-size:1.15rem; color:var(--muted);">Paskaties uz apli un pieskaries tam, lai turpinātu.</p>
-  </div>
-
-  <div id="end-transition">
-    <div style="font-size:3.2rem;">🌿</div>
-    <h2 style="font-size:clamp(1.8rem, 4vw, 2.6rem); font-weight:800;">Miera brīdis noslēdzies!</h2>
-    <p style="font-size:1.2rem; color:var(--muted);">Tagad vari turpināt savu dienu.</p>
-    <div class="end-btns">
-      <button class="btn" type="button" onclick="repeatActivity()" style="font-size:1.1rem; padding:14px 22px;">↻ Atkārtot</button>
-      <button class="btn" type="button" onclick="closeActivity()" style="font-size:1.1rem; padding:14px 22px;">← Izvēlēties citu aktivitāti</button>
-      <a class="btn" href="index.html" style="font-size:1.1rem; padding:14px 22px; text-decoration:none;">🏠 Uz sākumu</a>
-    </div>
-  </div>
-
-  <a href="index.html" style="position:fixed;bottom:22px;right:30px;z-index:50;background:#fff;color:#0F172A;border:3px solid #2563EB;border-radius:18px;padding:12px 22px;font-size:1.15rem;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;gap:8px;">🏠 Sākums</a>
-
-  <script src="miera_kratuve.js"></script>
 </body>
 </html>
