@@ -25,7 +25,7 @@ const ACTIVITIES = [
   { id: "v1", cat: "gaze", title: "Mākoņa ceļš", desc: "Skaties, kā mākonis peld pa debesīm.", icon: "☁️", bg: "#eef1f7", kind: "cloud", sound: "wind" },
   { id: "v2", cat: "gaze", title: "Krāsu dejas", desc: "Skaties, kā krāsas lēni mainās.", icon: "🎨", bg: "#efeef7", kind: "blobs", sound: "waves" },
   { id: "v3", cat: "gaze", title: "Zvaigžņu mirdzums", desc: "Skaties, kā pa vienai iemirdzas zvaigznes.", icon: "✨", bg: "#1e2536", dark: true, kind: "stars", sound: "bell" },
-  { id: "v4", cat: "gaze", title: "Ūdens apļi", desc: "Skaties, kā ūdenī rodas apļi.", icon: "💧", bg: "#e7f2f7", kind: "ripples", sound: "waves" },
+  { id: "v4", cat: "gaze", title: "Ūdens apļi", desc: "Skaties, kā ūdenī rodas apļi.", icon: "💧", bg: "#e7f2f7", kind: "ripples", sound: "water_drops" },
   { id: "v5", cat: "gaze", title: "Mēness ceļš", desc: "Seko mēnesim ar acīm.", icon: "🌙", bg: "#1b2233", dark: true, kind: "moon", sound: "bell" },
   { id: "v6", cat: "gaze", title: "Šūpojošie zari", desc: "Skaties, kā zari lēni šūpojas.", icon: "🌿", bg: "#e8f0eb", kind: "tree", sound: "wind" },
   { id: "v7", cat: "gaze", title: "Burbuļu vērošana", desc: "Skaties, kā burbuļi lido un pazūd.", icon: "🫧", bg: "#e8f3f8", kind: "bubbles_up", sound: "waves" },
@@ -37,7 +37,7 @@ const ACTIVITIES = [
   { id: "t4", cat: "touch", title: "Pirksta ceļš", desc: "Velc pirkstu pa līkumoto ceļu.", icon: "〰️", bg: "#eef4f0", kind: "finger_path", sound: "none" },
   { id: "t5", cat: "touch", title: "Rīsi un pupas", desc: "Velc rīsus un pupas pareizajos traukos.", icon: "🥣", bg: "#f4efe5", kind: "sort_game", sound: "none" },
   { id: "t6", cat: "touch", title: "Roku vilnis", desc: "Lēni pacel rokas un nolaid.", icon: "🌊", bg: "#e6f0f4", kind: "arm_wave", sound: "waves" },
-  { id: "t7", cat: "touch", title: "Pirkstu lietus", desc: "Viegli pieskaries ekrānam un vēro apļus.", icon: "💧", bg: "#e7f2f7", kind: "touch_ripples", sound: "waves" },
+  { id: "t7", cat: "touch", title: "Pirkstu lietus", desc: "Viegli pieskaries ekrānam un vēro apļus.", icon: "💧", bg: "#e7f2f7", kind: "touch_ripples", sound: "water_drops" },
 
   // 5. MIRKLIS SEV (4)
   { id: "q1", cat: "quiet", title: "Smilšu pulkstenis", desc: "Skaties, kā smiltis lēni birst lejup.", icon: "⏳", bg: "#f4efe2", kind: "hourglass", sound: "none" },
@@ -126,22 +126,35 @@ function playSingleBell() {
   } catch (e) {}
 }
 
-function playSoftClick(freq = 480) {
+/* DZIDRAS ŪDENS LĀSES SKAŅA */
+function playWaterDropSound(pitchBoost = 1) {
   if (!soundEnabled) return;
   ensureAudio();
   try {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-    osc.type = "sine"; osc.frequency.setValueAtTime(freq, now);
+    const baseFreq = (520 + Math.random() * 260) * pitchBoost;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(baseFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.65, now + 0.085);
+
+    const vol = Math.max(0.001, 0.14 * soundVolume);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.001, 0.08 * soundVolume), now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
     osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(now); osc.stop(now + 0.16);
+    osc.start(now); osc.stop(now + 0.18);
   } catch (e) {}
 }
 
+function playSoftClick(freq = 480) {
+  playWaterDropSound(freq / 520);
+}
+
+/* PATĪKAMAS, DABISKAS SKAŅAS BEZ ASAS ŠALKOŅAS */
 function startAmbientSound(type) {
   stopAmbientSound();
   if (!soundEnabled || !type || type === "none") return;
@@ -149,7 +162,6 @@ function startAmbientSound(type) {
   if (!audioCtx) return;
 
   if (type === "bell") {
-    // Viens maigs zvaniņš un ilga pauze (16 sek.), lai bērns dzird izdzišanu
     playSingleBell();
     bellLoopTimer = setInterval(() => {
       if (soundEnabled && currentSoundType === "bell" && !timerPaused) playSingleBell();
@@ -158,39 +170,81 @@ function startAmbientSound(type) {
     return;
   }
 
+  if (type === "water_drops") {
+    playWaterDropSound();
+    const dropInt = setInterval(() => {
+      if (soundEnabled && currentSoundType === "water_drops" && !timerPaused) playWaterDropSound();
+    }, 2400);
+    activeAudioCleanup = () => clearInterval(dropInt);
+    return;
+  }
+
+  if (type === "crickets") {
+    const crInt = setInterval(() => {
+      if (!soundEnabled || currentSoundType !== "crickets" || timerPaused || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      [0, 0.14].forEach(offset => {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(4150, now + offset);
+        const v = Math.max(0.0005, 0.035 * soundVolume);
+        g.gain.setValueAtTime(0.0001, now + offset);
+        g.gain.exponentialRampToValueAtTime(v, now + offset + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.09);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now + offset); osc.stop(now + offset + 0.1);
+      });
+    }, 2200);
+    activeAudioCleanup = () => clearInterval(crInt);
+    return;
+  }
+
   try {
-    const bufferSize = audioCtx.sampleRate * 3;
+    const bufferSize = audioCtx.sampleRate * 4;
     const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     const data = noiseBuffer.getChannelData(0);
-    let lastOut = 0;
+    let b0 = 0, b1 = 0, b2 = 0;
     for (let i = 0; i < bufferSize; i++) {
       const white = Math.random() * 2 - 1;
-      data[i] = (lastOut + 0.03 * white) / 1.03;
-      lastOut = data[i];
-      data[i] *= (type === "fire" && Math.random() < 0.003) ? 8.5 : 2.5;
+      // Siltāks "rozā/brūnais" filtrs bez čirkstošas šalkoņas
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      let sample = (b0 + b1 + b2) * 0.65;
+      if (type === "fire" && Math.random() < 0.0008) sample += (Math.random() * 2 - 1) * 0.55;
+      data[i] = sample;
     }
+
     const src = audioCtx.createBufferSource();
     src.buffer = noiseBuffer; src.loop = true;
 
-    const filter = audioCtx.createBiquadFilter();
+    const lowpass = audioCtx.createBiquadFilter();
+    lowpass.type = "lowpass";
     const lfo = audioCtx.createOscillator();
     const lfoGain = audioCtx.createGain();
     const master = audioCtx.createGain();
-    master.gain.setValueAtTime(Math.max(0.001, 0.18 * soundVolume), audioCtx.currentTime);
+    master.gain.setValueAtTime(Math.max(0.001, 0.16 * soundVolume), audioCtx.currentTime);
 
-    if (type === "rain") { filter.type = "bandpass"; filter.frequency.value = 1400; filter.Q.value = 0.7; lfo.frequency.value = 0.3; lfoGain.gain.value = 220; }
-    else if (type === "wind") { filter.type = "bandpass"; filter.frequency.value = 420; filter.Q.value = 2.0; lfo.frequency.value = 0.1; lfoGain.gain.value = 190; }
-    else if (type === "fire") { filter.type = "lowpass"; filter.frequency.value = 680; lfo.frequency.value = 0.8; lfoGain.gain.value = 180; }
-    else if (type === "crickets") { filter.type = "bandpass"; filter.frequency.value = 3600; filter.Q.value = 6.0; lfo.frequency.value = 3.2; lfoGain.gain.value = 600; }
-    else { filter.type = "lowpass"; filter.frequency.value = 480; lfo.frequency.value = 0.13; lfoGain.gain.value = 300; }
+    if (type === "rain") {
+      lowpass.frequency.value = 620;
+      lfo.frequency.value = 0.18; lfoGain.gain.value = 90;
+    } else if (type === "wind") {
+      lowpass.frequency.value = 340;
+      lfo.frequency.value = 0.09; lfoGain.gain.value = 130;
+    } else if (type === "fire") {
+      lowpass.frequency.value = 460;
+      lfo.frequency.value = 0.5; lfoGain.gain.value = 80;
+    } else {
+      // Jūras viļņi — lēna, dziļa elpa
+      lowpass.frequency.value = 280;
+      lfo.frequency.value = 0.11; lfoGain.gain.value = 170;
+    }
 
-    lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
-    src.connect(filter); filter.connect(master); master.connect(audioCtx.destination);
+    lfo.connect(lfoGain); lfoGain.connect(lowpass.frequency);
+    src.connect(lowpass); lowpass.connect(master); master.connect(audioCtx.destination);
     src.start(); lfo.start();
     activeAudioCleanup = () => { try { src.stop(); lfo.stop(); } catch (e) {} };
   } catch (e) {}
 }
-
 /* TAIMERIS (ar atsevišķu Pauze / Turpināt un Sākt no jauna) */
 let timerTotal = 0;
 let timerRemainingMs = 0;
@@ -579,19 +633,27 @@ function openActivityById(id) {
     const b = document.getElementById("sq-ball");
     b.onpointerdown = () => { b.style.transform = "scale(0.76)"; b.textContent = "Saspiežam..."; playSoftClick(340); };
     b.onpointerup = b.onpointerleave = () => { b.style.transform = "scale(1)"; b.textContent = "Pieskaries un turi"; };
+     } else if (act.kind === "ripples") {
+    stage.innerHTML = `<canvas id="ripples-canvas" width="760" height="360" style="max-width:94vw;border-radius:28px;background:linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);box-shadow:inset 0 -20px 50px rgba(2,132,199,0.12);"></canvas>`;
+    initFallingDropsCanvas();
   } else if (act.kind === "touch_ripples") {
-    stage.innerHTML = `<div id="tap-pond" style="width:min(88vw,720px);height:min(44vh,300px);border-radius:28px;background:rgba(255,255,255,0.55);border:2px solid #bae6fd;position:relative;overflow:hidden;cursor:pointer;"></div>`;
+    stage.innerHTML = `<div id="tap-pond" style="width:min(95vw,920px);height:min(62vh,460px);border-radius:28px;background:linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);border:2.5px solid #7dd3fc;position:relative;overflow:hidden;cursor:pointer;box-shadow:inset 0 0 40px rgba(2,132,199,0.1);"></div>`;
     const pond = document.getElementById("tap-pond");
     pond.onpointerdown = (e) => {
       const rect = pond.getBoundingClientRect();
-      const ring = document.createElement("div");
-      ring.style.cssText = `position:absolute;left:${e.clientX - rect.left - 20}px;top:${e.clientY - rect.top - 20}px;width:40px;height:40px;border-radius:50%;border:3px solid #0284c7;pointer-events:none;transition:all 1.6s ease-out;opacity:0.9;`;
-      pond.appendChild(ring);
-      playSoftClick(520);
-      requestAnimationFrame(() => { ring.style.transform = "scale(5.5)"; ring.style.opacity = "0"; });
-      setTimeout(() => ring.remove(), 1700);
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      playWaterDropSound();
+      [0, 180, 360].forEach((delay, idx) => {
+        setTimeout(() => {
+          const ring = document.createElement("div");
+          ring.style.cssText = `position:absolute;left:${x - 16}px;top:${y - 16}px;width:32px;height:32px;border-radius:50%;border:${3 - idx * 0.5}px solid rgba(2,132,199,${0.8 - idx * 0.2});pointer-events:none;transition:all 2.1s ease-out;opacity:0.9;`;
+          pond.appendChild(ring);
+          requestAnimationFrame(() => { ring.style.transform = "scale(7.5)"; ring.style.opacity = "0"; });
+          setTimeout(() => ring.remove(), 2200);
+        }, delay);
+      });
     };
-  } else if (act.kind === "stars") {
+else if (act.kind === "stars") {
     stage.innerHTML = `<div id="stars-wrap" style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center;">${[0,1,2,3,4].map(() => `<span class="star-item" style="font-size:4.2rem;opacity:0.15;">⭐</span>`).join("")}</div>`;
   } else if (act.kind === "hourglass") {
     stage.innerHTML = `<canvas id="hg-canvas" width="260" height="280"></canvas>`;
@@ -681,6 +743,50 @@ function startMainSceneLoop() {
 }
 
 /* 5. GALVENĀS IZVĒLNES UZZĪMĒŠANA */
+function initFallingDropsCanvas() {
+  const c = document.getElementById("ripples-canvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const ripples = [];
+  let drop = { x: c.width / 2, y: 20, targetY: 225, vy: 3.2, active: true };
+
+  function drawDrops() {
+    if (!document.getElementById("ripples-canvas")) return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "rgba(2, 132, 199, 0.08)";
+    ctx.fillRect(0, 175, c.width, c.height - 175);
+
+    if (!reducedMotion && !timerPaused) {
+      if (drop.active) {
+        drop.y += drop.vy; drop.vy += 0.14;
+        if (drop.y >= drop.targetY) {
+          drop.active = false;
+          playWaterDropSound();
+          ripples.push({ x: drop.x, y: drop.targetY, r: 6, alpha: 0.85 });
+          setTimeout(() => ripples.push({ x: drop.x, y: drop.targetY, r: 6, alpha: 0.65 }), 280);
+          setTimeout(() => { drop = { x: 140 + Math.random() * (c.width - 280), y: 15, targetY: 195 + Math.random() * 95, vy: 3.0, active: true }; }, 1900);
+        }
+      }
+      ripples.forEach(rp => { rp.r += 1.15; rp.alpha -= 0.0055; });
+    }
+
+    if (drop.active) {
+      ctx.fillStyle = "#0284c7";
+      ctx.beginPath(); ctx.moveTo(drop.x, drop.y - 14);
+      ctx.quadraticCurveTo(drop.x + 11, drop.y + 4, drop.x, drop.y + 10);
+      ctx.quadraticCurveTo(drop.x - 11, drop.y + 4, drop.x, drop.y - 14); ctx.fill();
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(2, 132, 199, ${rp.alpha})`; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r * 2.2, rp.r * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    requestAnimationFrame(drawDrops);
+  }
+  requestAnimationFrame(drawDrops);
+}
 function renderCategories() {
   document.getElementById("categories").innerHTML = CATEGORIES.map(c => `
     <button class="cat-btn ${c.id === activeCategory ? "active" : ""}" type="button" onclick="selectCategory('${c.id}')">
