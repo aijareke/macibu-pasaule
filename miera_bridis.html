@@ -249,6 +249,7 @@
       { id: "touch", label: "Maņas un pieskārieni", icon: "sort" },
       { id: "quiet", label: "Klusuma brīži", icon: "quiet" }
     ];
+
     const ACTIVITIES = [
       { id: "b1", cat: "breath", title: "Lēns aplis", desc: "Garāka izelpa kopā ar apli.", icon: "breath", bg: "#e8f2ec", kind: "breath", sound: "waves" },
       { id: "b2", cat: "breath", title: "Zelta burbulis", desc: "Burbulis ceļas un lēni rimst.", icon: "bubble", bg: "#faf3e0", kind: "bubble", sound: "bell" },
@@ -281,6 +282,7 @@
       { id: "q5", cat: "quiet", title: "Pēdu pārlikšana", desc: "Mierīgs līdzsvars.", icon: "feet", bg: "#ecece6", kind: "pecs", sound: "bell" },
       { id: "q6", cat: "quiet", title: "Noslēguma stiepšanās", desc: "Lēna iziešana no miera.", icon: "tree", bg: "#ebf2ec", kind: "tree", sound: "wind" }
     ];
+
     let activeCategory = "breath", currentActivity = ACTIVITIES[0], noTextMode = false, highContrastMode = false;
     let audioCtx = null, ambientNodes = null, soundEnabled = false, currentSoundType = "rain", bellLoopTimer = null;
     let timerTotal = 0, timerLeft = 0, timerEndAt = 0, lastDisplayedSec = -1, lastFadeSec = -1;
@@ -521,6 +523,7 @@
         canvasRafId = requestAnimationFrame(drawWaves);
       }
     }
+
     function startLavaAnimation() {
       stopLavaAnimation();
       const layer = document.getElementById("ambient-bg-layer");
@@ -558,7 +561,169 @@
 
     const SORT_SEQ = ["rice","bean","rice","rice","bean","rice","bean","rice","bean","rice","bean","rice","bean","rice","bean","rice","bean","rice"];
 
-        function renderActivities() {
+    function stopAllActivityLoops() {
+      stopCanvasAnimation();
+      stopLavaAnimation();
+      if (sceneRafId) { cancelAnimationFrame(sceneRafId); sceneRafId = null; }
+      if (sortInterval) { clearInterval(sortInterval); sortInterval = null; }
+      if (colorInterval) { clearInterval(colorInterval); colorInterval = null; }
+      if (endPauseTimeout) { clearTimeout(endPauseTimeout); endPauseTimeout = null; }
+    }
+
+    function updateTimerButtons(activeSec) {
+      [60, 120, 180].forEach(sec => {
+        const btn = document.getElementById("tbtn-" + sec);
+        if (btn) btn.classList.toggle("active", activeSec === sec);
+      });
+    }
+
+    function stopTimerAndReset() {
+      if (timerRafId) { cancelAnimationFrame(timerRafId); timerRafId = null; }
+      timerTotal = 0; timerLeft = 0; timerEndAt = 0; lastDisplayedSec = -1; lastFadeSec = -1; lastTimeRatio = 1;
+      const disp = document.getElementById("timer-display");
+      if (disp) disp.textContent = "00:00";
+      const fill = document.getElementById("progress-fill");
+      if (fill) fill.style.width = "100%";
+      updateTimerButtons(0);
+    }
+
+    function startTimer(seconds) {
+      stopTimerAndReset();
+      timerTotal = seconds;
+      timerLeft = seconds;
+      timerEndAt = performance.now() + seconds * 1000;
+      lastTimeRatio = 1;
+      updateTimerButtons(seconds);
+      const disp = document.getElementById("timer-display");
+      const fill = document.getElementById("progress-fill");
+
+      function tick(now) {
+        const remMs = Math.max(0, timerEndAt - now);
+        timerLeft = remMs / 1000;
+        lastTimeRatio = timerTotal > 0 ? timerLeft / timerTotal : 0;
+
+        const secInt = Math.ceil(timerLeft);
+        if (secInt !== lastDisplayedSec) {
+          lastDisplayedSec = secInt;
+          if (disp) disp.textContent = formatTime(secInt);
+        }
+        if (fill) fill.style.width = `${Math.max(0, lastTimeRatio * 100)}%`;
+
+        if (timerLeft <= 10 && timerLeft > 0 && secInt !== lastFadeSec) {
+          lastFadeSec = secInt;
+          fadeOutAmbientSound(timerLeft);
+        }
+
+        if (remMs <= 0) {
+          timerRafId = null;
+          stopAmbientSound();
+          playBell(true);
+          updateTimerButtons(0);
+          endPauseTimeout = setTimeout(() => {
+            document.getElementById("end-transition").classList.add("open");
+          }, 1200);
+          return;
+        }
+        timerRafId = requestAnimationFrame(tick);
+      }
+      timerRafId = requestAnimationFrame(tick);
+    }
+
+    function renderActivityStage(act) {
+      const stage = document.getElementById("act-stage");
+      if (!stage) return;
+      stage.innerHTML = "";
+
+      if (act.kind === "breath") {
+        stage.innerHTML = `<div class="breath-circle" id="breath-label">Ieelpa</div>`;
+        const lbl = document.getElementById("breath-label");
+        const t0 = performance.now();
+        function updateBreath(now) {
+          const p = ((now - t0) % 11000) / 11000;
+          if (lbl) lbl.textContent = p < 0.36 ? "Ieelpa" : (p < 0.46 ? "Pauze" : "Izelpa");
+          sceneRafId = requestAnimationFrame(updateBreath);
+        }
+        sceneRafId = requestAnimationFrame(updateBreath);
+      } else if (act.kind === "bubble") {
+        stage.innerHTML = `<div class="bubble-circle"></div>`;
+      } else if (act.kind === "sort") {
+        sortStep = 0;
+        stage.innerHTML = `
+          <div class="sort-scene">
+            <div class="sort-bins">
+              <div class="sort-bin"><div style="font-weight:800;">Rīsi</div><div class="sort-items" id="bin-rice"></div></div>
+              <div class="sort-bin"><div style="font-weight:800;">Pupas</div><div class="sort-items" id="bin-bean"></div></div>
+            </div>
+            <div class="sort-bowl" id="sort-bowl"></div>
+          </div>`;
+        const bowl = document.getElementById("sort-bowl");
+        const binRice = document.getElementById("bin-rice");
+        const binBean = document.getElementById("bin-bean");
+        SORT_SEQ.forEach(type => {
+          const el = document.createElement("span");
+          el.className = type === "rice" ? "grain-rice" : "grain-bean";
+          bowl.appendChild(el);
+        });
+        sortInterval = setInterval(() => {
+          const next = bowl.firstElementChild;
+          if (!next) { clearInterval(sortInterval); sortInterval = null; return; }
+          const isBean = next.classList.contains("grain-bean");
+          bowl.removeChild(next);
+          (isBean ? binBean : binRice).appendChild(next);
+          playSortGrainSound(isBean);
+        }, 2200);
+      } else if (act.kind === "colorbreath") {
+        const view = document.getElementById("activity-view");
+        const colors = ["#e8f2ec", "#e2edf2", "#efeef7", "#f6f4ee"];
+        let cIdx = 0;
+        colorInterval = setInterval(() => {
+          cIdx = (cIdx + 1) % colors.length;
+          if (view) view.style.background = colors[cIdx];
+        }, 4500);
+        stage.innerHTML = `<div>${pecsSvg(act.icon, 120)}</div>`;
+      } else if (act.kind === "rain" || act.kind === "snow" || act.kind === "wind" || act.kind === "waves") {
+        startCanvasAnimation(act.kind);
+        stage.innerHTML = `<div>${pecsSvg(act.icon, 110)}</div>`;
+      } else if (act.kind === "blobs") {
+        startLavaAnimation();
+        stage.innerHTML = `<div>${pecsSvg(act.icon, 110)}</div>`;
+      } else {
+        stage.innerHTML = `<div>${pecsSvg(act.icon, 120)}</div>`;
+      }
+    }
+
+    function openActivityById(id) {
+      const act = ACTIVITIES.find(a => a.id === id);
+      if (!act) return;
+      currentActivity = act;
+      currentSoundType = act.sound || "rain";
+      stopAllActivityLoops();
+      stopTimerAndReset();
+
+      const view = document.getElementById("activity-view");
+      view.style.background = act.bg || "var(--bg)";
+      view.classList.toggle("dark-mode", !!act.dark);
+      view.classList.add("open");
+
+      document.getElementById("act-title").textContent = act.title;
+      document.getElementById("act-instruction").textContent = act.desc;
+      document.getElementById("end-transition").classList.remove("open");
+
+      renderActivityStage(act);
+      if (soundEnabled) startAmbientSound(currentSoundType);
+      updateSoundButton();
+    }
+
+    function closeActivity() {
+      stopAllActivityLoops();
+      stopTimerAndReset();
+      stopAmbientSound();
+      document.getElementById("end-transition").classList.remove("open");
+      const view = document.getElementById("activity-view");
+      view.classList.remove("open", "dark-mode");
+    }
+
+    function renderActivities() {
       const list = ACTIVITIES.filter(a => a.cat === activeCategory);
       document.getElementById("activities-grid").innerHTML = list.map((a, idx) => `
         <button class="card" type="button" onclick="openActivityById('${a.id}')">
@@ -570,12 +735,14 @@
     document.getElementById("end-icon-sit").innerHTML = pecsSvg("sit", 64);
     document.getElementById("end-icon-walk").innerHTML = pecsSvg("walk", 64);
     document.getElementById("end-icon-water").innerHTML = pecsSvg("water", 64);
+
     function renderCategories() {
       document.getElementById("categories").innerHTML = CATEGORIES.map(c => `
         <button class="cat-btn ${c.id === activeCategory ? "active" : ""}" type="button" onclick="selectCategory('${c.id}')">
           ${pecsSvg(c.icon, 28)}<span>${c.label}</span>
         </button>`).join("");
     }
+
     function selectCategory(id) { activeCategory = id; renderCategories(); renderActivities(); }
     renderCategories();
     renderActivities();
@@ -594,4 +761,3 @@
   </script>
 </body>
 </html>
-
