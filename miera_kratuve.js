@@ -38,7 +38,7 @@ const ACTIVITIES = [
   { id: "t5", cat: "touch", title: "Rīsi un pupas", desc: "Velc rīsus un pupas pareizajos traukos.", icon: "🥣", bg: "#f4efe5", kind: "sort_game", sound: "none" },
   { id: "t6", cat: "touch", title: "Roku vilnis", desc: "Lēni pacel rokas un nolaid.", icon: "🌊", bg: "#e6f0f4", kind: "arm_wave", sound: "none" },
   { id: "t7", cat: "touch", title: "Pirkstu lietus", desc: "Viegli pieskaries ekrānam un vēro apļus.", icon: "💧", bg: "#e7f2f7", kind: "touch_ripples", sound: "water_drops" },
-  { id: "t8", cat: "touch", title: "Bumbiņas ceļš uz mājām", desc: "Seko ar acīm bumbiņai, līdz tā nonāk mājiņā.", icon: "🏠", bg: "#eef6f0", kind: "ball_home", sound: "none" },
+  { id: "t8", cat: "touch", title: "Bumbiņas ceļš", desc: "Seko ar acīm bumbiņai.", icon: "🏠", bg: "#eef6f0", kind: "ball_home", sound: "none" },
     { id: "t9", cat: "touch", title: "Krāsu apļi", desc: "Skaties, kā krāsainie apļi kļūst lielāki un pazūd.", icon: "🟣", bg: "#f4f0fa", kind: "pop_circles", sound: "none" },
   { id: "t10", cat: "touch", title: "Mirdzošā zvaigzne", desc: "Vēro košo zvaigzni uz tumšā fona.", icon: "🌟", bg: "#141926", dark: true, kind: "attention_beam", sound: "none" },
   { id: "t11", cat: "touch", title: "Krāsu uzplaiksnījums", desc: "Pieskaries ekrānam jebkurā vietā un vēro krāsu.", icon: "🌈", bg: "#1e2433", dark: true, kind: "touch_flash", sound: "none" },
@@ -152,6 +152,24 @@ function startAmbientSound(type) {
   ensureAudio();
   if (!audioCtx) return;
 
+  if (type === "fire") {
+    const fireInt = setInterval(() => {
+      if (!soundEnabled || currentSoundType !== "fire" || timerPaused || !audioCtx) return;
+      if (Math.random() > 0.6) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(900 + Math.random() * 1600, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.025);
+      g.gain.setValueAtTime(Math.max(0.001, (0.09 + Math.random() * 0.14) * soundVolume), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.035);
+    }, 220);
+    activeAudioCleanup = () => clearInterval(fireInt);
+    return;
+  }
+
   if (type === "bell") {
     playSingleBell();
     bellLoopTimer = setInterval(() => {
@@ -169,23 +187,7 @@ function startAmbientSound(type) {
     activeAudioCleanup = () => clearInterval(dropInt);
     return;
   }
-  if (type === "fire") {
-    const fireInt = setInterval(() => {
-      if (!soundEnabled || currentSoundType !== "fire" || timerPaused || !audioCtx) return;
-      if (Math.random() > 0.55) return; // Neregulāri, dabiski sprakšķi
-      const now = audioCtx.currentTime;
-      const len = Math.floor(audioCtx.sampleRate * (0.015 + Math.random() * 0.025));
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const ch = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
-      const src = audioCtx.createBufferSource(); src.buffer = buf;
-      const filt = audioCtx.createBiquadFilter(); filt.type = "bandpass"; filt.frequency.value = 1100 + Math.random() * 1400; filt.Q.value = 1.4;
-      const g = audioCtx.createGain(); g.gain.value = Math.max(0.001, (0.18 + Math.random() * 0.25) * soundVolume);
-      src.connect(filt); filt.connect(g); g.connect(audioCtx.destination); src.start(now);
-    }, 260);
-    activeAudioCleanup = () => clearInterval(fireInt);
-    return;
-  }
+
   if (type === "crickets") {
     const crInt = setInterval(() => {
       if (!soundEnabled || currentSoundType !== "crickets" || timerPaused || !audioCtx) return;
@@ -215,12 +217,7 @@ function startAmbientSound(type) {
       b0 = 0.997 * b0 + white * 0.029;
       b1 = 0.985 * b1 + white * 0.032;
       b2 = 0.950 * b2 + white * 0.048;
-      let sample = (b0 + b1 + b2) * 0.65;
-            if (type === "fire") {
-        sample *= 0.45;
-        if (Math.random() < 0.0016) sample += (Math.random() * 2 - 1) * 0.95;
-      }
-      data[i] = sample;
+      data[i] = (b0 + b1 + b2) * 0.65;
     }
     const src = audioCtx.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
     const lowpass = audioCtx.createBiquadFilter(); lowpass.type = "lowpass";
@@ -229,7 +226,6 @@ function startAmbientSound(type) {
 
     if (type === "rain") { lowpass.frequency.value = 620; lfo.frequency.value = 0.18; lfoGain.gain.value = 90; }
     else if (type === "wind") { lowpass.frequency.value = 340; lfo.frequency.value = 0.09; lfoGain.gain.value = 130; }
-    else if (type === "fire") { lowpass.frequency.value = 460; lfo.frequency.value = 0.5; lfoGain.gain.value = 80; }
     else { lowpass.frequency.value = 280; lfo.frequency.value = 0.11; lfoGain.gain.value = 170; }
 
     lfo.connect(lfoGain); lfoGain.connect(lowpass.frequency);
@@ -238,7 +234,6 @@ function startAmbientSound(type) {
     activeAudioCleanup = () => { try { src.stop(); lfo.stop(); } catch (e) {} };
   } catch (e) {}
 }
-
 let timerTotal = 0;
 let timerRemainingMs = 0;
 let timerLastTick = 0;
@@ -768,35 +763,64 @@ renderCategories(); renderActivities();
 function initBallHomeCanvas() {
   const c = document.getElementById("home-canvas"); if (!c) return;
   const ctx = c.getContext("2d");
-  let prog = 0, pauseTimer = 0;
+
+  const routes = [
+    { // 1. No kreisās uz labo -> Mājiņa
+      goal: "🏠", color: "#f97316",
+      point: (t) => ({ x: 90 + t * 590, y: 175 + Math.sin(t * Math.PI * 2) * 75 })
+    },
+    { // 2. No labās uz kreiso -> Zieds
+      goal: "🌸", color: "#ec4899",
+      point: (t) => ({ x: 700 - t * 590, y: 175 - Math.sin(t * Math.PI * 2.5) * 70 })
+    },
+    { // 3. No augšas uz leju -> Ezītis
+      goal: "🦔", color: "#10b981",
+      point: (t) => ({ x: 400 + Math.sin(t * Math.PI * 3) * 165, y: 55 + t * 220 })
+    },
+    { // 4. Pa diagonāli no apakšas uz augšu -> Zvaigzne
+      goal: "⭐", color: "#3b82f6",
+      point: (t) => ({ x: 110 + t * 570, y: 270 - t * 195 + Math.sin(t * Math.PI * 2) * 38 })
+    }
+  ];
+
+  let routeIdx = 0, prog = 0, pauseTimer = 0;
+
   function draw() {
     if (!document.getElementById("home-canvas")) return;
+    const r = routes[routeIdx];
     ctx.clearRect(0, 0, c.width, c.height);
+
+    // Punktiņu taka
     ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 10; ctx.setLineDash([14, 14]);
     ctx.beginPath();
-    for (let x = 80; x <= 680; x += 10) {
-      const t = (x - 80) / 600, y = 180 + Math.sin(t * Math.PI * 2) * 75;
-      x === 80 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    for (let i = 0; i <= 60; i++) {
+      const p = r.point(i / 60);
+      i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
     }
     ctx.stroke(); ctx.setLineDash([]);
+
+    // Galamērķis
+    const endPt = r.point(1);
     ctx.font = "54px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("🏠", 715, 175);
+    ctx.fillText(r.goal, endPt.x, endPt.y);
 
     if (!reducedMotion && !timerPaused) {
-      if (pauseTimer > 0) { pauseTimer--; if (pauseTimer === 0) prog = 0; }
-      else {
-        prog += 0.0032;
-        if (prog >= 1) { prog = 1; pauseTimer = 75; playWaterDropSound(1.25); }
+      if (pauseTimer > 0) {
+        pauseTimer--;
+        if (pauseTimer === 0) { prog = 0; routeIdx = (routeIdx + 1) % routes.length; }
+      } else {
+        prog += 0.003;
+        if (prog >= 1) { prog = 1; pauseTimer = 85; playWaterDropSound(1.25); }
       }
     }
-    const bx = 80 + prog * 600, by = 180 + Math.sin(prog * Math.PI * 2) * 75;
-    ctx.fillStyle = pauseTimer > 0 ? "#22c55e" : "#f97316";
-    ctx.beginPath(); ctx.arc(bx, by, pauseTimer > 0 ? 28 : 22, 0, Math.PI * 2); ctx.fill();
+
+    const cur = r.point(prog);
+    ctx.fillStyle = pauseTimer > 0 ? "#22c55e" : r.color;
+    ctx.beginPath(); ctx.arc(cur.x, cur.y, pauseTimer > 0 ? 28 : 22, 0, Math.PI * 2); ctx.fill();
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
 }
-
 function initPopCircles() {
   const area = document.getElementById("pop-area"); if (!area) return;
   const colors = ["#ef4444", "#3b82f6", "#eab308", "#22c55e", "#a855f7", "#ec4899"];
