@@ -510,30 +510,30 @@ function loadTask() {
         if (nextBtn) nextBtn.innerText = isDigit ? "➡ Nākamais cipars" : "➡ Nākamais burts";
 
         const sampleEl = document.getElementById('traceCornerSample');
-        if (currentLevel === 1) {
+                if (currentLevel === 1) {
             sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc ${vieniba} ${pair} (${task.vards})`;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc: ${isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair}`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
         } else if (currentLevel === 2) {
-           sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
-
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ${vieniba} ${pair} pēc parauga (${task.vards})`;
+            sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti: ${isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair}`;
             currentQuestionText = `Uzraksti ${vieniba} ${task.burts} pēc parauga. ${task.vards}.`;
         } else {
             if (isCursive) {
                 sampleEl.innerText = `${task.burts} ${task.burts.toLowerCase()}`;
-                document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti rakstīto burtu: ${task.burts} ${task.burts.toLowerCase()} (${task.vards})`;
+                document.getElementById('taskQuestion').innerText = `${task.simbols} Raksti pats: ${task.burts} ${task.burts.toLowerCase()}`;
                 currentQuestionText = `Uzraksti rakstīto burtu ${task.burts}. ${task.vards}.`;
             } else if (isDigit) {
                 sampleEl.innerText = "?";
-                document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ciparu skaitlim: ${task.vards}`;
+                document.getElementById('taskQuestion').innerText = `${task.simbols} Raksti pats: ${task.vards}`;
                 currentQuestionText = `Uzraksti ciparu skaitlim ${task.vards}.`;
             } else {
                 sampleEl.innerText = task.burts.toLowerCase();
-                document.getElementById('taskQuestion').innerText = `${task.simbols} Dots mazais "${task.burts.toLowerCase()}" — uzraksti LIELO! (${task.vards})`;
+                document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti LIELO: ${task.burts.toLowerCase()}`;
                 currentQuestionText = `Dots mazais burts ${task.burts.toLowerCase()}. Uzraksti lielo burtu! ${task.vards}.`;
             }
         }
+
         drawTraceTemplate(pair);
         return;
     }
