@@ -29,7 +29,15 @@ const KRATUVE = {
                     { burts: "Ž", vards: "ŽOGS", simbols: "🚧" }
                 ]
             },
-            {
+                        {
+                id: "rakstitie_burti",
+                nosaukums: "Rakstīto burtu rakstīšana",
+                ikona: "🖋️",
+                apraksts: "Augšā lielais, apakšā mazais rakstītais burts: 1. pārvelc • 2. pēc parauga • 3. no atmiņas",
+                tips: "rakstitie",
+                get uzdevumi() { return KRATUVE.valoda.temas[0].uzdevumi; }
+            },
+{
                 id: "lielie_mazie",
                 nosaukums: "Lielie un mazie burti",
                 ikona: "🔡",

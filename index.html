@@ -16,6 +16,10 @@
     font-family: 'SkolasCipariPunktoti';
     src: url('cipari_punktoti.ttf');
 }
+@font-face {
+    font-family: 'SkolasRakstitie';
+    src: url('rakstitie.ttf');
+}
 
 :root { --bg: #F1F5F9; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --primary: #2563EB; --border: #CBD5E1; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; user-select: none; }
@@ -352,20 +356,71 @@ function initTraceBoard() {
 function drawTraceTemplate(letter) {
     initTraceBoard();
     const c = document.getElementById('traceCanvas');
+    const isCursive = (currentTopic && currentTopic.tips === "rakstitie");
+    const targetW = isCursive ? 820 : 540;
+    const targetH = isCursive ? 340 : 270;
+    if (c.width !== targetW || c.height !== targetH) {
+        c.width = targetW;
+        c.height = targetH;
+        c.parentElement.style.maxWidth = targetW + "px";
+    }
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
 
     const isDigit = /^[0-9]$/.test(letter);
     const sampleEl = document.getElementById('traceCornerSample');
     if (sampleEl) {
-        sampleEl.style.fontFamily = isDigit ? "'SkolasCipari', sans-serif" : "'Segoe UI', Arial, sans-serif";
+        if (isCursive && currentLevel < 3) {
+            sampleEl.style.fontFamily = "'SkolasRakstitie', cursive";
+            sampleEl.style.fontSize = "2.9rem";
+        } else if (isDigit) {
+            sampleEl.style.fontFamily = "'SkolasCipari', sans-serif";
+            sampleEl.style.fontSize = "2.6rem";
+        } else {
+            sampleEl.style.fontFamily = "'Segoe UI', Arial, sans-serif";
+            sampleEl.style.fontSize = "2.6rem";
+        }
+    }
+
+    if (isCursive) {
+        const midY = c.height / 2;
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.moveTo(16, midY);
+        ctx.lineTo(c.width - 16, midY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = 'bold 15px "Segoe UI", Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('LIELAIS', c.width - 20, 24);
+        ctx.fillText('MAZAIS', c.width - 20, midY + 24);
+
+        if (currentLevel === 1) {
+            const upper = letter.charAt(0);
+            const lower = letter.charAt(1) || upper.toLowerCase();
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '135px "SkolasRakstitie", cursive';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(upper, c.width / 2 + 20, midY / 2 + 6);
+            ctx.fillText(lower, c.width / 2 + 20, midY + midY / 2 + 6);
+        }
+        return;
     }
 
     if (currentLevel === 1) {
-        ctx.fillStyle = isDigit ? '#94A3B8' : '#CBD5E1';
-        ctx.font = isDigit
-            ? '185px "SkolasCipariPunktoti", "SkolasCipari", sans-serif'
-            : 'bold 185px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = '#CBD5E1';
+        if (isDigit) {
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '185px "SkolasCipariPunktoti", "SkolasCipari", sans-serif';
+        } else {
+            ctx.font = 'bold 185px "Segoe UI", Arial, sans-serif';
+        }
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(letter, c.width / 2 + 25, c.height / 2 + 12);
@@ -374,7 +429,12 @@ function drawTraceTemplate(letter) {
 
 function clearTraceCanvas() {
     const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
-    if (task && task.burts) drawTraceTemplate(task.burts);
+    if (task && task.burts) {
+        const textToDraw = (currentTopic.tips === "rakstitie")
+            ? (task.burts + task.burts.toLowerCase())
+            : task.burts;
+        drawTraceTemplate(textToDraw);
+    }
 }
 
 function nextTraceLetter() {
@@ -403,10 +463,13 @@ function loadTask() {
     symEl.style.display = 'block';
 
     // 1. VEIDS: BURTU UN CIPARU RAKSTĪŠANA
-    if (currentTopic.tips === "rakstisana") {
+    if (currentTopic.tips === "rakstisana" || currentTopic.tips === "rakstitie") {
         const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
+        const isCursive = (currentTopic.tips === "rakstitie");
         const isDigit = /^[0-9]$/.test(task.burts);
-        const vieniba = isDigit ? "ciparu" : "burtu";
+        const vieniba = isDigit ? "ciparu" : (isCursive ? "rakstīto burtu" : "burtu");
+        const pair = isCursive ? (task.burts + task.burts.toLowerCase()) : task.burts;
+
         symEl.style.display = 'none';
         traceWrap.style.display = 'block';
 
@@ -415,15 +478,19 @@ function loadTask() {
 
         const sampleEl = document.getElementById('traceCornerSample');
         if (currentLevel === 1) {
-            sampleEl.innerText = task.burts;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc ${vieniba} ${task.burts} (${task.vards})`;
+            sampleEl.innerText = pair;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc ${vieniba} ${pair} (${task.vards})`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
         } else if (currentLevel === 2) {
-            sampleEl.innerText = task.burts;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ${vieniba} ${task.burts} pēc parauga (${task.vards})`;
+            sampleEl.innerText = pair;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ${vieniba} ${pair} pēc parauga (${task.vards})`;
             currentQuestionText = `Uzraksti ${vieniba} ${task.burts} pēc parauga. ${task.vards}.`;
         } else {
-            if (isDigit) {
+            if (isCursive) {
+                sampleEl.innerText = `${task.burts} ${task.burts.toLowerCase()}`;
+                document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti rakstīto burtu: ${task.burts} ${task.burts.toLowerCase()} (${task.vards})`;
+                currentQuestionText = `Uzraksti rakstīto burtu ${task.burts}. ${task.vards}.`;
+            } else if (isDigit) {
                 sampleEl.innerText = "?";
                 document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ciparu skaitlim: ${task.vards}`;
                 currentQuestionText = `Uzraksti ciparu skaitlim ${task.vards}.`;
@@ -433,26 +500,9 @@ function loadTask() {
                 currentQuestionText = `Dots mazais burts ${task.burts.toLowerCase()}. Uzraksti lielo burtu! ${task.vards}.`;
             }
         }
-        drawTraceTemplate(task.burts);
+        drawTraceTemplate(pair);
         return;
     }
-
-    const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
-    if (filtered.length === 0) {
-        symEl.innerText = '🚧';
-        document.getElementById('taskQuestion').innerText = 'Šajā grūtības pakāpē uzdevumi drīz tiks pievienoti!';
-        currentQuestionText = "";
-        return;
-    }
-
-    const task = filtered[currentTaskIndex % filtered.length];
-    currentQuestionText = task.jautajums;
-    if (task.simbols && (task.simbols.startsWith('data:image') || task.simbols.startsWith('http'))) {
-        symEl.innerHTML = `<img src="${task.simbols}" style="max-height:150px; border-radius:16px; border:3px solid #CBD5E1;">`;
-    } else {
-        symEl.innerText = task.simbols || "";
-    }
-    document.getElementById('taskQuestion').innerText = task.jautajums;
 
     // 2. VEIDS: BURTU REŽĢIS
     if (currentTopic.tips === "rezgis") {
