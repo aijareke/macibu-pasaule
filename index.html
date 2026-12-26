@@ -468,8 +468,7 @@ function drawTraceTemplate(letter) {
         ctx.stroke();
         ctx.restore();
 
-                if (currentLevel === 1 || (isElement && currentLevel === 2)) {
-
+        if (currentLevel === 1 || (isElement && currentLevel === 2)) {
             if (isElement) {
                 ctx.fillStyle = '#CBD5E1';
                 ctx.font = '150px "SkolasBurtuElementi", cursive';
@@ -494,7 +493,6 @@ function drawTraceTemplate(letter) {
         renderSingleRow();
     }
 }
-
 function clearTraceCanvas() {
     const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
     if (task && task.burts) {
