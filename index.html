@@ -956,15 +956,39 @@ document.body.classList.add('on-home');
     }
 </style>
 <script>
-    // Automātiski palielina visus simbolus jautājumos un atbilžu pogās
+       // Automātiski palielina simbolus UN visus uzdevumu laukumus (izņemot Valodu un Matemātiku)
     const emojiObserver = new MutationObserver(() => {
         document.querySelectorAll('#taskQuestion, .option-btn').forEach(el => {
-            if (el.dataset.enlarged) return;
-            el.dataset.enlarged = "1";
-            el.innerHTML = el.innerHTML.replace(/(\p{Extended_Pictographic})/gu, '<span class="big-emoji">$1</span>');
+            if (!el.dataset.enlarged) {
+                el.dataset.enlarged = "1";
+                el.innerHTML = el.innerHTML.replace(/(\p{Extended_Pictographic})/gu, '<span class="big-emoji">$1</span>');
+            }
         });
+
+        // Ja neesam Valodā vai Matemātikā, padarām VISUS uzdevumu kvadrātus un simbolus milzīgus
+        if (!document.body.classList.contains('tools-subject')) {
+            const optRow = document.getElementById('optionsRow');
+            if (optRow) {
+                optRow.querySelectorAll('button, .memo-card, [onclick]').forEach(card => {
+                    if (card.closest('#toolsDrawer')) return;
+                    if (card.offsetWidth > 80) {
+                        card.style.minHeight = '215px';
+                        card.style.fontSize = '6.5rem';
+                        card.style.padding = '18px';
+                        card.style.display = 'flex';
+                        card.style.alignItems = 'center';
+                        card.style.justifyContent = 'center';
+                        card.querySelectorAll('.big-emoji, span').forEach(sp => {
+                            sp.style.fontSize = '6.5rem';
+                            sp.style.lineHeight = '1';
+                        });
+                    }
+                });
+            }
+        }
     });
     emojiObserver.observe(document.body, { childList: true, subtree: true });
+
 </script>
 
 <!-- ĀTRĀ PIEKĻUVE SAZIŅAS TĀFELEI NO APAKŠĒJĀS JOSLAS -->
