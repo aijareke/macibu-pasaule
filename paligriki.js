@@ -135,7 +135,7 @@ function initDrawBoard() {
     window.addEventListener('touchend', end);
 }
 
-ffunction resizeDrawCanvas() {
+function resizeDrawCanvas() {
     const canvas = document.getElementById('drawCanvas');
     if (!canvas) return;
     canvas.width = canvas.parentElement.clientWidth - 20;
