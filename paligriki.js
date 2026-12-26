@@ -17,7 +17,7 @@ function openToolTab(tabName) {
     if (wasVisible) {
         drawer.style.display = 'none';
     } else {
-        drawer.style.display = 'block';
+        drawer.style.cssText = "display:block; position:fixed; right:24px; top:100px; z-index:950; background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; padding:16px 20px; box-shadow:0 12px 32px rgba(15,23,42,0.18); width:390px; max-width:92vw;";
         target.style.display = 'block';
         if (tabName === 'Draw') resizeDrawCanvas();
     }
@@ -135,13 +135,12 @@ function initDrawBoard() {
     window.addEventListener('touchend', end);
 }
 
-function resizeDrawCanvas() {
+ffunction resizeDrawCanvas() {
     const canvas = document.getElementById('drawCanvas');
     if (!canvas) return;
     canvas.width = canvas.parentElement.clientWidth - 20;
-    canvas.height = 150;
+    canvas.height = 280;
 }
-
 function setDrawMode(eraserMode) {
     isEraser = eraserMode;
     document.getElementById('btnPenMode').style.background = !eraserMode ? '#DBEAFE' : '#F8FAFC';
