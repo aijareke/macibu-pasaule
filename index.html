@@ -419,7 +419,30 @@ function drawTraceTemplate(letter) {
             ctx.fillText('LIELAIS', c.width - 20, 28);
             ctx.fillText('MAZAIS', c.width - 20, midY + 28);
 
-            
+            if (currentLevel === 1) {
+                const upper = letter.charAt(0);
+                const lower = letter.charAt(1) || upper.toLowerCase();
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = '140px "SkolasRakstitie", cursive';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'alphabetic';
+
+                for (let i = 0; i < 5; i++) {
+                    ctx.fillText(upper, 190 + i * 190, topBaseline);
+                }
+                for (let i = 0; i < 6; i++) {
+                    ctx.fillText(lower, 190 + i * 160, botBaseline);
+                }
+            }
+        };
+
+        if (document.fonts && document.fonts.load) {
+            document.fonts.load('140px "SkolasRakstitie"').then(renderCursiveRows).catch(renderCursiveRows);
+        } else {
+            renderCursiveRows();
+        }
+        return;
+    }
 
     if (currentLevel === 1) {
         ctx.fillStyle = '#CBD5E1';
