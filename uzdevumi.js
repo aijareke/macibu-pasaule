@@ -35,16 +35,15 @@ const KRATUVE = {
                 ikona: "〰️",
                 apraksts: "Rakstīto burtu pamatelementi",
                 tips: "elementi",
-                uzdevumi: [
-                    { burts: "a" }, { burts: "b" }, { burts: "c" }, { burts: "d" }, { burts: "e" },
-                    { burts: "f" }, { burts: "g" }, { burts: "h" }, { burts: "i" }, { burts: "j" },
-                    { burts: "k" }, { burts: "l" }, { burts: "m" }, { burts: "n" }, { burts: "o" },
-                    { burts: "p" }, { burts: "r" }, { burts: "s" }, { burts: "t" }, { burts: "u" },
-                    { burts: "v" }, { burts: "z" }, { burts: "A" }, { burts: "B" }, { burts: "C" },
-                    { burts: "D" }, { burts: "E" }, { burts: "G" }, { burts: "H" }, { burts: "I" },
-                    { burts: "K" }, { burts: "L" }, { burts: "M" }, { burts: "N" }, { burts: "O" },
-                    { burts: "P" }, { burts: "R" }, { burts: "S" }, { burts: "T" }, { burts: "U" }
+                
+                        uzdevumi: [
+                    { bultina: "A", burts: "B" }, { bultina: "C", burts: "D" }, { bultina: "E", burts: "F" },
+                    { bultina: "G", burts: "H" }, { bultina: "I", burts: "J" }, { bultina: "K", burts: "L" },
+                    { bultina: "M", burts: "N" }, { bultina: "O", burts: "P" }, { bultina: "Q", burts: "R" },
+                    { bultina: "S", burts: "T" }, { bultina: "U", burts: "V" }, { bultina: "W", burts: "X" },
+                    { bultina: "Y", burts: "Z" }, { bultina: "1", burts: "2" }, { bultina: "4", burts: "5" }
                 ]
+     
             },
  {
                 id: "rakstitie_burti",

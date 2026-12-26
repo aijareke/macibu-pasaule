@@ -468,7 +468,8 @@ function drawTraceTemplate(letter) {
         ctx.stroke();
         ctx.restore();
 
-        if (currentLevel === 1) {
+                if (currentLevel === 1 || (isElement && currentLevel === 2)) {
+
             if (isElement) {
                 ctx.fillStyle = '#CBD5E1';
                 ctx.font = '150px "SkolasBurtuElementi", cursive';
@@ -546,11 +547,15 @@ function loadTask() {
         if (nextBtn) nextBtn.innerText = isDigit ? "➡ Nākamais cipars" : (isElement ? "➡ Nākamais elements" : "➡ Nākamais burts");
 
         const sampleEl = document.getElementById('traceCornerSample');
-        if (isElement) {
-            sampleEl.innerText = task.burts;
-            document.getElementById('taskQuestion').innerText = currentLevel === 1 ? "✍️ Pārvelc" : "✍️ Uzraksti";
-            currentQuestionText = currentLevel === 1 ? "Pārvelc burtu elementu." : "Uzraksti burtu elementu pēc parauga.";
-        } else if (currentLevel === 1) {
+                if (isElement) {
+            const elChar = (currentLevel === 1) ? (task.bultina || task.burts) : task.burts;
+            sampleEl.innerText = elChar;
+            document.getElementById('taskQuestion').innerText = (currentLevel < 3) ? "✍️ Pārvelc" : "✍️ Raksti pats";
+            currentQuestionText = (currentLevel < 3) ? "Pārvelc burtu elementu." : "Uzraksti burtu elementu pēc parauga.";
+            drawTraceTemplate(elChar);
+            return;
+        }
+
             sampleEl.innerText = displayPair;
             document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc: ${displayPair}`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
