@@ -582,7 +582,14 @@ sampleEl.innerText = displayPair;
     }
 
     // 2. VEIDS: BURTU REŽĢIS
-    if (currentTopic.tips === "rezgis") {
+       const filtered = currentTopic.uzdevumi.filter(t => !t.limenis || t.limenis === currentLevel);
+    const pool = filtered.length > 0 ? filtered : currentTopic.uzdevumi;
+    const task = pool[currentTaskIndex % pool.length];
+    symEl.innerText = task.simbols || '';
+    document.getElementById('taskQuestion').innerText = task.jautajums || '';
+    currentQuestionText = task.jautajums || '';
+
+ if (currentTopic.tips === "rezgis") {
         symEl.style.display = 'none';
         const gridWrap = document.createElement('div');
         gridWrap.style.display = 'grid';
