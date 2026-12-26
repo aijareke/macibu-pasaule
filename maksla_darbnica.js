@@ -243,10 +243,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
         const palette = ["#EF4444","#3B82F6","#22C55E","#EAB308","#A855F7","#EC4899","#F97316","#92400E"];
 
-        // 1. KRĀSOŠANAS PRIEKS (Liels 580x400 zīmējums ekrāna centrā)
+                // 1. KRĀSOŠANAS PRIEKS (Īss virsraksts + Gatavs pēc krāsošanas + nosaukums beigās)
         if (currentTopic.tips === 'art_kraso') {
-            qEl.innerText = '🎨 IZVĒLIES KRĀSU UN UZKLIĶŠĶINI UZ DETAĻAS, LAI IZKRĀSOTU!';
-            currentQuestionText = 'Izvēlies krāsu un izkrāso attēlu!';
+            qEl.innerText = '🎨 IZKRĀSO!';
+            currentQuestionText = 'Izkrāso!';
             let activeColor = palette[0];
 
             const wrap = document.createElement('div');
@@ -281,18 +281,26 @@ window.addEventListener('DOMContentLoaded', () => {
                 '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><ellipse cx="160" cy="125" rx="68" ry="80" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="135" cy="95" r="20" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="185" cy="95" r="20" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,115 148,132 172,132" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>'
             ];
 
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-ui';
+            nextBtn.style.cssText = 'display:none; background:#DCFCE7; border-color:#16A34A; font-size:1.3rem; padding:12px 30px;';
+            nextBtn.innerText = '✓ GATAVS!';
+            nextBtn.onclick = () => {
+                nextBtn.style.display = 'none';
+                feedback.style.color = '#16A34A';
+                feedback.innerText = `🌟 MALACIS! Izkrāsota: ${picNames[picIdx]}!`;
+                setTimeout(() => { currentTaskIndex++; loadTask(); }, 1500);
+            };
+
             const artBox = document.createElement('div');
             artBox.style.cssText = 'background:#FFFFFF; padding:16px 24px; border-radius:24px; border:3px solid #CBD5E1; cursor:pointer;';
             artBox.innerHTML = svgs[picIdx];
             artBox.querySelectorAll('polygon, rect, ellipse, circle, path').forEach(shape => {
-                shape.onclick = () => { shape.setAttribute('fill', activeColor); };
+                shape.onclick = () => {
+                    shape.setAttribute('fill', activeColor);
+                    nextBtn.style.display = 'inline-flex';
+                };
             });
-
-            const nextBtn = document.createElement('button');
-            nextBtn.className = 'btn-ui';
-            nextBtn.style.cssText = 'background:#DCFCE7; border-color:#16A34A; font-size:1.25rem; padding:12px 26px;';
-            nextBtn.innerText = `✓ GATAVS! Nākamais (${picNames[(picIdx + 1) % picNames.length]})`;
-            nextBtn.onclick = () => { currentTaskIndex++; loadTask(); };
 
             wrap.appendChild(palRow);
             wrap.appendChild(artBox);
@@ -300,6 +308,7 @@ window.addEventListener('DOMContentLoaded', () => {
             optionsRow.appendChild(wrap);
             return;
         }
+
         // 2. IZKRĀSO PĒC PARAUGA (Lieli 88x88 kvadrāti ekrāna centrā)
         if (currentTopic.tips === 'art_paraugs') {
             const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
@@ -415,11 +424,15 @@ window.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+                        const wrap = document.createElement('div');
+            wrap.style.cssText = 'display:flex; justify-content:center; width:100%;';
             board.appendChild(leftGrid);
             board.appendChild(axis);
             board.appendChild(rightGrid);
-            optionsRow.appendChild(board);
+            wrap.appendChild(board);
+            optionsRow.appendChild(wrap);
             return;
+
         }
         // 4. KAS PASLĒPIES? (Liels 740x430 savienošanas laukums)
         if (currentTopic.tips === 'art_punkti') {
