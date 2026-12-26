@@ -338,7 +338,7 @@ function initTraceBoard() {
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = '#2563EB';
-        ctx.lineWidth = 18;
+        ctx.lineWidth = 10;
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
         e.preventDefault();
@@ -385,18 +385,33 @@ function drawTraceTemplate(letter) {
         }
     }
 
-    if (isCursive) {
+        if (isCursive) {
         const renderCursiveRows = () => {
             ctx.clearRect(0, 0, c.width, c.height);
             const midY = c.height / 2;
+            const topBaseline = 148;
+            const botBaseline = 328;
 
+            // Vidējā sadalošā līnija
             ctx.save();
             ctx.strokeStyle = '#94A3B8';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 2.5;
             ctx.setLineDash([12, 10]);
             ctx.beginPath();
             ctx.moveTo(16, midY);
             ctx.lineTo(c.width - 16, midY);
+            ctx.stroke();
+            ctx.restore();
+
+            // Burtnīcas rakstīšanas līnijas (uz kurām stāv burti)
+            ctx.save();
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(165, topBaseline);
+            ctx.lineTo(c.width - 24, topBaseline);
+            ctx.moveTo(165, botBaseline);
+            ctx.lineTo(c.width - 24, botBaseline);
             ctx.stroke();
             ctx.restore();
 
@@ -412,13 +427,13 @@ function drawTraceTemplate(letter) {
                 ctx.fillStyle = '#CBD5E1';
                 ctx.font = '135px "SkolasRakstitie", cursive';
                 ctx.textAlign = 'left';
-                ctx.textBaseline = 'middle';
+                ctx.textBaseline = 'alphabetic'; // Precīzi uz līnijas!
 
                 for (let i = 0; i < 5; i++) {
-                    ctx.fillText(upper, 175 + i * 165, midY / 2 + 8);
+                    ctx.fillText(upper, 180 + i * 165, topBaseline);
                 }
                 for (let i = 0; i < 6; i++) {
-                    ctx.fillText(lower, 175 + i * 140, midY + midY / 2 + 8);
+                    ctx.fillText(lower, 180 + i * 140, botBaseline);
                 }
             }
         };
@@ -496,11 +511,12 @@ function loadTask() {
 
         const sampleEl = document.getElementById('traceCornerSample');
         if (currentLevel === 1) {
-            sampleEl.innerText = pair;
+            sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
             document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc ${vieniba} ${pair} (${task.vards})`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
         } else if (currentLevel === 2) {
-            sampleEl.innerText = pair;
+           sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
+
             document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ${vieniba} ${pair} pēc parauga (${task.vards})`;
             currentQuestionText = `Uzraksti ${vieniba} ${task.burts} pēc parauga. ${task.vards}.`;
         } else {
