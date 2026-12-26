@@ -503,6 +503,22 @@ function loadTask() {
         drawTraceTemplate(pair);
         return;
     }
+    const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
+    if (filtered.length === 0) {
+        symEl.innerText = '🚧';
+        document.getElementById('taskQuestion').innerText = 'Šajā grūtības pakāpē uzdevumi drīz tiks pievienoti!';
+        currentQuestionText = "";
+        return;
+    }
+
+    const task = filtered[currentTaskIndex % filtered.length];
+    currentQuestionText = task.jautajums;
+    if (task.simbols && (task.simbols.startsWith('data:image') || task.simbols.startsWith('http'))) {
+        symEl.innerHTML = `<img src="${task.simbols}" style="max-height:150px; border-radius:16px; border:3px solid #CBD5E1;">`;
+    } else {
+        symEl.innerText = task.simbols || "";
+    }
+    document.getElementById('taskQuestion').innerText = task.jautajums;
 
     // 2. VEIDS: BURTU REŽĢIS
     if (currentTopic.tips === "rezgis") {
