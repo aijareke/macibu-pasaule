@@ -443,10 +443,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
             const svgNS = 'http://www.' + 'w3.org/2000/svg';
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'position:relative; width:min(88vw, 740px); height:430px; background:#FFFFFF; border:3px solid #94A3B8; border-radius:24px; margin:0 auto;';
+wrap.style.cssText = 'position:relative; width:min(88vw, 760px); height:470px; background:#FFFFFF; border:3px solid #94A3B8; border-radius:24px; margin:0 auto;';
 
-            const svg = document.createElementNS(svgNS, 'svg');
-            svg.setAttribute('viewBox', '0 0 500 290');
+const svg = document.createElementNS(svgNS, 'svg');
+svg.setAttribute('viewBox', '0 10 500 285');
+
             svg.style.cssText = 'width:100%; height:100%; display:block;';
             wrap.appendChild(svg);
 
@@ -506,7 +507,9 @@ window.addEventListener('DOMContentLoaded', () => {
                         svg.insertBefore(closeLine, svg.firstChild);
 
                         feedback.style.color = '#16A34A';
-                        feedback.innerText = `🌟 MALACIS! Tas ir: ${task.nosaukums}!`;
+                        feedback.style.fontSize = '2.2rem';
+feedback.innerText = `🌟 ${task.nosaukums.toUpperCase()}!`;
+
                         setTimeout(() => { currentTaskIndex++; loadTask(); }, 1600);
                     }
                 };
