@@ -356,9 +356,12 @@ function initTraceBoard() {
 function drawTraceTemplate(letter) {
     initTraceBoard();
     const c = document.getElementById('traceCanvas');
+    const card = document.getElementById('taskArea');
     const isCursive = (currentTopic && currentTopic.tips === "rakstitie");
-    const targetW = isCursive ? 820 : 540;
-    const targetH = isCursive ? 340 : 270;
+    const targetW = isCursive ? 1040 : 540;
+    const targetH = isCursive ? 360 : 270;
+
+    if (card) card.style.maxWidth = isCursive ? "1140px" : "980px";
     if (c.width !== targetW || c.height !== targetH) {
         c.width = targetW;
         c.height = targetH;
@@ -372,7 +375,7 @@ function drawTraceTemplate(letter) {
     if (sampleEl) {
         if (isCursive && currentLevel < 3) {
             sampleEl.style.fontFamily = "'SkolasRakstitie', cursive";
-            sampleEl.style.fontSize = "2.9rem";
+            sampleEl.style.fontSize = "2.8rem";
         } else if (isDigit) {
             sampleEl.style.fontFamily = "'SkolasCipari', sans-serif";
             sampleEl.style.fontSize = "2.6rem";
@@ -383,32 +386,47 @@ function drawTraceTemplate(letter) {
     }
 
     if (isCursive) {
-        const midY = c.height / 2;
-        ctx.save();
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([12, 10]);
-        ctx.beginPath();
-        ctx.moveTo(16, midY);
-        ctx.lineTo(c.width - 16, midY);
-        ctx.stroke();
-        ctx.restore();
+        const renderCursiveRows = () => {
+            ctx.clearRect(0, 0, c.width, c.height);
+            const midY = c.height / 2;
 
-        ctx.fillStyle = '#94A3B8';
-        ctx.font = 'bold 15px "Segoe UI", Arial, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText('LIELAIS', c.width - 20, 24);
-        ctx.fillText('MAZAIS', c.width - 20, midY + 24);
+            ctx.save();
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([12, 10]);
+            ctx.beginPath();
+            ctx.moveTo(16, midY);
+            ctx.lineTo(c.width - 16, midY);
+            ctx.stroke();
+            ctx.restore();
 
-        if (currentLevel === 1) {
-            const upper = letter.charAt(0);
-            const lower = letter.charAt(1) || upper.toLowerCase();
-            ctx.fillStyle = '#CBD5E1';
-            ctx.font = '135px "SkolasRakstitie", cursive';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(upper, c.width / 2 + 20, midY / 2 + 6);
-            ctx.fillText(lower, c.width / 2 + 20, midY + midY / 2 + 6);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = 'bold 15px "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('LIELAIS', c.width - 20, 24);
+            ctx.fillText('MAZAIS', c.width - 20, midY + 24);
+
+            if (currentLevel === 1) {
+                const upper = letter.charAt(0);
+                const lower = letter.charAt(1) || upper.toLowerCase();
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = '135px "SkolasRakstitie", cursive';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i < 5; i++) {
+                    ctx.fillText(upper, 175 + i * 165, midY / 2 + 8);
+                }
+                for (let i = 0; i < 6; i++) {
+                    ctx.fillText(lower, 175 + i * 140, midY + midY / 2 + 8);
+                }
+            }
+        };
+
+        if (document.fonts && document.fonts.load) {
+            document.fonts.load('135px "SkolasRakstitie"').then(renderCursiveRows).catch(renderCursiveRows);
+        } else {
+            renderCursiveRows();
         }
         return;
     }
