@@ -20,6 +20,10 @@
     font-family: 'SkolasRakstitie';
     src: url('rakstitie.ttf');
 }
+@font-face {
+    font-family: 'SkolasBurtuElementi';
+    src: url('burtu_elementi.ttf');
+}
 
 :root { --bg: #F1F5F9; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --primary: #2563EB; --border: #CBD5E1; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; user-select: none; }
@@ -360,7 +364,8 @@ function drawTraceTemplate(letter) {
     const c = document.getElementById('traceCanvas');
     const card = document.getElementById('taskArea');
     const isCursive = (currentTopic && currentTopic.tips === "rakstitie");
-    const isDigit = /^[0-9]$/.test(letter);
+    const isElement = (currentTopic && currentTopic.tips === "elementi");
+    const isDigit = !isElement && /^[0-9]$/.test(letter);
 
     const targetW = 1180;
     const targetH = isCursive ? 540 : 320;
@@ -376,7 +381,10 @@ function drawTraceTemplate(letter) {
 
     const sampleEl = document.getElementById('traceCornerSample');
     if (sampleEl) {
-        if (isCursive) {
+        if (isElement) {
+            sampleEl.style.fontFamily = "'SkolasBurtuElementi', cursive";
+            sampleEl.style.fontSize = "3.4rem";
+        } else if (isCursive) {
             sampleEl.style.fontFamily = "'SkolasRakstitie', cursive";
             sampleEl.style.fontSize = "3rem";
         } else if (isDigit) {
@@ -448,30 +456,41 @@ function drawTraceTemplate(letter) {
         return;
     }
 
-    // VIENS PLATS RĀMIS GAN LIELAJIEM DRUKĀTAJIEM BURTIEM, GAN CIPARIEM
-    const baseline = 230;
-    ctx.save();
-    ctx.strokeStyle = '#CBD5E1';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(175, baseline);
-    ctx.lineTo(c.width - 24, baseline);
-    ctx.stroke();
-    ctx.restore();
+    const renderSingleRow = () => {
+        ctx.clearRect(0, 0, c.width, c.height);
+        const baseline = isElement ? 215 : 230;
+        ctx.save();
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(175, baseline);
+        ctx.lineTo(c.width - 24, baseline);
+        ctx.stroke();
+        ctx.restore();
 
-    if (currentLevel === 1) {
-        if (isDigit) {
-            ctx.fillStyle = '#94A3B8';
-            ctx.font = '165px "SkolasCipariPunktoti", "SkolasCipari", sans-serif';
-        } else {
-            ctx.fillStyle = '#CBD5E1';
-            ctx.font = 'bold 155px "Segoe UI", Arial, sans-serif';
+        if (currentLevel === 1) {
+            if (isElement) {
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = '150px "SkolasBurtuElementi", cursive';
+            } else if (isDigit) {
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '165px "SkolasCipariPunktoti", "SkolasCipari", sans-serif';
+            } else {
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = 'bold 155px "Segoe UI", Arial, sans-serif';
+            }
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+            for (let i = 0; i < 5; i++) {
+                ctx.fillText(letter, 190 + i * 190, baseline);
+            }
         }
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
-        for (let i = 0; i < 5; i++) {
-            ctx.fillText(letter, 190 + i * 190, baseline);
-        }
+    };
+
+    if (isElement && document.fonts && document.fonts.load) {
+        document.fonts.load('150px "SkolasBurtuElementi"').then(renderSingleRow).catch(renderSingleRow);
+    } else {
+        renderSingleRow();
     }
 }
 
@@ -510,33 +529,39 @@ function loadTask() {
     traceWrap.style.display = 'none';
     symEl.style.display = 'block';
 
-    // 1. VEIDS: BURTU UN CIPARU RAKSTĪŠANA
-    if (currentTopic.tips === "rakstisana" || currentTopic.tips === "rakstitie") {
+       // 1. VEIDS: BURTU, ELEMENTU UN CIPARU RAKSTĪŠANA
+    if (currentTopic.tips === "rakstisana" || currentTopic.tips === "rakstitie" || currentTopic.tips === "elementi") {
         const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
         const isCursive = (currentTopic.tips === "rakstitie");
-        const isDigit = /^[0-9]$/.test(task.burts);
-        const vieniba = isDigit ? "ciparu" : (isCursive ? "rakstīto burtu" : "burtu");
+        const isElement = (currentTopic.tips === "elementi");
+        const isDigit = !isElement && /^[0-9]$/.test(task.burts);
+        const vieniba = isDigit ? "ciparu" : (isElement ? "burtu elementu" : (isCursive ? "rakstīto burtu" : "burtu"));
         const pair = isCursive ? (task.burts + task.burts.toLowerCase()) : task.burts;
+        const displayPair = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : task.burts;
 
         symEl.style.display = 'none';
         traceWrap.style.display = 'block';
 
         const nextBtn = document.querySelector('button[onclick="nextTraceLetter()"]');
-        if (nextBtn) nextBtn.innerText = isDigit ? "➡ Nākamais cipars" : "➡ Nākamais burts";
+        if (nextBtn) nextBtn.innerText = isDigit ? "➡ Nākamais cipars" : (isElement ? "➡ Nākamais elements" : "➡ Nākamais burts");
 
         const sampleEl = document.getElementById('traceCornerSample');
-                if (currentLevel === 1) {
-            sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc: ${isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair}`;
+        if (isElement) {
+            sampleEl.innerText = task.burts;
+            document.getElementById('taskQuestion').innerText = currentLevel === 1 ? "✍️ Pārvelc" : "✍️ Uzraksti";
+            currentQuestionText = currentLevel === 1 ? "Pārvelc burtu elementu." : "Uzraksti burtu elementu pēc parauga.";
+        } else if (currentLevel === 1) {
+            sampleEl.innerText = displayPair;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc: ${displayPair}`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
         } else if (currentLevel === 2) {
-            sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti: ${isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair}`;
+            sampleEl.innerText = displayPair;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti: ${displayPair}`;
             currentQuestionText = `Uzraksti ${vieniba} ${task.burts} pēc parauga. ${task.vards}.`;
         } else {
             if (isCursive) {
-                sampleEl.innerText = `${task.burts} ${task.burts.toLowerCase()}`;
-                document.getElementById('taskQuestion').innerText = `${task.simbols} Raksti pats: ${task.burts} ${task.burts.toLowerCase()}`;
+                sampleEl.innerText = displayPair;
+                document.getElementById('taskQuestion').innerText = `${task.simbols} Raksti pats: ${displayPair}`;
                 currentQuestionText = `Uzraksti rakstīto burtu ${task.burts}. ${task.vards}.`;
             } else if (isDigit) {
                 sampleEl.innerText = "?";
@@ -548,26 +573,9 @@ function loadTask() {
                 currentQuestionText = `Dots mazais burts ${task.burts.toLowerCase()}. Uzraksti lielo burtu! ${task.vards}.`;
             }
         }
-
         drawTraceTemplate(pair);
         return;
     }
-    const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
-    if (filtered.length === 0) {
-        symEl.innerText = '🚧';
-        document.getElementById('taskQuestion').innerText = 'Šajā grūtības pakāpē uzdevumi drīz tiks pievienoti!';
-        currentQuestionText = "";
-        return;
-    }
-
-    const task = filtered[currentTaskIndex % filtered.length];
-    currentQuestionText = task.jautajums;
-    if (task.simbols && (task.simbols.startsWith('data:image') || task.simbols.startsWith('http'))) {
-        symEl.innerHTML = `<img src="${task.simbols}" style="max-height:150px; border-radius:16px; border:3px solid #CBD5E1;">`;
-    } else {
-        symEl.innerText = task.simbols || "";
-    }
-    document.getElementById('taskQuestion').innerText = task.jautajums;
 
     // 2. VEIDS: BURTU REŽĢIS
     if (currentTopic.tips === "rezgis") {

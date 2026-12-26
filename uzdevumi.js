@@ -29,7 +29,24 @@ const KRATUVE = {
                     { burts: "Ž", vards: "ŽOGS", simbols: "🚧" }
                 ]
             },
-                        {
+                                   {
+                id: "burtu_elementi",
+                nosaukums: "Burtu elementi",
+                ikona: "〰️",
+                apraksts: "Rakstīto burtu pamatelementi",
+                tips: "elementi",
+                uzdevumi: [
+                    { burts: "a" }, { burts: "b" }, { burts: "c" }, { burts: "d" }, { burts: "e" },
+                    { burts: "f" }, { burts: "g" }, { burts: "h" }, { burts: "i" }, { burts: "j" },
+                    { burts: "k" }, { burts: "l" }, { burts: "m" }, { burts: "n" }, { burts: "o" },
+                    { burts: "p" }, { burts: "r" }, { burts: "s" }, { burts: "t" }, { burts: "u" },
+                    { burts: "v" }, { burts: "z" }, { burts: "A" }, { burts: "B" }, { burts: "C" },
+                    { burts: "D" }, { burts: "E" }, { burts: "G" }, { burts: "H" }, { burts: "I" },
+                    { burts: "K" }, { burts: "L" }, { burts: "M" }, { burts: "N" }, { burts: "O" },
+                    { burts: "P" }, { burts: "R" }, { burts: "S" }, { burts: "T" }, { burts: "U" }
+                ]
+            },
+ {
                 id: "rakstitie_burti",
                 nosaukums: "Rakstīto burtu rakstīšana",
                 ikona: "🖋️",
