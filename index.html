@@ -554,7 +554,8 @@ function loadTask() {
             return;
         }
 
-            sampleEl.innerText = displayPair;
+            if (currentLevel === 1) {
+sampleEl.innerText = displayPair;
             document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc: ${displayPair}`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
         } else if (currentLevel === 2) {
