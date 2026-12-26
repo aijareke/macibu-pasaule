@@ -14,7 +14,7 @@ if (typeof KRATUVE !== 'undefined') {
                     { burts: "2", vards: "DIVI", simbols: "2️⃣" },
                     { burts: "3", vards: "TRĪS", simbols: "3️⃣" },
                     { burts: "4", vards: "ČETRI", simbols: "4️⃣" },
-                    { burts: "5", vards: "PIEČI", simbols: "5️⃣" },
+                    { burts: "5", vards: "PIECI", simbols: "5️⃣" },
                     { burts: "6", vards: "SEŠI", simbols: "6️⃣" },
                     { burts: "7", vards: "SEPTIŅI", simbols: "7️⃣" },
                     { burts: "8", vards: "ASTOŅI", simbols: "8️⃣" },
