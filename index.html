@@ -360,10 +360,12 @@ function drawTraceTemplate(letter) {
     const c = document.getElementById('traceCanvas');
     const card = document.getElementById('taskArea');
     const isCursive = (currentTopic && currentTopic.tips === "rakstitie");
-    const targetW = isCursive ? 1180 : 640;
+    const isDigit = /^[0-9]$/.test(letter);
+
+    const targetW = 1180;
     const targetH = isCursive ? 540 : 320;
 
-    if (card) card.style.maxWidth = isCursive ? "1340px" : "1280px";
+    if (card) card.style.maxWidth = "1340px";
     if (c.width !== targetW || c.height !== targetH) {
         c.width = targetW;
         c.height = targetH;
@@ -372,10 +374,9 @@ function drawTraceTemplate(letter) {
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
 
-    const isDigit = /^[0-9]$/.test(letter);
     const sampleEl = document.getElementById('traceCornerSample');
     if (sampleEl) {
-        if (isCursive && currentLevel < 3) {
+        if (isCursive) {
             sampleEl.style.fontFamily = "'SkolasRakstitie', cursive";
             sampleEl.style.fontSize = "3rem";
         } else if (isDigit) {
@@ -388,6 +389,7 @@ function drawTraceTemplate(letter) {
     }
 
     if (isCursive) {
+        const fontSpec = '140px "SkolasRakstitie", cursive';
         const renderCursiveRows = () => {
             ctx.clearRect(0, 0, c.width, c.height);
             const midY = c.height / 2;
@@ -425,7 +427,7 @@ function drawTraceTemplate(letter) {
                 const upper = letter.charAt(0);
                 const lower = letter.charAt(1) || upper.toLowerCase();
                 ctx.fillStyle = '#CBD5E1';
-                ctx.font = '140px "SkolasRakstitie", cursive';
+                ctx.font = fontSpec;
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'alphabetic';
 
@@ -439,24 +441,37 @@ function drawTraceTemplate(letter) {
         };
 
         if (document.fonts && document.fonts.load) {
-            document.fonts.load('140px "SkolasRakstitie"').then(renderCursiveRows).catch(renderCursiveRows);
+            document.fonts.load(fontSpec).then(renderCursiveRows).catch(renderCursiveRows);
         } else {
             renderCursiveRows();
         }
         return;
     }
 
+    // VIENS PLATS RĀMIS GAN LIELAJIEM DRUKĀTAJIEM BURTIEM, GAN CIPARIEM
+    const baseline = 230;
+    ctx.save();
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(175, baseline);
+    ctx.lineTo(c.width - 24, baseline);
+    ctx.stroke();
+    ctx.restore();
+
     if (currentLevel === 1) {
-        ctx.fillStyle = '#CBD5E1';
         if (isDigit) {
             ctx.fillStyle = '#94A3B8';
-            ctx.font = '185px "SkolasCipariPunktoti", "SkolasCipari", sans-serif';
+            ctx.font = '165px "SkolasCipariPunktoti", "SkolasCipari", sans-serif';
         } else {
-            ctx.font = 'bold 185px "Segoe UI", Arial, sans-serif';
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = 'bold 155px "Segoe UI", Arial, sans-serif';
         }
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(letter, c.width / 2 + 25, c.height / 2 + 12);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        for (let i = 0; i < 5; i++) {
+            ctx.fillText(letter, 190 + i * 190, baseline);
+        }
     }
 }
 
