@@ -446,8 +446,7 @@ window.addEventListener('DOMContentLoaded', () => {
 wrap.style.cssText = 'position:relative; width:min(88vw, 760px); height:470px; background:#FFFFFF; border:3px solid #94A3B8; border-radius:24px; margin:0 auto;';
 
 const svg = document.createElementNS(svgNS, 'svg');
-svg.setAttribute('viewBox', '0 10 500 285');
-
+svg.setAttribute('viewBox', '0 -5 500 315');
             svg.style.cssText = 'width:100%; height:100%; display:block;';
             wrap.appendChild(svg);
 
