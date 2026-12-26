@@ -8,6 +8,19 @@
 <script src="paligriki.js"></script>
 
 <style>
+@font-face {
+    font-family: 'SkolasCipari';
+    src: url('cipari.ttf');
+}
+@font-face {
+    font-family: 'SkolasCipariPunktoti';
+    src: url('cipari_punktoti.ttf');
+}
+@font-face {
+    font-family: 'SkolasRakstitie';
+    src: url('rakstitie.ttf');
+}
+
 :root { --bg: #F1F5F9; --surface: #FFFFFF; --text: #0F172A; --muted: #475569; --primary: #2563EB; --border: #CBD5E1; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; user-select: none; }
 body { background-color: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
@@ -66,13 +79,22 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
 </head>
 <body>
 <header>
-    <div class="header-title">🌟 MĀCĪBU PASAULE</div>
+    <div class="header-title" style="display:flex; align-items:center; gap:14px;">
+    <img src="logo.png" alt="Logo" style="height:52px; width:auto; mix-blend-mode:multiply; transform:translateY(3px);">
+    <div style="display:flex; flex-direction:column; line-height:1.15;">
+        <span style="font-size:1.35rem; font-weight:800; letter-spacing:0.5px;">MĀCĪBU PASAULE</span>
+        <span style="font-size:0.95rem; font-weight:600; color:#475569; margin-top:2px;">Domāt. Spēlēt. Zināt.</span>
+    </div>
+</div>
+
+
     <div class="status-badge" id="statusBadge">Sākums • 1. līmenis</div>
 </header>
 <main>
-            <div class="tool-drawer" id="toolsDrawer" style="background:#FFFFFF; border:3px solid #94A3B8; padding:10px 16px;">
+               <div class="tool-drawer" id="toolsDrawer" style="position:fixed; right:24px; top:110px; z-index:950; background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; padding:14px 18px; box-shadow:0 12px 32px rgba(15,23,42,0.18); width:auto; max-width:360px;">
         <!-- 1. KALKULATORS -->
-        <div id="panelCalc" style="display:none; max-width:340px; margin:0 auto;">
+        <div id="panelCalc" style="display:none; width:300px; margin:0;">
+
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <strong>🧮 Kalkulators</strong>
                 <button class="btn-ui" style="padding:4px 12px; font-size:0.95rem;" onclick="closeAllTools()">✕ Aizvērt</button>
@@ -137,11 +159,7 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
             <div class="subject-icon">🔢</div>
             <div class="subject-info"><h2>Matemātika</h2><p>Skaitīšana, aprēķini un veikals</p></div>
         </button>
-        <button class="subject-btn bg-logika" onclick="openSubject('logika')">
-            <div class="subject-icon">🧩</div>
-            <div class="subject-info"><h2>Loģika un pētniecība</h2><p>Secības, liekais attēls un daba</p></div>
-        </button>
-        <button class="subject-btn bg-ikdiena" onclick="openSubject('ikdiena')">
+                <button class="subject-btn bg-ikdiena" onclick="openSubject('ikdiena')">
             <div class="subject-icon">🤝</div>
             <div class="subject-info"><h2>Ikdienas prasmes</h2><p>Drošība, higiēna un uzvedība</p></div>
         </button>
@@ -320,7 +338,7 @@ function initTraceBoard() {
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = '#2563EB';
-        ctx.lineWidth = 18;
+        ctx.lineWidth = 10;
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
         e.preventDefault();
@@ -338,12 +356,79 @@ function initTraceBoard() {
 function drawTraceTemplate(letter) {
     initTraceBoard();
     const c = document.getElementById('traceCanvas');
+    const card = document.getElementById('taskArea');
+    const isCursive = (currentTopic && currentTopic.tips === "rakstitie");
+    const targetW = isCursive ? 1180 : 640;
+    const targetH = isCursive ? 540 : 320;
+
+    if (card) card.style.maxWidth = isCursive ? "1340px" : "1280px";
+    if (c.width !== targetW || c.height !== targetH) {
+        c.width = targetW;
+        c.height = targetH;
+        c.parentElement.style.maxWidth = targetW + "px";
+    }
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
 
+    const isDigit = /^[0-9]$/.test(letter);
+    const sampleEl = document.getElementById('traceCornerSample');
+    if (sampleEl) {
+        if (isCursive && currentLevel < 3) {
+            sampleEl.style.fontFamily = "'SkolasRakstitie', cursive";
+            sampleEl.style.fontSize = "3rem";
+        } else if (isDigit) {
+            sampleEl.style.fontFamily = "'SkolasCipari', sans-serif";
+            sampleEl.style.fontSize = "2.8rem";
+        } else {
+            sampleEl.style.fontFamily = "'Segoe UI', Arial, sans-serif";
+            sampleEl.style.fontSize = "2.8rem";
+        }
+    }
+
+    if (isCursive) {
+        const renderCursiveRows = () => {
+            ctx.clearRect(0, 0, c.width, c.height);
+            const midY = c.height / 2;
+            const topBaseline = 180;
+            const botBaseline = 450;
+
+            ctx.save();
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([12, 10]);
+            ctx.beginPath();
+            ctx.moveTo(16, midY);
+            ctx.lineTo(c.width - 16, midY);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(175, topBaseline);
+            ctx.lineTo(c.width - 24, topBaseline);
+            ctx.moveTo(175, botBaseline);
+            ctx.lineTo(c.width - 24, botBaseline);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = 'bold 16px "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('LIELAIS', c.width - 20, 28);
+            ctx.fillText('MAZAIS', c.width - 20, midY + 28);
+
+            
+
     if (currentLevel === 1) {
         ctx.fillStyle = '#CBD5E1';
-        ctx.font = 'bold 185px "Segoe UI", Arial, sans-serif';
+        if (isDigit) {
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '185px "SkolasCipariPunktoti", "SkolasCipari", sans-serif';
+        } else {
+            ctx.font = 'bold 185px "Segoe UI", Arial, sans-serif';
+        }
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(letter, c.width / 2 + 25, c.height / 2 + 12);
@@ -352,7 +437,12 @@ function drawTraceTemplate(letter) {
 
 function clearTraceCanvas() {
     const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
-    if (task && task.burts) drawTraceTemplate(task.burts);
+    if (task && task.burts) {
+        const textToDraw = (currentTopic.tips === "rakstitie")
+            ? (task.burts + task.burts.toLowerCase())
+            : task.burts;
+        drawTraceTemplate(textToDraw);
+    }
 }
 
 function nextTraceLetter() {
@@ -381,10 +471,13 @@ function loadTask() {
     symEl.style.display = 'block';
 
     // 1. VEIDS: BURTU UN CIPARU RAKSTĪŠANA
-    if (currentTopic.tips === "rakstisana") {
+    if (currentTopic.tips === "rakstisana" || currentTopic.tips === "rakstitie") {
         const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
+        const isCursive = (currentTopic.tips === "rakstitie");
         const isDigit = /^[0-9]$/.test(task.burts);
-        const vieniba = isDigit ? "ciparu" : "burtu";
+        const vieniba = isDigit ? "ciparu" : (isCursive ? "rakstīto burtu" : "burtu");
+        const pair = isCursive ? (task.burts + task.burts.toLowerCase()) : task.burts;
+
         symEl.style.display = 'none';
         traceWrap.style.display = 'block';
 
@@ -393,15 +486,20 @@ function loadTask() {
 
         const sampleEl = document.getElementById('traceCornerSample');
         if (currentLevel === 1) {
-            sampleEl.innerText = task.burts;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc ${vieniba} ${task.burts} (${task.vards})`;
+            sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Pārvelc ${vieniba} ${pair} (${task.vards})`;
             currentQuestionText = `Pārvelc ${vieniba} ${task.burts}. ${task.vards}.`;
         } else if (currentLevel === 2) {
-            sampleEl.innerText = task.burts;
-            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ${vieniba} ${task.burts} pēc parauga (${task.vards})`;
+           sampleEl.innerText = isCursive ? `${task.burts} ${task.burts.toLowerCase()}` : pair;
+
+            document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ${vieniba} ${pair} pēc parauga (${task.vards})`;
             currentQuestionText = `Uzraksti ${vieniba} ${task.burts} pēc parauga. ${task.vards}.`;
         } else {
-            if (isDigit) {
+            if (isCursive) {
+                sampleEl.innerText = `${task.burts} ${task.burts.toLowerCase()}`;
+                document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti rakstīto burtu: ${task.burts} ${task.burts.toLowerCase()} (${task.vards})`;
+                currentQuestionText = `Uzraksti rakstīto burtu ${task.burts}. ${task.vards}.`;
+            } else if (isDigit) {
                 sampleEl.innerText = "?";
                 document.getElementById('taskQuestion').innerText = `${task.simbols} Uzraksti ciparu skaitlim: ${task.vards}`;
                 currentQuestionText = `Uzraksti ciparu skaitlim ${task.vards}.`;
@@ -411,10 +509,9 @@ function loadTask() {
                 currentQuestionText = `Dots mazais burts ${task.burts.toLowerCase()}. Uzraksti lielo burtu! ${task.vards}.`;
             }
         }
-        drawTraceTemplate(task.burts);
+        drawTraceTemplate(pair);
         return;
     }
-
     const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
     if (filtered.length === 0) {
         symEl.innerText = '🚧';
@@ -569,16 +666,19 @@ function checkAnswer(btn, selected, correct) {
     const feedback = document.getElementById('feedbackMsg');
     if (selected === correct) {
         btn.classList.add('correct');
+        const qEl = document.getElementById('taskQuestion');
+        if (qEl && qEl.innerText.includes('_')) {
+            qEl.innerHTML = qEl.innerText.replace(/_{1,2}/, `<span style="color:#16A34A; background:#DCFCE7; padding:2px 14px; border-radius:12px; border:3px solid #16A34A;">${selected}</span>`);
+        }
         feedback.style.color = '#16A34A';
         feedback.innerText = '🌟 MALACIS! Pareizi!';
-        setTimeout(() => { currentTaskIndex++; loadTask(); }, 1200);
+        setTimeout(() => { currentTaskIndex++; loadTask(); }, 1500);
     } else {
         btn.classList.add('wrong');
         feedback.style.color = '#DC2626';
         feedback.innerText = '🤔 Pamēģini vēlreiz!';
     }
 }
-
 
 function speakQuestion() {
     if (!currentQuestionText || !('speechSynthesis' in window)) return;
@@ -691,7 +791,7 @@ document.body.classList.add('on-home');
         max-height: 210px !important;
     }
     #taskQuestion {
-        font-size: 2.2rem !important;
+        font-size: 2.9rem !important;
         line-height: 1.35 !important;
     }
     .option-btn {
@@ -889,5 +989,5 @@ window.addEventListener('keydown', function(e) {
     }
 });
 </script>
-script </body>
+</body>
 </html>
