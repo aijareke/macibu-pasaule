@@ -87,9 +87,10 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
     <div class="status-badge" id="statusBadge">Sākums • 1. līmenis</div>
 </header>
 <main>
-            <div class="tool-drawer" id="toolsDrawer" style="background:#FFFFFF; border:3px solid #94A3B8; padding:10px 16px;">
+               <div class="tool-drawer" id="toolsDrawer" style="position:fixed; right:24px; top:110px; z-index:950; background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; padding:14px 18px; box-shadow:0 12px 32px rgba(15,23,42,0.18); width:auto; max-width:360px;">
         <!-- 1. KALKULATORS -->
-        <div id="panelCalc" style="display:none; max-width:340px; margin:0 auto;">
+        <div id="panelCalc" style="display:none; width:300px; margin:0;">
+
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <strong>🧮 Kalkulators</strong>
                 <button class="btn-ui" style="padding:4px 12px; font-size:0.95rem;" onclick="closeAllTools()">✕ Aizvērt</button>
