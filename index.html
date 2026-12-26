@@ -88,7 +88,7 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
 </div>
 
 
-    <div class="status-badge" id="statusBadge">Sākums • 1. līmenis</div>
+<div class="status-badge" id="statusBadge">Sākums • ⭐</div>
 </header>
 <main>
                <div class="tool-drawer" id="toolsDrawer" style="position:fixed; right:24px; top:110px; z-index:950; background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; padding:14px 18px; box-shadow:0 12px 32px rgba(15,23,42,0.18); width:auto; max-width:360px;">
@@ -196,10 +196,10 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
 </main>
 <footer>
     <div class="control-group">
-        <span style="font-weight:800; color:#475569;">Līmenis:</span>
-        <button class="btn-ui active-lvl" id="lvl1" onclick="setLevel(1)">1 ⭐</button>
-        <button class="btn-ui" id="lvl2" onclick="setLevel(2)">2 ⭐⭐</button>
-        <button class="btn-ui" id="lvl3" onclick="setLevel(3)">3 ⭐⭐⭐</button>
+        <button class="lvl-btn active" id="lvl1" onclick="setLevel(1)">⭐</button>
+<button class="lvl-btn" id="lvl2" onclick="setLevel(2)">⭐⭐</button>
+<button class="lvl-btn" id="lvl3" onclick="setLevel(3)">⭐⭐⭐</button>
+
     </div>
     <div class="control-group">
         <button class="btn-ui btn-speak" id="speakBtn" onclick="speakQuestion()" style="display:none;">🔊 Nolasīt</button>
@@ -251,7 +251,8 @@ function updateStatus() {
         text = KRATUVE[currentSubjectKey].nosaukums;
         if (currentTopic) text += " → " + currentTopic.nosaukums;
     }
-    document.getElementById('statusBadge').innerText = text + " • " + currentLevel + ". līmenis";
+   document.getElementById('statusBadge').innerText = text + " • " + "⭐".repeat(currentLevel);
+
 }
 
 function goHome() {
