@@ -358,10 +358,10 @@ function drawTraceTemplate(letter) {
     const c = document.getElementById('traceCanvas');
     const card = document.getElementById('taskArea');
     const isCursive = (currentTopic && currentTopic.tips === "rakstitie");
-    const targetW = isCursive ? 1040 : 540;
-    const targetH = isCursive ? 360 : 270;
+    const targetW = isCursive ? 1180 : 640;
+    const targetH = isCursive ? 540 : 320;
 
-    if (card) card.style.maxWidth = isCursive ? "1140px" : "980px";
+    if (card) card.style.maxWidth = isCursive ? "1340px" : "1280px";
     if (c.width !== targetW || c.height !== targetH) {
         c.width = targetW;
         c.height = targetH;
@@ -375,27 +375,26 @@ function drawTraceTemplate(letter) {
     if (sampleEl) {
         if (isCursive && currentLevel < 3) {
             sampleEl.style.fontFamily = "'SkolasRakstitie', cursive";
-            sampleEl.style.fontSize = "2.8rem";
+            sampleEl.style.fontSize = "3rem";
         } else if (isDigit) {
             sampleEl.style.fontFamily = "'SkolasCipari', sans-serif";
-            sampleEl.style.fontSize = "2.6rem";
+            sampleEl.style.fontSize = "2.8rem";
         } else {
             sampleEl.style.fontFamily = "'Segoe UI', Arial, sans-serif";
-            sampleEl.style.fontSize = "2.6rem";
+            sampleEl.style.fontSize = "2.8rem";
         }
     }
 
-        if (isCursive) {
+    if (isCursive) {
         const renderCursiveRows = () => {
             ctx.clearRect(0, 0, c.width, c.height);
             const midY = c.height / 2;
-            const topBaseline = 148;
-            const botBaseline = 328;
+            const topBaseline = 180;
+            const botBaseline = 450;
 
-            // Vidējā sadalošā līnija
             ctx.save();
             ctx.strokeStyle = '#94A3B8';
-            ctx.lineWidth = 2.5;
+            ctx.lineWidth = 3;
             ctx.setLineDash([12, 10]);
             ctx.beginPath();
             ctx.moveTo(16, midY);
@@ -403,24 +402,47 @@ function drawTraceTemplate(letter) {
             ctx.stroke();
             ctx.restore();
 
-            // Burtnīcas rakstīšanas līnijas (uz kurām stāv burti)
             ctx.save();
             ctx.strokeStyle = '#CBD5E1';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.moveTo(165, topBaseline);
+            ctx.moveTo(175, topBaseline);
             ctx.lineTo(c.width - 24, topBaseline);
-            ctx.moveTo(165, botBaseline);
+            ctx.moveTo(175, botBaseline);
             ctx.lineTo(c.width - 24, botBaseline);
             ctx.stroke();
             ctx.restore();
 
             ctx.fillStyle = '#94A3B8';
-            ctx.font = 'bold 15px "Segoe UI", Arial, sans-serif';
+            ctx.font = 'bold 16px "Segoe UI", Arial, sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText('LIELAIS', c.width - 20, 24);
-            ctx.fillText('MAZAIS', c.width - 20, midY + 24);
+            ctx.fillText('LIELAIS', c.width - 20, 28);
+            ctx.fillText('MAZAIS', c.width - 20, midY + 28);
 
+            if (currentLevel === 1) {
+                const upper = letter.charAt(0);
+                const lower = letter.charAt(1) || upper.toLowerCase();
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = '140px "SkolasRakstitie", cursive';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'alphabetic';
+
+                for (let i = 0; i < 5; i++) {
+                    ctx.fillText(upper, 190 + i * 190, topBaseline);
+                }
+                for (let i = 0; i < 6; i++) {
+                    ctx.fillText(lower, 190 + i * 160, botBaseline);
+                }
+            }
+        };
+
+        if (document.fonts && document.fonts.load) {
+            document.fonts.load('140px "SkolasRakstitie"').then(renderCursiveRows).catch(renderCursiveRows);
+        } else {
+            renderCursiveRows();
+        }
+        return;
+    }
             if (currentLevel === 1) {
                 const upper = letter.charAt(0);
                 const lower = letter.charAt(1) || upper.toLowerCase();
