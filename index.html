@@ -881,113 +881,19 @@ document.body.classList.add('on-home');
         border-color: #000000 !important;
     }
     .puzle-tile { min-width: 0 !important; width: 76px !important; height: 76px !important; padding: 0 !important; }
-       /* VISIEM BLOKIEM (IZŅEMOT VALODU UN MATEMĀTIKU): AUGŠĀ VIRSRAKSTS + MILZĪGI KVADRĀTI */
-    body:not(.tools-subject) .task-card {
-        justify-content: flex-start !important;
-        padding-top: 22px !important;
-        padding-bottom: 22px !important;
-    }
-    body:not(.tools-subject) #taskQuestion {
-        font-size: 2.3rem !important;
-        margin-top: 0 !important;
-        margin-bottom: 18px !important;
-    }
-    body:not(.tools-subject) #taskSymbol {
-        font-size: 9.5rem !important;
-        margin-bottom: 14px !important;
-    }
-    body:not(.tools-subject) #taskSymbol img {
-        max-height: 330px !important;
-    }
-    body:not(.tools-subject) #optionsRow {
-        flex-grow: 1 !important;
-        align-items: stretch !important;
-        max-width: 1440px !important;
-    }
-    body:not(.tools-subject) #optionsRow > div {
-        max-width: 1400px !important;
-        gap: 24px !important;
-    }
-    body:not(.tools-subject) #optionsRow .option-btn {
-        font-size: 6.5rem !important;
-        padding: 20px !important;
-        min-width: 240px !important;
-        min-height: 220px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border-radius: 26px !important;
-    }
-    body:not(.tools-subject) #optionsRow .option-btn .big-emoji {
-        font-size: 1.2em !important;
-        line-height: 1 !important;
-    }
-    body:not(.tools-subject) #optionsRow canvas {
-        width: min(88vw, 960px) !important;
-        height: 490px !important;
-        max-width: 960px !important;
-        border-width: 4px !important;
-    }
-    body:not(.tools-subject) #optionsRow [style*="grid-template-columns"] > div,
-    body:not(.tools-subject) #optionsRow [style*="grid-template-columns"] > button {
-        min-width: 82px !important;
-        min-height: 82px !important;
-        font-size: 2.8rem !important;
-    }
-    body:not(.tools-subject) #optionsRow [style*="border-radius: 50%"],
-    body:not(.tools-subject) #optionsRow [style*="border-radius:50%"] {
-        width: 58px !important;
-        height: 58px !important;
-    }
-    body:not(.tools-subject) .memo-card,
-    body:not(.tools-subject) #optionsRow [style*="font-size: 3rem"],
-    body:not(.tools-subject) #optionsRow [style*="font-size:3rem"],
-    body:not(.tools-subject) #optionsRow [style*="font-size: 2.8rem"],
-    body:not(.tools-subject) #optionsRow [style*="font-size:2.8rem"] {
-        min-width: 200px !important;
-        min-height: 200px !important;
-        font-size: 7.2rem !important;
-        padding: 20px !important;
-    }
-    body:not(.tools-subject) .puzle-tile {
-        width: 135px !important;
-        height: 135px !important;
-        font-size: 4.5rem !important;
-    }
+       
 </style>
 <script>
-       // Automātiski palielina simbolus UN visus uzdevumu laukumus (izņemot Valodu un Matemātiku)
+          // Automātiski palielina visus simbolus jautājumos un atbilžu pogās
     const emojiObserver = new MutationObserver(() => {
         document.querySelectorAll('#taskQuestion, .option-btn').forEach(el => {
-            if (!el.dataset.enlarged) {
-                el.dataset.enlarged = "1";
-                el.innerHTML = el.innerHTML.replace(/(\p{Extended_Pictographic})/gu, '<span class="big-emoji">$1</span>');
-            }
+            if (el.dataset.enlarged) return;
+            el.dataset.enlarged = "1";
+            el.innerHTML = el.innerHTML.replace(/(\p{Extended_Pictographic})/gu, '<span class="big-emoji">$1</span>');
         });
-
-        // Ja neesam Valodā vai Matemātikā, padarām VISUS uzdevumu kvadrātus un simbolus milzīgus
-        if (!document.body.classList.contains('tools-subject')) {
-            const optRow = document.getElementById('optionsRow');
-            if (optRow) {
-                optRow.querySelectorAll('button, .memo-card, [onclick]').forEach(card => {
-                    if (card.closest('#toolsDrawer')) return;
-                    if (card.offsetWidth > 80) {
-                        card.style.minHeight = '215px';
-                        card.style.fontSize = '6.5rem';
-                        card.style.padding = '18px';
-                        card.style.display = 'flex';
-                        card.style.alignItems = 'center';
-                        card.style.justifyContent = 'center';
-                        card.querySelectorAll('.big-emoji, span').forEach(sp => {
-                            sp.style.fontSize = '6.5rem';
-                            sp.style.lineHeight = '1';
-                        });
-                    }
-                });
-            }
-        }
     });
     emojiObserver.observe(document.body, { childList: true, subtree: true });
+
 
 </script>
 
