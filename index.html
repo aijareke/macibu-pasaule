@@ -811,11 +811,17 @@ document.body.classList.add('on-home');
         justify-content: center !important;
         transition: all 0.2s ease !important;
     }
-    body.tools-subject .task-card {
-        max-width: 1120px !important;
-        margin-left: 36px !important;
+        body.tools-subject .task-card {
+        max-width: 1180px !important;
+        margin-left: auto !important;
         margin-right: auto !important;
     }
+    body.tools-subject:has(#toolsDrawer.open) .task-card {
+        max-width: calc(100vw - 440px) !important;
+        margin-left: 24px !important;
+        margin-right: auto !important;
+    }
+
     #taskSymbol {
         font-size: 7.2rem !important;
         line-height: 1.15 !important;
