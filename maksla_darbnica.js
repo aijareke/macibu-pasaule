@@ -220,7 +220,7 @@ window.addEventListener('DOMContentLoaded', () => {
         else menu.appendChild(card);
     }
 
-    const prevLoad = window.loadTask;
+        const prevLoad = window.loadTask;
     window.loadTask = function() {
         const artTypes = ['art_kraso', 'art_paraugs', 'art_simetrija', 'art_punkti', 'art_linijas', 'art_pabeidz'];
         if (!currentTopic || !artTypes.includes(currentTopic.tips)) {
@@ -232,54 +232,57 @@ window.addEventListener('DOMContentLoaded', () => {
         const optionsRow = document.getElementById('optionsRow');
         const traceWrap = document.getElementById('traceWrapper');
         const symEl = document.getElementById('taskSymbol');
+        const qEl = document.getElementById('taskQuestion');
 
         feedback.innerText = '';
         optionsRow.innerHTML = '';
         traceWrap.style.display = 'none';
         symEl.style.display = 'none';
+        qEl.style.fontSize = '2.1rem';
+        qEl.style.marginBottom = '14px';
 
         const palette = ["#EF4444","#3B82F6","#22C55E","#EAB308","#A855F7","#EC4899","#F97316","#92400E"];
 
-        // 1. KRĀSOŠANAS PRIEKS (10 krāsojami attēli)
+        // 1. KRĀSOŠANAS PRIEKS (Liels 580x400 zīmējums ekrāna centrā)
         if (currentTopic.tips === 'art_kraso') {
-            document.getElementById('taskQuestion').innerText = '🎨 IZVĒLIES KRĀSU UN UZKLIĶŠĶINI UZ DETAĻAS, LAI IZKRĀSOTU!';
+            qEl.innerText = '🎨 IZVĒLIES KRĀSU UN UZKLIĶŠĶINI UZ DETAĻAS, LAI IZKRĀSOTU!';
             currentQuestionText = 'Izvēlies krāsu un izkrāso attēlu!';
             let activeColor = palette[0];
 
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;';
+            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:14px; width:fit-content; margin:0 auto;';
 
             const picNames = ["🏠 Māja", "🦋 Taurenis", "🚗 Mašīna", "🌸 Puķe", "🐟 Zivs", "⛵ Kuģītis", "🌲 Eglīte", "🤖 Robots", "🎂 Torte", "🦉 Pūce"];
             const picIdx = currentTaskIndex % picNames.length;
 
             const palRow = document.createElement('div');
-            palRow.style.cssText = 'display:flex; gap:10px; flex-wrap:wrap; justify-content:center;';
+            palRow.style.cssText = 'display:flex; gap:12px; flex-wrap:wrap; justify-content:center;';
             palette.forEach((col, idx) => {
                 const cBtn = document.createElement('button');
-                cBtn.style.cssText = `width:44px; height:44px; border-radius:50%; background:${col}; border:${idx===0 ? '4px solid #0F172A' : '2px solid #94A3B8'}; cursor:pointer;`;
+                cBtn.style.cssText = `width:54px; height:54px; border-radius:50%; background:${col}; border:${idx===0 ? '5px solid #0F172A' : '3px solid #94A3B8'}; cursor:pointer;`;
                 cBtn.onclick = () => {
                     activeColor = col;
-                    palRow.querySelectorAll('button').forEach(b => b.style.border = '2px solid #94A3B8');
-                    cBtn.style.border = '4px solid #0F172A';
+                    palRow.querySelectorAll('button').forEach(b => b.style.border = '3px solid #94A3B8');
+                    cBtn.style.border = '5px solid #0F172A';
                 };
                 palRow.appendChild(cBtn);
             });
 
             const svgs = [
-                '<svg viewBox="0 0 320 220" width="320" height="220"><polygon points="160,15 50,95 270,95" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="75" y="95" width="170" height="110" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="140" y="135" width="40" height="70" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="92" y="120" width="34" height="34" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="194" y="120" width="34" height="34" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><ellipse cx="105" cy="75" rx="55" ry="40" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="215" cy="75" rx="55" ry="40" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="115" cy="150" rx="45" ry="35" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="205" cy="150" rx="45" ry="35" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="150" y="50" width="20" height="125" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><path d="M70,110 L105,60 L215,60 L250,110 Z" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="40" y="110" width="240" height="55" rx="14" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="95" cy="170" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="225" cy="170" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><rect x="154" y="125" width="12" height="85" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="45" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="205" cy="85" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="125" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="115" cy="85" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="85" r="24" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><polygon points="225,110 295,55 295,165" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="145" cy="110" rx="95" ry="55" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="145,55 120,22 170,22" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="90" cy="95" r="12" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><polygon points="60,145 260,145 225,200 95,200" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="155,25 155,135 80,135" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="168,45 168,135 235,135" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><rect x="142" y="175" width="36" height="35" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,85 75,175 245,175" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,30 95,110 225,110" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><rect x="115" y="25" width="90" height="65" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="95" y="95" width="130" height="90" rx="12" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="140" cy="55" r="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="180" cy="55" r="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="115" y="185" width="30" height="28" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="175" y="185" width="30" height="28" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><rect x="75" y="135" width="170" height="65" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="105" y="80" width="110" height="55" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="154" y="35" width="12" height="45" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="24" r="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
-                '<svg viewBox="0 0 320 220" width="320" height="220"><ellipse cx="160" cy="125" rx="68" ry="80" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="135" cy="95" r="20" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="185" cy="95" r="20" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,115 148,132 172,132" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>'
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><polygon points="160,15 50,95 270,95" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="75" y="95" width="170" height="110" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="140" y="135" width="40" height="70" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="92" y="120" width="34" height="34" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="194" y="120" width="34" height="34" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><ellipse cx="105" cy="75" rx="55" ry="40" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="215" cy="75" rx="55" ry="40" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="115" cy="150" rx="45" ry="35" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="205" cy="150" rx="45" ry="35" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="150" y="50" width="20" height="125" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><path d="M70,110 L105,60 L215,60 L250,110 Z" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="40" y="110" width="240" height="55" rx="14" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="95" cy="170" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="225" cy="170" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><rect x="154" y="125" width="12" height="85" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="45" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="205" cy="85" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="125" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="115" cy="85" r="26" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="85" r="24" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><polygon points="225,110 295,55 295,165" fill="#FFF" stroke="#1E293B" stroke-width="4"/><ellipse cx="145" cy="110" rx="95" ry="55" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="145,55 120,22 170,22" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="90" cy="95" r="12" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><polygon points="60,145 260,145 225,200 95,200" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="155,25 155,135 80,135" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="168,45 168,135 235,135" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><rect x="142" y="175" width="36" height="35" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,85 75,175 245,175" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,30 95,110 225,110" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><rect x="115" y="25" width="90" height="65" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="95" y="95" width="130" height="90" rx="12" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="140" cy="55" r="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="180" cy="55" r="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="115" y="185" width="30" height="28" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="175" y="185" width="30" height="28" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><rect x="75" y="135" width="170" height="65" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="105" y="80" width="110" height="55" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/><rect x="154" y="35" width="12" height="45" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="160" cy="24" r="10" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>',
+                '<svg viewBox="0 0 320 220" style="width:min(82vw, 580px); height:auto; display:block;"><ellipse cx="160" cy="125" rx="68" ry="80" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="135" cy="95" r="20" fill="#FFF" stroke="#1E293B" stroke-width="4"/><circle cx="185" cy="95" r="20" fill="#FFF" stroke="#1E293B" stroke-width="4"/><polygon points="160,115 148,132 172,132" fill="#FFF" stroke="#1E293B" stroke-width="4"/></svg>'
             ];
 
             const artBox = document.createElement('div');
-            artBox.style.cssText = 'background:#FFFFFF; padding:10px; border-radius:20px; border:3px solid #CBD5E1; cursor:pointer;';
+            artBox.style.cssText = 'background:#FFFFFF; padding:16px 24px; border-radius:24px; border:3px solid #CBD5E1; cursor:pointer;';
             artBox.innerHTML = svgs[picIdx];
             artBox.querySelectorAll('polygon, rect, ellipse, circle, path').forEach(shape => {
                 shape.onclick = () => { shape.setAttribute('fill', activeColor); };
@@ -287,7 +290,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
             const nextBtn = document.createElement('button');
             nextBtn.className = 'btn-ui';
-            nextBtn.style.cssText = 'background:#DCFCE7; border-color:#16A34A; font-size:1.15rem; padding:10px 22px;';
+            nextBtn.style.cssText = 'background:#DCFCE7; border-color:#16A34A; font-size:1.25rem; padding:12px 26px;';
             nextBtn.innerText = `✓ GATAVS! Nākamais (${picNames[(picIdx + 1) % picNames.length]})`;
             nextBtn.onclick = () => { currentTaskIndex++; loadTask(); };
 
@@ -297,49 +300,50 @@ window.addEventListener('DOMContentLoaded', () => {
             optionsRow.appendChild(wrap);
             return;
         }
-        // 2. IZKRĀSO PĒC PARAUGA (30 varianti pa 3 līmeņiem)
+        // 2. IZKRĀSO PĒC PARAUGA (Lieli 88x88 kvadrāti ekrāna centrā)
         if (currentTopic.tips === 'art_paraugs') {
             const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
             const task = filtered[currentTaskIndex % filtered.length];
-            document.getElementById('taskQuestion').innerText = '🖌️ IZKRĀSO LABO KVADRĀTU TIEŠI TĀPAT KĀ PARAUGU!';
+            qEl.innerText = '🖌️ IZKRĀSO LABO KVADRĀTU TIEŠI TĀPAT KĀ PARAUGU!';
             currentQuestionText = 'Izkrāso labo kvadrātu tieši tāpat kā paraugu!';
 
             let activeColor = palette[0];
             const cols = currentLevel === 1 ? 2 : 3;
+            const sz = currentLevel === 3 ? 78 : 92;
             const userColors = new Array(task.paraugs.length).fill('#FFFFFF');
 
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:14px;';
+            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:18px; width:fit-content; margin:0 auto;';
 
             const palRow = document.createElement('div');
-            palRow.style.cssText = 'display:flex; gap:10px;';
+            palRow.style.cssText = 'display:flex; gap:14px;';
             palette.slice(0, 6).forEach((col, idx) => {
                 const b = document.createElement('button');
-                b.style.cssText = `width:44px; height:44px; border-radius:50%; background:${col}; border:${idx===0 ? '4px solid #0F172A' : '2px solid #94A3B8'}; cursor:pointer;`;
+                b.style.cssText = `width:54px; height:54px; border-radius:50%; background:${col}; border:${idx===0 ? '5px solid #0F172A' : '3px solid #94A3B8'}; cursor:pointer;`;
                 b.onclick = () => {
                     activeColor = col;
-                    palRow.querySelectorAll('button').forEach(x => x.style.border = '2px solid #94A3B8');
-                    b.style.border = '4px solid #0F172A';
+                    palRow.querySelectorAll('button').forEach(x => x.style.border = '3px solid #94A3B8');
+                    b.style.border = '5px solid #0F172A';
                 };
                 palRow.appendChild(b);
             });
 
             const boardsRow = document.createElement('div');
-            boardsRow.style.cssText = 'display:flex; gap:28px; align-items:center; flex-wrap:wrap; justify-content:center;';
+            boardsRow.style.cssText = 'display:flex; gap:44px; align-items:center; flex-wrap:wrap; justify-content:center;';
 
             const sampleGrid = document.createElement('div');
-            sampleGrid.style.cssText = `display:grid; grid-template-columns:repeat(${cols}, 56px); gap:6px; background:#E2E8F0; padding:10px; border-radius:16px;`;
+            sampleGrid.style.cssText = `display:grid; grid-template-columns:repeat(${cols}, ${sz}px); gap:10px; background:#E2E8F0; padding:14px; border-radius:20px; border:3px solid #94A3B8;`;
             task.paraugs.forEach(c => {
                 const cell = document.createElement('div');
-                cell.style.cssText = `width:56px; height:56px; border-radius:10px; background:${c}; border:2px solid #64748B;`;
+                cell.style.cssText = `width:${sz}px; height:${sz}px; border-radius:14px; background:${c}; border:2px solid #64748B;`;
                 sampleGrid.appendChild(cell);
             });
 
             const userGrid = document.createElement('div');
-            userGrid.style.cssText = `display:grid; grid-template-columns:repeat(${cols}, 56px); gap:6px; background:#CBD5E1; padding:10px; border-radius:16px;`;
+            userGrid.style.cssText = `display:grid; grid-template-columns:repeat(${cols}, ${sz}px); gap:10px; background:#CBD5E1; padding:14px; border-radius:20px; border:3px solid #64748B;`;
             task.paraugs.forEach((targetCol, idx) => {
                 const cell = document.createElement('button');
-                cell.style.cssText = 'width:56px; height:56px; border-radius:10px; background:#FFFFFF; border:2px solid #475569; cursor:pointer;';
+                cell.style.cssText = `width:${sz}px; height:${sz}px; border-radius:14px; background:#FFFFFF; border:3px solid #475569; cursor:pointer;`;
                 cell.onclick = () => {
                     cell.style.background = activeColor;
                     userColors[idx] = activeColor;
@@ -360,37 +364,38 @@ window.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // 3. SIMETRIJAS BURVIS (30 varianti pa 3 līmeņiem)
+        // 3. SIMETRIJAS BURVIS (Liels centrēts kvadrāts/taisnstūris ekrāna vidū!)
         if (currentTopic.tips === 'art_simetrija') {
             const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
             const task = filtered[currentTaskIndex % filtered.length];
-            document.getElementById('taskQuestion').innerText = '🪞 PABEIDZ ZĪMĒJUMA OTRU PUSI SPOGUĻATTĒLĀ!';
+            qEl.innerText = '🪞 PABEIDZ ZĪMĒJUMA OTRU PUSI SPOGUĻATTĒLĀ!';
             currentQuestionText = 'Pabeidz zīmējuma otru pusi spoguļattēlā!';
 
             const rows = task.kreisa.length;
             const halfCols = task.kreisa[0].length;
+            const sz = rows >= 5 ? 72 : 84;
             const userRight = Array.from({ length: rows }, () => new Array(halfCols).fill(0));
 
             const board = document.createElement('div');
-            board.style.cssText = 'display:flex; gap:8px; background:#E2E8F0; padding:12px; border-radius:18px; border:3px solid #94A3B8;';
+            board.style.cssText = 'display:flex; gap:14px; background:#E2E8F0; padding:18px; border-radius:24px; border:3px solid #94A3B8; width:fit-content; margin:0 auto;';
 
             const leftGrid = document.createElement('div');
-            leftGrid.style.cssText = `display:grid; grid-template-columns:repeat(${halfCols}, 48px); gap:5px;`;
+            leftGrid.style.cssText = `display:grid; grid-template-columns:repeat(${halfCols}, ${sz}px); gap:8px;`;
             task.kreisa.forEach(r => r.forEach(v => {
                 const c = document.createElement('div');
-                c.style.cssText = `width:48px; height:48px; border-radius:8px; background:${v ? task.krasa : '#FFFFFF'}; border:2px solid #94A3B8;`;
+                c.style.cssText = `width:${sz}px; height:${sz}px; border-radius:12px; background:${v ? task.krasa : '#FFFFFF'}; border:2px solid #94A3B8;`;
                 leftGrid.appendChild(c);
             }));
 
             const axis = document.createElement('div');
-            axis.style.cssText = 'width:4px; background:#EF4444; border-radius:2px;';
+            axis.style.cssText = 'width:6px; background:#EF4444; border-radius:4px;';
 
             const rightGrid = document.createElement('div');
-            rightGrid.style.cssText = `display:grid; grid-template-columns:repeat(${halfCols}, 48px); gap:5px;`;
+            rightGrid.style.cssText = `display:grid; grid-template-columns:repeat(${halfCols}, ${sz}px); gap:8px;`;
             for (let r = 0; r < rows; r++) {
                 for (let c = 0; c < halfCols; c++) {
                     const btn = document.createElement('button');
-                    btn.style.cssText = 'width:48px; height:48px; border-radius:8px; background:#FFFFFF; border:2px dashed #64748B; cursor:pointer;';
+                    btn.style.cssText = `width:${sz}px; height:${sz}px; border-radius:12px; background:#FFFFFF; border:3px dashed #64748B; cursor:pointer;`;
                     btn.onclick = () => {
                         userRight[r][c] = userRight[r][c] ? 0 : 1;
                         btn.style.background = userRight[r][c] ? task.krasa : '#FFFFFF';
@@ -416,16 +421,16 @@ window.addEventListener('DOMContentLoaded', () => {
             optionsRow.appendChild(board);
             return;
         }
-          // 4. KAS PASLĒPIES? (SAVIENO PUNKTUS 1 -> 2 -> 3)
+        // 4. KAS PASLĒPIES? (Liels 740x430 savienošanas laukums)
         if (currentTopic.tips === 'art_punkti') {
             const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
             const task = filtered[currentTaskIndex % filtered.length];
-            document.getElementById('taskQuestion').innerText = '🔢 UZKLIĶŠĶINI UZ PUNKTIEM SECĪBĀ NO 1!';
+            qEl.innerText = '🔢 UZKLIĶŠĶINI UZ PUNKTIEM SECĪBĀ NO 1!';
             currentQuestionText = 'Uzklikšķini uz punktiem secībā no viens!';
 
             const svgNS = 'http://www.' + 'w3.org/2000/svg';
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'position:relative; width:500px; max-width:95vw; height:290px; background:#FFFFFF; border:3px solid #94A3B8; border-radius:20px; margin:0 auto;';
+            wrap.style.cssText = 'position:relative; width:min(88vw, 740px); height:430px; background:#FFFFFF; border:3px solid #94A3B8; border-radius:24px; margin:0 auto;';
 
             const svg = document.createElementNS(svgNS, 'svg');
             svg.setAttribute('viewBox', '0 0 500 290');
@@ -443,7 +448,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 const circle = document.createElementNS(svgNS, 'circle');
                 circle.setAttribute('cx', x);
                 circle.setAttribute('cy', y);
-                circle.setAttribute('r', '21');
+                circle.setAttribute('r', '22');
                 circle.setAttribute('fill', i === 0 ? '#FEF08A' : '#E2E8F0');
                 circle.setAttribute('stroke', '#1E293B');
                 circle.setAttribute('stroke-width', '3');
@@ -452,7 +457,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 txt.setAttribute('x', x);
                 txt.setAttribute('y', y + 7);
                 txt.setAttribute('text-anchor', 'middle');
-                txt.setAttribute('font-size', '19');
+                txt.setAttribute('font-size', '20');
                 txt.setAttribute('font-weight', 'bold');
                 txt.textContent = i + 1;
 
@@ -497,39 +502,39 @@ window.addEventListener('DOMContentLoaded', () => {
             optionsRow.appendChild(wrap);
             return;
         }
-        // 5. PĀRVILKT LĪNIJAS UN RAKSTUS (1. un 2. LĪMENIS)
+        // 5. PĀRVILKT LĪNIJAS UN RAKSTUS (1. un 2. LĪMENIS — liels 780x360 laukums)
         if (currentTopic.tips === 'art_linijas' && (currentLevel === 1 || currentLevel === 2)) {
             const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:12px;';
+            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:14px; width:fit-content; margin:0 auto;';
 
             function drawShape(ctx, cx, cy, s) {
                 ctx.beginPath();
-                if (task.tips === 'taisna') { ctx.moveTo(cx - 135 * s, cy); ctx.lineTo(cx + 135 * s, cy); }
-                else if (task.tips === 'aplis') { ctx.arc(cx, cy, 72 * s, 0, Math.PI * 2); }
+                if (task.tips === 'taisna') { ctx.moveTo(cx - 220 * s, cy); ctx.lineTo(cx + 220 * s, cy); }
+                else if (task.tips === 'aplis') { ctx.arc(cx, cy, 115 * s, 0, Math.PI * 2); }
                 else if (task.tips === 'vilni') {
-                    ctx.moveTo(cx - 135 * s, cy);
-                    for (let dx = -135; dx <= 135; dx += 5) ctx.lineTo(cx + dx * s, cy + Math.sin((dx + 135) * 0.045) * 42 * s);
+                    ctx.moveTo(cx - 220 * s, cy);
+                    for (let dx = -220; dx <= 220; dx += 5) ctx.lineTo(cx + dx * s, cy + Math.sin((dx + 220) * 0.03) * 65 * s);
                 } else if (task.tips === 'zigzags') {
-                    ctx.moveTo(cx - 135 * s, cy + 38 * s); ctx.lineTo(cx - 68 * s, cy - 42 * s);
-                    ctx.lineTo(cx, cy + 38 * s); ctx.lineTo(cx + 68 * s, cy - 42 * s); ctx.lineTo(cx + 135 * s, cy + 38 * s);
+                    ctx.moveTo(cx - 220 * s, cy + 60 * s); ctx.lineTo(cx - 110 * s, cy - 65 * s);
+                    ctx.lineTo(cx, cy + 60 * s); ctx.lineTo(cx + 110 * s, cy - 65 * s); ctx.lineTo(cx + 220 * s, cy + 60 * s);
                 } else if (task.tips === 'spirale') {
                     for (let a = 0; a < 16; a += 0.1) {
-                        const r = a * 4.3 * s;
+                        const r = a * 6.8 * s;
                         const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
                         if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
                     }
                 } else if (task.tips === 'sirds') {
-                    ctx.moveTo(cx, cy + 62 * s);
-                    ctx.bezierCurveTo(cx - 105 * s, cy - 5 * s, cx - 75 * s, cy - 75 * s, cx, cy - 28 * s);
-                    ctx.bezierCurveTo(cx + 75 * s, cy - 75 * s, cx + 105 * s, cy - 5 * s, cx, cy + 62 * s);
-                } else if (task.tips === 'kvadrats') { ctx.rect(cx - 68 * s, cy - 68 * s, 136 * s, 136 * s); }
+                    ctx.moveTo(cx, cy + 95 * s);
+                    ctx.bezierCurveTo(cx - 165 * s, cy - 10 * s, cx - 115 * s, cy - 115 * s, cx, cy - 45 * s);
+                    ctx.bezierCurveTo(cx + 115 * s, cy - 115 * s, cx + 165 * s, cy - 10 * s, cx, cy + 95 * s);
+                } else if (task.tips === 'kvadrats') { ctx.rect(cx - 105 * s, cy - 105 * s, 210 * s, 210 * s); }
                 else if (task.tips === 'trijsturis') {
-                    ctx.moveTo(cx, cy - 72 * s); ctx.lineTo(cx + 80 * s, cy + 62 * s); ctx.lineTo(cx - 80 * s, cy + 62 * s); ctx.closePath();
-                } else if (task.tips === 'loks') { ctx.arc(cx, cy + 30 * s, 85 * s, Math.PI, 0); }
+                    ctx.moveTo(cx, cy - 110 * s); ctx.lineTo(cx + 125 * s, cy + 95 * s); ctx.lineTo(cx - 125 * s, cy + 95 * s); ctx.closePath();
+                } else if (task.tips === 'loks') { ctx.arc(cx, cy + 45 * s, 135 * s, Math.PI, 0); }
                 else if (task.tips === 'zvaigzne') {
                     for (let i = 0; i <= 10; i++) {
-                        const r = (i % 2 === 0 ? 78 : 34) * s;
+                        const r = (i % 2 === 0 ? 120 : 52) * s;
                         const ang = -Math.PI / 2 + i * Math.PI / 5;
                         const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
                         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
@@ -538,28 +543,28 @@ window.addEventListener('DOMContentLoaded', () => {
                 ctx.stroke();
             }
 
-            document.getElementById('taskQuestion').innerText = currentLevel === 1
+            qEl.innerText = currentLevel === 1
                 ? `〰️ PĀRVELC LĪNIJU: ${task.nosaukums}`
                 : `✏️ UZZĪMĒ BLAKUS TĀDU PAŠU: ${task.nosaukums}`;
-            currentQuestionText = document.getElementById('taskQuestion').innerText;
+            currentQuestionText = qEl.innerText;
 
             const canvas = document.createElement('canvas');
-            canvas.width = currentLevel === 1 ? 460 : 540;
-            canvas.height = 225;
-            canvas.style.cssText = 'background:#FFFFFF; border:3px solid #94A3B8; border-radius:20px; touch-action:none; cursor:crosshair; max-width:95vw;';
+            canvas.width = currentLevel === 1 ? 740 : 840;
+            canvas.height = 360;
+            canvas.style.cssText = 'background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; touch-action:none; cursor:crosshair; max-width:92vw;';
             const ctx = canvas.getContext('2d');
 
             function resetCanvas() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.save();
                 if (currentLevel === 1) {
-                    ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 10; ctx.setLineDash([14, 14]); ctx.lineCap = 'round';
-                    drawShape(ctx, 230, 112, 1);
+                    ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 12; ctx.setLineDash([16, 16]); ctx.lineCap = 'round';
+                    drawShape(ctx, 370, 180, 1);
                 } else {
-                    ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-                    drawShape(ctx, 135, 112, 0.72);
-                    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3; ctx.setLineDash([8, 8]);
-                    ctx.beginPath(); ctx.moveTo(270, 15); ctx.lineTo(270, 210); ctx.stroke();
+                    ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+                    drawShape(ctx, 210, 180, 0.72);
+                    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 4; ctx.setLineDash([10, 10]);
+                    ctx.beginPath(); ctx.moveTo(420, 20); ctx.lineTo(420, 340); ctx.stroke();
                 }
                 ctx.restore();
             }
@@ -575,14 +580,14 @@ window.addEventListener('DOMContentLoaded', () => {
             canvas.addEventListener('pointermove', (e) => {
                 if (!drawing) return;
                 const p = getPos(e);
-                ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.setLineDash([]);
+                ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.setLineDash([]);
                 ctx.lineTo(p.x, p.y); ctx.stroke();
             });
             window.addEventListener('pointerup', () => { drawing = false; });
 
             const btnRow = document.createElement('div');
-            btnRow.style.cssText = 'display:flex; gap:12px;';
-            btnRow.innerHTML = `<button class="btn-ui" style="background:#FEE2E2;" id="clearLineBtn">🗑 Notīrīt</button><button class="btn-ui" style="background:#DCFCE7; border-color:#16A34A;" id="nextLineBtn">✓ GATAVS! Nākamais</button>`;
+            btnRow.style.cssText = 'display:flex; gap:14px;';
+            btnRow.innerHTML = `<button class="btn-ui" style="background:#FEE2E2; padding:12px 22px;" id="clearLineBtn">🗑 Notīrīt</button><button class="btn-ui" style="background:#DCFCE7; border-color:#16A34A; padding:12px 24px;" id="nextLineBtn">✓ GATAVS! Nākamais</button>`;
             wrap.appendChild(canvas);
             wrap.appendChild(btnRow);
             optionsRow.appendChild(wrap);
@@ -594,19 +599,17 @@ window.addEventListener('DOMContentLoaded', () => {
             };
             return;
         }
-
-                // 5B. PĀRVILKT RAKSTUS (3. LĪMENIS: 9-punktu režģis, 10 varianti)
+        // 5B. PĀRVILKT RAKSTUS (3. LĪMENIS: lieli 340x340 9-punktu režģi)
         if (currentTopic.tips === 'art_linijas') {
             const task = currentTopic.rezgi[currentTaskIndex % currentTopic.rezgi.length];
-            document.getElementById('taskQuestion').innerText = `💠 SAVIENO PUNKTUS PĒC PARAUGA: ${task.nosaukums}`;
+            qEl.innerText = `💠 SAVIENO PUNKTUS PĒC PARAUGA: ${task.nosaukums}`;
             currentQuestionText = `Savieno punktus pēc parauga: ${task.nosaukums}`;
 
-            const coords = [[40,40],[110,40],[180,40],[40,110],[110,110],[180,110],[40,180],[110,180],[180,180]];
+            const coords = [[60,60],[170,60],[280,60],[60,170],[170,170],[280,170],[60,280],[170,280],[280,280]];
             const targetEdges = task.savienojumi.map(([a, b]) => a < b ? `${a}-${b}` : `${b}-${a}`);
             const userEdges = new Set();
             let selectedDot = null;
 
-            // Sadala garo līniju mazos posmos, ja pa vidu ir punkts
             function splitSegment(a, b) {
                 const r1 = Math.floor(a / 3), c1 = a % 3;
                 const r2 = Math.floor(b / 3), c2 = b % 3;
@@ -620,41 +623,36 @@ window.addEventListener('DOMContentLoaded', () => {
             }
 
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:12px;';
+            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:16px; width:fit-content; margin:0 auto;';
             const boards = document.createElement('div');
-            boards.style.cssText = 'display:flex; gap:24px; flex-wrap:wrap; justify-content:center;';
+            boards.style.cssText = 'display:flex; gap:36px; flex-wrap:wrap; justify-content:center;';
 
             function makeGrid(interactive) {
                 const c = document.createElement('canvas');
-                c.width = 220; c.height = 220;
-                c.style.cssText = 'background:#FFFFFF; border:3px solid #94A3B8; border-radius:18px; cursor:' + (interactive ? 'pointer' : 'default') + ';';
+                c.width = 340; c.height = 340;
+                c.style.cssText = 'background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; cursor:' + (interactive ? 'pointer' : 'default') + ';';
                 const ctx = c.getContext('2d');
                 const edges = interactive ? [...userEdges].map(s => s.split('-').map(Number)) : task.savienojumi;
                 ctx.strokeStyle = interactive ? '#2563EB' : '#EF4444';
-                ctx.lineWidth = 8; ctx.lineCap = 'round';
+                ctx.lineWidth = 10; ctx.lineCap = 'round';
                 edges.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(coords[a][0], coords[a][1]); ctx.lineTo(coords[b][0], coords[b][1]); ctx.stroke(); });
                 coords.forEach(([x, y], idx) => {
                     ctx.fillStyle = (interactive && selectedDot === idx) ? '#EAB308' : '#1E293B';
-                    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
                 });
                 if (interactive) {
                     c.onclick = (e) => {
                         const rect = c.getBoundingClientRect();
-                        const scaleX = c.width / rect.width;
-                        const scaleY = c.height / rect.height;
-                        const clickX = (e.clientX - rect.left) * scaleX;
-                        const clickY = (e.clientY - rect.top) * scaleY;
-                        const hit = coords.findIndex(([x, y]) => Math.hypot(clickX - x, clickY - y) < 26);
+                        const clickX = (e.clientX - rect.left) * (c.width / rect.width);
+                        const clickY = (e.clientY - rect.top) * (c.height / rect.height);
+                        const hit = coords.findIndex(([x, y]) => Math.hypot(clickX - x, clickY - y) < 34);
                         if (hit === -1) return;
                         if (selectedDot === null) { selectedDot = hit; redrawUser(); }
                         else if (selectedDot === hit) { selectedDot = null; redrawUser(); }
                         else {
                             const segs = splitSegment(selectedDot, hit);
                             const allExist = segs.every(k => userEdges.has(k));
-                            segs.forEach(k => {
-                                if (allExist) userEdges.delete(k);
-                                else userEdges.add(k);
-                            });
+                            segs.forEach(k => { if (allExist) userEdges.delete(k); else userEdges.add(k); });
                             selectedDot = null; redrawUser();
                             if (targetEdges.length === userEdges.size && targetEdges.every(k => userEdges.has(k))) {
                                 feedback.style.color = '#16A34A';
@@ -669,7 +667,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
             const nextBtn = document.createElement('button');
             nextBtn.className = 'btn-ui';
-            nextBtn.style.cssText = 'display:none; background:#DCFCE7; border-color:#16A34A;';
+            nextBtn.style.cssText = 'display:none; background:#DCFCE7; border-color:#16A34A; padding:12px 24px;';
             nextBtn.innerText = '✓ GATAVS! Nākamais';
             nextBtn.onclick = () => {
                 if (targetEdges.length === userEdges.size && targetEdges.every(k => userEdges.has(k))) {
@@ -697,38 +695,39 @@ window.addEventListener('DOMContentLoaded', () => {
             optionsRow.appendChild(wrap);
             return;
         }
-
-        // 6. PABEIDZ ZĪMĒJUMU! (30 varianti pa 3 līmeņiem)
+        // 6. PABEIDZ ZĪMĒJUMU! (Liels 740x390 zīmēšanas laukums)
         if (currentTopic.tips === 'art_pabeidz') {
             const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
             const task = filtered[currentTaskIndex % filtered.length];
-            document.getElementById('taskQuestion').innerText = `✨ ${task.nosaukums}`;
+            qEl.innerText = `✨ ${task.nosaukums}`;
             currentQuestionText = task.nosaukums;
             let penColor = palette[0];
 
             const wrap = document.createElement('div');
-            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:10px;';
+            wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:12px; width:fit-content; margin:0 auto;';
 
             const palRow = document.createElement('div');
-            palRow.style.cssText = 'display:flex; gap:8px;';
+            palRow.style.cssText = 'display:flex; gap:12px;';
             palette.forEach((col, idx) => {
                 const b = document.createElement('button');
-                b.style.cssText = `width:38px; height:38px; border-radius:50%; background:${col}; border:${idx===0 ? '4px solid #0F172A' : '2px solid #94A3B8'}; cursor:pointer;`;
+                b.style.cssText = `width:48px; height:48px; border-radius:50%; background:${col}; border:${idx===0 ? '5px solid #0F172A' : '3px solid #94A3B8'}; cursor:pointer;`;
                 b.onclick = () => {
                     penColor = col;
-                    palRow.querySelectorAll('button').forEach(x => x.style.border = '2px solid #94A3B8');
-                    b.style.border = '4px solid #0F172A';
+                    palRow.querySelectorAll('button').forEach(x => x.style.border = '3px solid #94A3B8');
+                    b.style.border = '5px solid #0F172A';
                 };
                 palRow.appendChild(b);
             });
 
             const canvas = document.createElement('canvas');
-            canvas.width = 420; canvas.height = 225;
-            canvas.style.cssText = 'background:#FFFFFF; border:3px solid #94A3B8; border-radius:20px; touch-action:none; cursor:crosshair; max-width:95vw;';
+            canvas.width = 740; canvas.height = 390;
+            canvas.style.cssText = 'background:#FFFFFF; border:3px solid #94A3B8; border-radius:22px; touch-action:none; cursor:crosshair; max-width:92vw;';
             const ctx = canvas.getContext('2d');
 
             function drawBase() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.save();
+                ctx.translate(160, 82);
                 ctx.lineWidth = 5; ctx.strokeStyle = '#1E293B';
                 if (task.fons === 'maja') {
                     ctx.fillStyle = '#FDE68A'; ctx.fillRect(130, 105, 160, 105); ctx.strokeRect(130, 105, 160, 105);
@@ -776,6 +775,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 } else if (task.fons === 'pulkstenis') {
                     ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(210, 115, 72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
                 }
+                ctx.restore();
             }
             drawBase();
 
@@ -789,14 +789,14 @@ window.addEventListener('DOMContentLoaded', () => {
             canvas.addEventListener('pointermove', (e) => {
                 if (!drawing) return;
                 const p = getPos(e);
-                ctx.strokeStyle = penColor; ctx.lineWidth = 7; ctx.lineCap = 'round';
+                ctx.strokeStyle = penColor; ctx.lineWidth = 8; ctx.lineCap = 'round';
                 ctx.lineTo(p.x, p.y); ctx.stroke();
             });
             window.addEventListener('pointerup', () => { drawing = false; });
 
             const btnRow = document.createElement('div');
-            btnRow.style.cssText = 'display:flex; gap:12px;';
-            btnRow.innerHTML = `<button class="btn-ui" style="background:#FEE2E2;" id="clearBaseBtn">🗑 Notīrīt</button><button class="btn-ui" style="background:#DCFCE7; border-color:#16A34A;" id="nextBaseBtn">✓ GATAVS! Nākamais</button>`;
+            btnRow.style.cssText = 'display:flex; gap:14px;';
+            btnRow.innerHTML = `<button class="btn-ui" style="background:#FEE2E2; padding:12px 22px;" id="clearBaseBtn">🗑 Notīrīt</button><button class="btn-ui" style="background:#DCFCE7; border-color:#16A34A; padding:12px 24px;" id="nextBaseBtn">✓ GATAVS! Nākamais</button>`;
             wrap.appendChild(palRow);
             wrap.appendChild(canvas);
             wrap.appendChild(btnRow);
@@ -809,4 +809,5 @@ window.addEventListener('DOMContentLoaded', () => {
             };
         }
     };
+
 });
