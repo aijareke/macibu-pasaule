@@ -9,16 +9,17 @@ if (typeof KRATUVE !== 'undefined') {
                 apraksts: "1. pārvelc • 2. raksti pēc parauga • 3. raksti pēc vārda",
                 tips: "rakstisana",
                 uzdevumi: [
-                    { burts: "0", vards: "NULLE", simbols: "⭕" },
-                    { burts: "1", vards: "VIENS", simbols: "1️⃣" },
-                    { burts: "2", vards: "DIVI", simbols: "2️⃣" },
-                    { burts: "3", vards: "TRĪS", simbols: "3️⃣" },
-                    { burts: "4", vards: "ČETRI", simbols: "4️⃣" },
-                    { burts: "5", vards: "PIECI", simbols: "5️⃣" },
-                    { burts: "6", vards: "SEŠI", simbols: "6️⃣" },
-                    { burts: "7", vards: "SEPTIŅI", simbols: "7️⃣" },
-                    { burts: "8", vards: "ASTOŅI", simbols: "8️⃣" },
-                    { burts: "9", vards: "DEVIŅI", simbols: "9️⃣" }
+                                        { burts: "0", vards: "NULLE", simbols: "" },
+                    { burts: "1", vards: "VIENS", simbols: "" },
+                    { burts: "2", vards: "DIVI", simbols: "" },
+                    { burts: "3", vards: "TRĪS", simbols: "" },
+                    { burts: "4", vards: "ČETRI", simbols: "" },
+                    { burts: "5", vards: "PIECI", simbols: "" },
+                    { burts: "6", vards: "SEŠI", simbols: "" },
+                    { burts: "7", vards: "SEPTIŅI", simbols: "" },
+                    { burts: "8", vards: "ASTOŅI", simbols: "" },
+                    { burts: "9", vards: "DEVIŅI", simbols: "" }
+
                 ]
             },
             {
