@@ -318,7 +318,7 @@ window.addEventListener('DOMContentLoaded', () => {
             const r = canvas.getBoundingClientRect();
             return { x: (clientX - r.left) * (canvas.width / r.width), y: (clientY - r.top) * (canvas.height / r.height) };
         }
-                        const leftFacingList = "🚗🏎🚌🚂🚲🐕🐈🐇🦊🦔🐿🐐🦌🐉🦁🐭🐟🐠🐬🐳🐢🐌🐍🐧🦜🦈🐊";
+                                const leftFacingList = "🚗🏎🚌🚂🚲🐕🐈🐇🦊🦔🐿🐐🦌🐉🦁🐭🐟🐠🐬🐳🐢🐌🐍🐧🦜🦈🐊";
         const rightFacingList = "🚤🏄";
 
         function drawHeroEmoji(emoji, x, y, dx, fontPx) {
@@ -335,6 +335,7 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.fillText(emoji, 0, 0);
             ctx.restore();
         }
+
 
 let completed = false;
         function finishExercise(msg) {
