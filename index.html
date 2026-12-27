@@ -191,10 +191,13 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
         <div id="traceWrapper" style="display:none; position:relative; width:100%; max-width:540px; margin:6px auto 14px auto;">
             <div id="traceCornerSample" style="position:absolute; top:12px; left:14px; background:#EFF6FF; border:3px solid #3B82F6; border-radius:14px; padding:6px 18px; font-size:2.6rem; font-weight:900; color:#1D4ED8; pointer-events:none;">A</div>
             <canvas id="traceCanvas" width="540" height="270" style="background:#F8FAFC; border:4px dashed #94A3B8; border-radius:22px; touch-action:none; cursor:crosshair; width:100%; height:auto; display:block;"></canvas>
-            <div style="display:flex; justify-content:center; gap:14px; margin-top:14px; flex-wrap:wrap;">
-                <button class="btn-ui" style="background:#FEE2E2; border-color:#F87171;" onclick="clearTraceCanvas()">🗑 Notīrīt</button>
+                       <div style="display:flex; justify-content:center; gap:14px; margin-top:14px; flex-wrap:wrap;">
+                <button class="btn-ui" id="tracePenBtn" style="background:#DBEAFE; border-color:#2563EB;" onclick="setTraceEraser(false)">✏️ Zīmulis</button>
+                <button class="btn-ui" id="traceEraserBtn" style="background:#FEF3C7; border-color:#F59E0B;" onclick="setTraceEraser(true)">🧽 Dzēšgumija</button>
+                <button class="btn-ui" style="background:#FEE2E2; border-color:#F87171;" onclick="clearTraceCanvas()">🗑 Notīrīt visu</button>
                 <button class="btn-ui" style="background:#DCFCE7; border-color:#4ADE80;" onclick="nextTraceLetter()">➡ Nākamais burts</button>
             </div>
+
         </div>
 <div class="options-row" id="optionsRow"></div>
         <div id="feedbackMsg"></div>
@@ -319,6 +322,15 @@ function backToTopics() {
 }
 
 let traceDrawing = false;
+let traceEraserMode = false;
+
+function setTraceEraser(isEraser) {
+    traceEraserMode = isEraser;
+    const penBtn = document.getElementById('tracePenBtn');
+    const erBtn = document.getElementById('traceEraserBtn');
+    if (penBtn) penBtn.style.borderWidth = isEraser ? '3px' : '5px';
+    if (erBtn) erBtn.style.borderWidth = isEraser ? '5px' : '3px';
+}
 
 function initTraceBoard() {
     const c = document.getElementById('traceCanvas');
@@ -345,10 +357,17 @@ function initTraceBoard() {
         const p = getPos(e);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#2563EB';
-        ctx.lineWidth = 10;
+        if (traceEraserMode) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = 28;
+        } else {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = '#2563EB';
+            ctx.lineWidth = 10;
+        }
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
+        ctx.globalCompositeOperation = 'source-over';
         e.preventDefault();
     };
     const end = () => { traceDrawing = false; };
@@ -360,7 +379,6 @@ function initTraceBoard() {
     c.addEventListener('touchmove', move, { passive: false });
     window.addEventListener('touchend', end);
 }
-
 function drawTraceTemplate(letter) {
     initTraceBoard();
     const c = document.getElementById('traceCanvas');
@@ -381,7 +399,12 @@ function drawTraceTemplate(letter) {
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
 
-    const sampleEl = document.getElementById('traceCornerSample');
+        ctx.globalCompositeOperation = 'source-over';
+    c.style.setProperty('background-color', 'transparent', 'important');
+    c.parentElement.style.backgroundColor = '#F5F2EA';
+    c.parentElement.style.borderRadius = '22px';
+    setTraceEraser(false);
+const sampleEl = document.getElementById('traceCornerSample');
     if (sampleEl) {
         if (isElement) {
             sampleEl.style.fontFamily = "'SkolasBurtuElementi', cursive";
