@@ -390,13 +390,31 @@ function drawTraceTemplate(letter) {
     const targetW = 1180;
     const targetH = isCursive ? 540 : 320;
 
+    let bg = document.getElementById('traceBgCanvas');
+    if (!bg) {
+        bg = document.createElement('canvas');
+        bg.id = 'traceBgCanvas';
+        bg.style.cssText = 'position:absolute; top:0; left:0; width:100%; height:auto; pointer-events:none; border-radius:22px; background:#F5F2EA;';
+        c.parentElement.insertBefore(bg, c);
+        c.style.position = 'relative';
+        c.style.zIndex = '2';
+    }
+
     if (card) card.style.maxWidth = "1340px";
     if (c.width !== targetW || c.height !== targetH) {
         c.width = targetW;
         c.height = targetH;
         c.parentElement.style.maxWidth = targetW + "px";
     }
-    const ctx = c.getContext('2d');
+    bg.width = targetW;
+    bg.height = targetH;
+
+    const drawCtx = c.getContext('2d');
+    drawCtx.globalCompositeOperation = 'source-over';
+    drawCtx.clearRect(0, 0, c.width, c.height);
+
+    const ctx = bg.getContext('2d');
+
     ctx.clearRect(0, 0, c.width, c.height);
 
         ctx.globalCompositeOperation = 'source-over';
