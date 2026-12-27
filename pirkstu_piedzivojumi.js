@@ -293,7 +293,23 @@ window.addEventListener('DOMContentLoaded', () => {
             const r = canvas.getBoundingClientRect();
             return { x: (clientX - r.left) * (canvas.width / r.width), y: (clientY - r.top) * (canvas.height / r.height) };
         }
-        let completed = false;
+                const leftFacingHeroes = new Set(["🚗","🏎️","🚌","🚂","🚲","🐕","🐈","🐇","🦊","🦔","🐿️","🐐","🦌","🐉","🦁","🐭","🐟","🐠","🐬","🐳","🐢","🐌","🐍","🐧","🦜","🦈","🐊"]);
+        const rightFacingHeroes = new Set(["🚤","🏄"]);
+
+        function drawHeroEmoji(emoji, x, y, dx, fontPx) {
+            let flip = false;
+            if (leftFacingHeroes.has(emoji) && dx > 4) flip = true;
+            if (rightFacingHeroes.has(emoji) && dx < -4) flip = true;
+            ctx.save();
+            ctx.translate(x, y + 2);
+            if (flip) ctx.scale(-1, 1);
+            ctx.font = `${fontPx}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(emoji, 0, 0);
+            ctx.restore();
+        }
+let completed = false;
         function finishExercise(msg) {
             if (completed) return;
             completed = true;
