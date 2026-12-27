@@ -188,7 +188,7 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
         <div class="task-symbol" id="taskSymbol">🍎</div>
         <div class="task-question" id="taskQuestion">Jautājums šeit</div>
         
-        <div id="traceWrapper" style="display:none; position:relative; width:100%; max-width:540px; margin:6px auto 14px auto;">
+                <div id="traceWrapper" style="display:none; position:relative; width:100%; max-width:540px; margin:6px auto 14px auto;">
             <div id="traceCornerSample" style="position:absolute; top:12px; left:14px; background:#EFF6FF; border:3px solid #3B82F6; border-radius:14px; padding:6px 18px; font-size:2.6rem; font-weight:900; color:#1D4ED8; pointer-events:none;">A</div>
             <canvas id="traceCanvas" width="540" height="270" style="background:#F8FAFC; border:4px dashed #94A3B8; border-radius:22px; touch-action:none; cursor:crosshair; width:100%; height:auto; display:block;"></canvas>
                        <div style="display:flex; justify-content:center; gap:14px; margin-top:14px; flex-wrap:wrap;">
@@ -197,6 +197,7 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
                 <button class="btn-ui" style="background:#FEE2E2; border-color:#F87171;" onclick="clearTraceCanvas()">🗑 Notīrīt visu</button>
                 <button class="btn-ui" style="background:#DCFCE7; border-color:#4ADE80;" onclick="nextTraceLetter()">➡ Nākamais burts</button>
             </div>
+
 
         </div>
 <div class="options-row" id="optionsRow"></div>
@@ -536,7 +537,15 @@ const sampleEl = document.getElementById('traceCornerSample');
         renderSingleRow();
     }
 }
+function flashTraceBtn(id) {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.style.borderWidth = '5px';
+    setTimeout(() => { b.style.borderWidth = '3px'; }, 350);
+}
+
 function clearTraceCanvas() {
+    flashTraceBtn('traceClearBtn');
     const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
     if (task && task.burts) {
         let textToDraw = task.burts;
@@ -548,6 +557,15 @@ function clearTraceCanvas() {
         drawTraceTemplate(textToDraw);
     }
 }
+
+function nextTraceLetter() {
+    flashTraceBtn('traceNextBtn');
+    setTimeout(() => {
+        currentTaskIndex++;
+        loadTask();
+    }, 180);
+}
+
 function loadTask() {
     const feedback = document.getElementById('feedbackMsg');
     const optionsRow = document.getElementById('optionsRow');
