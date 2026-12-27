@@ -141,28 +141,29 @@ if (typeof KRATUVE !== 'undefined') {
                     { limenis: 1, virsraksts: "Diagonāli uz centru un uz leju!", varonis: "🛷", merkis: "⛄", platums: 70, kreisa: [[120,95],[315,270],[510,445]], laba: [[1140,95],[945,270],[750,445]] },
                     { limenis: 1, virsraksts: "Spoguļloki uz āru", varonis: "🐝", merkis: "🌻", platums: 70, kreisa: [[470,445],[220,350],[220,190],[470,95]], laba: [[790,445],[1040,350],[1040,190],[790,95]] },
                     { limenis: 1, virsraksts: "Spoguļloki uz centru", varonis: "🐬", merkis: "🌊", platums: 70, kreisa: [[190,445],[460,350],[460,190],[190,95]], laba: [[1070,445],[800,350],[800,190],[1070,95]] },
-                                        // 2. LĪMENIS (10 varianti - 6 punkti)
-                    { limenis: 2, virsraksts: "Noķer 6 punktus secībā!", ikona: "⭐", punkti: [[160,120],[1100,120],[630,270],[160,420],[1100,420],[630,110]] },
-                    { limenis: 2, virsraksts: "Zigzags pāri ekrānam!", ikona: "⚡", punkti: [[150,420],[340,120],[530,420],[730,120],[920,420],[1110,120]] },
-                    { limenis: 2, virsraksts: "Sešstūris pa ekrānu!", ikona: "💎", punkti: [[630,95],[1040,180],[1040,360],[630,445],[220,360],[220,180]] },
-                    { limenis: 2, virsraksts: "Sešstūris pretējā virzienā!", ikona: "🔮", punkti: [[630,95],[220,180],[220,360],[630,445],[1040,360],[1040,180]] },
-                    { limenis: 2, virsraksts: "Kreisā un labā puse pārmaiņus!", ikona: "🎯", punkti: [[170,120],[1090,120],[170,270],[1090,270],[170,420],[1090,420]] },
-                    { limenis: 2, virsraksts: "Viļņa punkti!", ikona: "🌊", punkti: [[140,270],[330,120],[530,270],[730,420],[930,270],[1120,120]] },
-                    { limenis: 2, virsraksts: "Kāpnes pa ekrānu!", ikona: "🪜", punkti: [[160,430],[350,430],[540,310],[730,310],[920,160],[1100,160]] },
-                    { limenis: 2, virsraksts: "Kāpnes uz leju!", ikona: "🛷", punkti: [[1100,430],[920,430],[730,310],[540,310],[350,160],[160,160]] },
-                    { limenis: 2, virsraksts: "Astoņnieka punkti!", ikona: "♾️", punkti: [[630,270],[250,130],[250,410],[630,270],[1010,130],[1010,410]] },
-                    { limenis: 2, virsraksts: "Zvaigžņu lietus!", ikona: "✨", punkti: [[200,110],[1060,430],[630,110],[200,430],[1060,110],[630,430]] },
-                    // 3. LĪMENIS (10 varianti - 8 punkti)
-                    { limenis: 3, virsraksts: "Noķer visus 8 punktus!", ikona: "🌟", punkti: [[150,110],[1110,110],[150,220],[1110,220],[150,330],[1110,330],[150,440],[1110,440]] },
-                    { limenis: 3, virsraksts: "Krusteniskais maratons!", ikona: "⚡", punkti: [[150,110],[1110,440],[1110,110],[150,440],[630,100],[630,445],[150,270],[1110,270]] },
-                    { limenis: 3, virsraksts: "Lielais aplis ar 8 punktiem!", ikona: "🎡", punkti: [[630,90],[960,140],[1110,270],[960,400],[630,450],[300,400],[150,270],[300,140]] },
-                    { limenis: 3, virsraksts: "Lielais aplis pretēji!", ikona: "🌀", punkti: [[630,90],[300,140],[150,270],[300,400],[630,450],[960,400],[1110,270],[960,140]] },
-                    { limenis: 3, virsraksts: "Spirāles punkti!", ikona: "🐚", punkti: [[630,270],[760,270],[760,160],[470,160],[470,390],[940,390],[940,100],[220,100]] },
-                    { limenis: 3, virsraksts: "Tauriņa lidojums (8 punkti)", ikona: "🦋", punkti: [[160,110],[440,270],[160,430],[630,140],[1100,110],[820,270],[1100,430],[630,410]] },
-                    { limenis: 3, virsraksts: "Diagonāļu tīkls!", ikona: "🕸️", punkti: [[150,440],[420,110],[630,440],[840,110],[1110,440],[900,270],[360,270],[150,110]] },
-                    { limenis: 3, virsraksts: "Ātrās rokas!", ikona: "🚀", punkti: [[1110,110],[150,440],[1110,270],[150,110],[1110,440],[150,270],[630,100],[630,445]] },
-                    { limenis: 3, virsraksts: "Sirds punkti!", ikona: "💖", punkti: [[630,445],[220,270],[250,110],[470,110],[630,210],[790,110],[1010,110],[1040,270]] },
-                    { limenis: 3, virsraksts: "Čempiona izaicinājums!", ikona: "🏆", punkti: [[150,105],[630,445],[1110,105],[150,270],[1110,270],[150,445],[630,105],[1110,445]] }
+                                                            // 2. LĪMENIS (10 varianti - spoguļsimetriski viļņi, zigzagi, apļi)
+                    { limenis: 2, varonis: "⛵", merkis: "🏝️", platums: 56, kreisa: [[340,455],[210,365],[470,270],[210,175],[340,90]], laba: [[920,455],[1050,365],[790,270],[1050,175],[920,90]] },
+                    { limenis: 2, varonis: "🐟", merkis: "🪸", platums: 56, kreisa: [[340,90],[470,175],[210,270],[470,365],[340,455]], laba: [[920,90],[790,175],[1050,270],[790,365],[920,455]] },
+                    { limenis: 2, varonis: "⚡", merkis: "⭐", platums: 56, kreisa: [[480,455],[180,335],[480,215],[180,95]], laba: [[780,455],[1080,335],[780,215],[1080,95]] },
+                    { limenis: 2, varonis: "🦊", merkis: "🌲", platums: 56, kreisa: [[180,95],[480,215],[180,335],[480,455]], laba: [[1080,95],[780,215],[1080,335],[780,455]] },
+                    { limenis: 2, varonis: "☀️", merkis: "✨", platums: 56, kreisa: [[340,115],[175,270],[340,425],[505,270],[340,115]], laba: [[920,115],[1085,270],[920,425],[755,270],[920,115]] },
+                    { limenis: 2, varonis: "🌙", merkis: "🌟", platums: 56, kreisa: [[340,115],[505,270],[340,425],[175,270],[340,115]], laba: [[920,115],[755,270],[920,425],[1085,270],[920,115]] },
+                    { limenis: 2, varonis: "🐿️", merkis: "🌰", platums: 56, kreisa: [[510,450],[340,450],[340,270],[150,270],[150,95]], laba: [[750,450],[920,450],[920,270],[1110,270],[1110,95]] },
+                    { limenis: 2, varonis: "🦔", merkis: "🍎", platums: 56, kreisa: [[150,95],[150,270],[340,270],[340,450],[510,450]], laba: [[1110,95],[1110,270],[920,270],[920,450],[750,450]] },
+                    { limenis: 2, varonis: "💖", merkis: "👑", platums: 56, kreisa: [[530,440],[180,260],[220,105],[430,105],[530,210]], laba: [[730,440],[1080,260],[1040,105],[830,105],[730,210]] },
+                    { limenis: 2, varonis: "🚀", merkis: "🎯", platums: 56, kreisa: [[340,455],[340,270],[340,90]], laba: [[920,90],[920,270],[920,455]] },
+                    // 3. LĪMENIS (10 varianti - dažādas kustības katrai rokai vienlaicīgi!)
+                    { limenis: 3, varonis: "⚡", merkis: "🏆", platums: 46, kreisa: [[340,455],[340,270],[340,90]], laba: [[920,455],[1070,365],[770,270],[1070,175],[920,90]] },
+                    { limenis: 3, varonis: "🏎️", merkis: "🏁", platums: 46, kreisa: [[340,455],[190,365],[490,270],[190,175],[340,90]], laba: [[920,455],[920,270],[920,90]] },
+                    { limenis: 3, varonis: "🛸", merkis: "🪐", platums: 46, kreisa: [[340,115],[180,270],[340,425],[500,270],[340,115]], laba: [[920,455],[920,270],[920,90]] },
+                    { limenis: 3, varonis: "🚁", merkis: "🏝️", platums: 46, kreisa: [[340,455],[340,270],[340,90]], laba: [[920,115],[1080,270],[920,425],[760,270],[920,115]] },
+                    { limenis: 3, varonis: "🐉", merkis: "💎", platums: 46, kreisa: [[480,455],[180,335],[480,215],[180,95]], laba: [[780,455],[1060,340],[1060,200],[780,95]] },
+                    { limenis: 3, varonis: "🦁", merkis: "👑", platums: 46, kreisa: [[480,455],[200,340],[200,200],[480,95]], laba: [[780,455],[1080,335],[780,215],[1080,95]] },
+                    { limenis: 3, varonis: "🦋", merkis: "🌺", platums: 46, kreisa: [[340,455],[200,335],[480,215],[340,90]], laba: [[920,90],[1060,215],[780,335],[920,455]] },
+                    { limenis: 3, varonis: "🐝", merkis: "🍯", platums: 46, kreisa: [[340,270],[210,165],[340,95],[470,165],[340,270],[210,375],[340,445],[470,375],[340,270]], laba: [[920,270],[1050,165],[920,95],[790,165],[920,270],[1050,375],[920,445],[790,375],[920,270]] },
+                    { limenis: 3, varonis: "🤖", merkis: "🔋", platums: 46, kreisa: [[200,130],[480,130],[480,410],[200,410],[200,130]], laba: [[920,120],[1080,410],[760,410],[920,120]] },
+                    { limenis: 3, varonis: "🚂", merkis: "🚉", platums: 46, kreisa: [[340,120],[500,410],[180,410],[340,120]], laba: [[780,130],[1060,130],[1060,410],[780,410],[780,130]] }
+
                 ]
             }
         ]
@@ -317,13 +318,14 @@ window.addEventListener('DOMContentLoaded', () => {
             const r = canvas.getBoundingClientRect();
             return { x: (clientX - r.left) * (canvas.width / r.width), y: (clientY - r.top) * (canvas.height / r.height) };
         }
-                const leftFacingHeroes = new Set(["🚗","🏎️","🚌","🚂","🚲","🐕","🐈","🐇","🦊","🦔","🐿️","🐐","🦌","🐉","🦁","🐭","🐟","🐠","🐬","🐳","🐢","🐌","🐍","🐧","🦜","🦈","🐊"]);
-        const rightFacingHeroes = new Set(["🚤","🏄"]);
+                        const leftFacingList = "🚗🏎🚌🚂🚲🐕🐈🐇🦊🦔🐿🐐🦌🐉🦁🐭🐟🐠🐬🐳🐢🐌🐍🐧🦜🦈🐊";
+        const rightFacingList = "🚤🏄";
 
         function drawHeroEmoji(emoji, x, y, dx, fontPx) {
+            const clean = emoji.replace(/\uFE0F/g, '');
             let flip = false;
-            if (leftFacingHeroes.has(emoji) && dx > 4) flip = true;
-            if (rightFacingHeroes.has(emoji) && dx < -4) flip = true;
+            if (leftFacingList.includes(clean) && dx > 0.1) flip = true;
+            if (rightFacingList.includes(clean) && dx < -0.1) flip = true;
             ctx.save();
             ctx.translate(x, y + 2);
             if (flip) ctx.scale(-1, 1);
@@ -333,6 +335,7 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.fillText(emoji, 0, 0);
             ctx.restore();
         }
+
 let completed = false;
         function finishExercise(msg) {
             if (completed) return;
@@ -403,11 +406,13 @@ let completed = false;
                 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                 ctx.fillText(task.merkis, gx, gy + 2);
 
-                const [vx, vy] = pts[progressIdx];
-                ctx.fillStyle = '#DBEAFE';
-                ctx.beginPath(); ctx.arc(vx, vy, 46, 0, Math.PI * 2); ctx.fill();
-                ctx.lineWidth = 5; ctx.strokeStyle = '#2563EB'; ctx.stroke();
-                ctx.fillText(task.varonis, vx, vy + 2);
+                           const [vx, vy] = pts[progressIdx];
+           const [nx] = pts[Math.min(pts.length - 1, progressIdx + 3)];
+           ctx.fillStyle = '#DBEAFE';
+           ctx.beginPath(); ctx.arc(vx, vy, 46, 0, Math.PI * 2); ctx.fill();
+           ctx.lineWidth = 5; ctx.strokeStyle = '#2563EB'; ctx.stroke();
+           drawHeroEmoji(task.varonis, vx, vy, nx - vx, 56);
+
             }
             renderSingle();
 
@@ -496,11 +501,13 @@ let completed = false;
                     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                     ctx.fillText(task.merkis, gx, gy + 2);
 
-                    const [vx, vy] = pts[idx];
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.beginPath(); ctx.arc(vx, vy, 42, 0, Math.PI * 2); ctx.fill();
-                    ctx.lineWidth = 5; ctx.strokeStyle = activeCol; ctx.stroke();
-                    ctx.fillText(task.varonis, vx, vy + 2);
+                                   const [vx, vy] = pts[idx];
+               const [nx] = pts[Math.min(pts.length - 1, idx + 3)];
+               ctx.fillStyle = '#FFFFFF';
+               ctx.beginPath(); ctx.arc(vx, vy, 42, 0, Math.PI * 2); ctx.fill();
+               ctx.lineWidth = 5; ctx.strokeStyle = activeCol; ctx.stroke();
+               drawHeroEmoji(task.varonis, vx, vy, nx - vx, 50);
+
                 }
 
                 drawTrack(leftPts, leftIdx, '#3B82F6');
