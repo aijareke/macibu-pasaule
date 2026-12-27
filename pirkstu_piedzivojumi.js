@@ -414,6 +414,28 @@ window.addEventListener('DOMContentLoaded', () => {
             ctx.fillText(emoji, 0, 0);
             ctx.restore();
         }
+    function drawPathArrows(pts) {
+        const step = Math.max(6, Math.floor(pts.length / 4));
+        ctx.save();
+        ctx.fillStyle = '#2563EB';
+        for (let i = step; i < pts.length - 3; i += step) {
+            const [x1, y1] = pts[i];
+            const [x2, y2] = pts[Math.min(pts.length - 1, i + 2)];
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            ctx.save();
+            ctx.translate(x1, y1);
+            ctx.rotate(ang);
+            ctx.beginPath();
+            ctx.moveTo(15, 0);
+            ctx.lineTo(-10, -10);
+            ctx.lineTo(-5, 0);
+            ctx.lineTo(-10, 10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+        ctx.restore();
+    }
 
 
 let completed = false;
@@ -463,6 +485,8 @@ let completed = false;
                 ctx.setLineDash([14, 14]);
                 ctx.stroke();
                 ctx.restore();
+            drawPathArrows(pts);
+
 
                 if (progressIdx > 0) {
                     ctx.save();
