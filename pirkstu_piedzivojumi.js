@@ -277,8 +277,32 @@ window.addEventListener('DOMContentLoaded', () => {
 
         const filtered = currentTopic.uzdevumi.filter(t => t.limenis === currentLevel);
         const task = filtered[currentTaskIndex % filtered.length];
-        qEl.innerText = `${currentTopic.ikona} ${task.virsraksts}`;
-        currentQuestionText = task.virsraksts;
+                let shortTitle = "Velc ➔";
+        if (currentTopic.tips === 'finger_catch') {
+            shortTitle = "Noķer: 1 → 2 → 3";
+        } else if (currentTopic.tips === 'finger_dual') {
+            const lStart = task.kreisa[0], lEnd = task.kreisa[task.kreisa.length - 1];
+            const rStart = task.laba[0], rEnd = task.laba[task.laba.length - 1];
+            const dirArrow = (a, b) => Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) ? (b[1] < a[1] ? '⬆' : '⬇') : (b[0] > a[0] ? '➔' : '⬅');
+            shortTitle = `Abas rokas ${dirArrow(lStart, lEnd)} ${dirArrow(rStart, rEnd)}`;
+        } else if (task.forma) {
+            shortTitle = (task.dir === -1) ? "Velc ↺" : "Velc ↻";
+        } else if (task.punkti) {
+            const p0 = task.punkti[0], p1 = task.punkti[task.punkti.length - 1];
+            const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+            let arrow = "➔";
+            if (Math.abs(dx) > 120 && Math.abs(dy) > 120) {
+                arrow = dx > 0 ? (dy > 0 ? "↘" : "↗") : (dy > 0 ? "↙" : "↖");
+            } else if (Math.abs(dy) > Math.abs(dx)) {
+                arrow = dy > 0 ? "⬇" : "⬆";
+            } else {
+                arrow = dx >= 0 ? "➔" : "⬅";
+            }
+            shortTitle = (currentTopic.tips === 'finger_guide') ? `Aizved ${arrow}` : `Velc ${arrow}`;
+        }
+        qEl.innerText = `${currentTopic.ikona} ${shortTitle}`;
+        currentQuestionText = shortTitle;
+
 
         const wrap = document.createElement('div');
         wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; max-width:1440px; margin:0 auto;';
