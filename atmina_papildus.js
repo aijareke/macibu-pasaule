@@ -42,7 +42,7 @@ if (typeof KRATUVE !== 'undefined' && KRATUVE.atmina) {
         },
         {
             id: "attelu_pari",
-            nosaukums: "Attēlu pāri (Kas pieder kopā?)",
+            nosaukums: "Attēlu pāri (Kas sader kopā?)",
             ikona: "🔗",
             apraksts: "1. līm.: 4 pāri • 2. līm.: 6 pāri • 3. līm.: 8 pāri",
             tips: "sp_logiskie_pari",
