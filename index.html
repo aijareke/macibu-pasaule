@@ -1133,6 +1133,39 @@ window.addEventListener('keydown', function(e) {
         kbRender();
     }
 });
+// DROŠA POGU VADĪBA RAKSTĪŠANAS TĀFELEI
+function updateTraceButtonsUI(activeBtn) {
+    document.querySelectorAll('#traceWrapper button').forEach(b => {
+        b.style.borderWidth = '3px';
+        b.style.boxShadow = 'none';
+    });
+    if (activeBtn) {
+        activeBtn.style.borderWidth = '5px';
+        activeBtn.style.boxShadow = '0 0 0 4px rgba(37, 99, 235, 0.25)';
+    }
+}
+
+document.addEventListener('click', function(e) {
+    const btn = e.target.closest('#traceWrapper button');
+    if (!btn) return;
+    const act = btn.getAttribute('onclick') || '';
+    if (act.includes('setTraceEraser(false)')) {
+        traceEraserMode = false;
+        updateTraceButtonsUI(btn);
+    } else if (act.includes('setTraceEraser(true)')) {
+        traceEraserMode = true;
+        updateTraceButtonsUI(btn);
+    } else if (act.includes('clearTraceCanvas')) {
+        setTimeout(() => updateTraceButtonsUI(btn), 30);
+    } else if (act.includes('nextTraceLetter')) {
+        updateTraceButtonsUI(btn);
+        setTimeout(() => {
+            currentTaskIndex++;
+            loadTask();
+            updateTraceButtonsUI(document.getElementById('tracePenBtn'));
+        }, 400);
+    }
+});
 </script>
 </body>
 </html>
