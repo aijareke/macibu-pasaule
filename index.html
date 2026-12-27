@@ -329,10 +329,15 @@ function setTraceEraser(isEraser) {
     traceEraserMode = isEraser;
     const penBtn = document.getElementById('tracePenBtn');
     const erBtn = document.getElementById('traceEraserBtn');
-    if (penBtn) penBtn.style.borderWidth = isEraser ? '3px' : '5px';
-    if (erBtn) erBtn.style.borderWidth = isEraser ? '5px' : '3px';
+    if (penBtn) {
+        penBtn.style.borderWidth = isEraser ? '3px' : '5px';
+        penBtn.style.boxShadow = isEraser ? 'none' : '0 0 0 3px rgba(37,99,235,0.25)';
+    }
+    if (erBtn) {
+        erBtn.style.borderWidth = isEraser ? '5px' : '3px';
+        erBtn.style.boxShadow = isEraser ? '0 0 0 3px rgba(245,158,11,0.3)' : 'none';
+    }
 }
-
 function initTraceBoard() {
     const c = document.getElementById('traceCanvas');
     if (!c || c.dataset.ready) return;
@@ -423,8 +428,14 @@ function drawTraceTemplate(letter) {
     c.parentElement.style.backgroundColor = '#F5F2EA';
     c.parentElement.style.borderRadius = '22px';
     setTraceEraser(false);
-const sampleEl = document.getElementById('traceCornerSample');
+    const sampleEl = document.getElementById('traceCornerSample');
     if (sampleEl) {
+        sampleEl.style.zIndex = '10';
+        if (isCursive && currentLevel === 3) {
+            sampleEl.style.display = 'none';
+        } else {
+            sampleEl.style.display = 'block';
+        }
         if (isElement) {
             sampleEl.style.fontFamily = "'SkolasBurtuElementi', cursive";
             sampleEl.style.fontSize = "3.4rem";
@@ -439,6 +450,7 @@ const sampleEl = document.getElementById('traceCornerSample');
             sampleEl.style.fontSize = "2.8rem";
         }
     }
+
 
     if (isCursive) {
         const fontSpec = '140px "SkolasRakstitie", cursive';
@@ -545,7 +557,6 @@ function flashTraceBtn(id) {
 }
 
 function clearTraceCanvas() {
-    flashTraceBtn('traceClearBtn');
     const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
     if (task && task.burts) {
         let textToDraw = task.burts;
@@ -558,13 +569,6 @@ function clearTraceCanvas() {
     }
 }
 
-function nextTraceLetter() {
-    flashTraceBtn('traceNextBtn');
-    setTimeout(() => {
-        currentTaskIndex++;
-        loadTask();
-    }, 180);
-}
 
 function loadTask() {
     const feedback = document.getElementById('feedbackMsg');
