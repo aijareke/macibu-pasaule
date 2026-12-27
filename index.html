@@ -70,7 +70,9 @@ body.on-home .tool-drawer { position: fixed; bottom: 86px; left: 50%; transform:
 footer { background: var(--surface); border-top: 3px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .control-group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .btn-ui { padding: 12px 18px; border-radius: 14px; border: 3px solid #CBD5E1; background: #F8FAFC; font-size: 1.1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--text); }
-.btn-ui.active-lvl { background: #2563EB; color: white; border-color: #1D4ED8; }
+.lvl-btn { padding: 10px 18px; border-radius: 14px; border: 3px solid #CBD5E1; background: #F8FAFC; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+.lvl-btn.active-lvl, .btn-ui.active-lvl { background: #2563EB; color: white; border-color: #1D4ED8; }
+
 .btn-speak { background: #DCFCE7; border-color: #4ADE80; color: #14532D; }
 .btn-tools { background: #FEF3C7; border-color: #FBBF24; color: #78350F; }
 .btn-peace { background: #EDE9FE; border-color: #A78BFA; color: #4C1D95; }
@@ -496,27 +498,15 @@ function drawTraceTemplate(letter) {
 function clearTraceCanvas() {
     const task = currentTopic.uzdevumi[currentTaskIndex % currentTopic.uzdevumi.length];
     if (task && task.burts) {
-        const textToDraw = (currentTopic.tips === "rakstitie")
-            ? (task.burts + task.burts.toLowerCase())
-            : task.burts;
+        let textToDraw = task.burts;
+        if (currentTopic.tips === "rakstitie") {
+            textToDraw = task.burts + task.burts.toLowerCase();
+        } else if (currentTopic.tips === "elementi" && currentLevel === 1) {
+            textToDraw = task.bultina || task.burts;
+        }
         drawTraceTemplate(textToDraw);
     }
 }
-
-function nextTraceLetter() {
-    currentTaskIndex++;
-    loadTask();
-}
-
-function shuffleArray(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
-
 function loadTask() {
     const feedback = document.getElementById('feedbackMsg');
     const optionsRow = document.getElementById('optionsRow');
