@@ -137,21 +137,44 @@
         max-height: 68vh !important;
     }
 <style>
-    main, .container, #stage, #activityArea, .activity-box {
+    /* Izlabo sākuma kartīšu sabīdīšanos */
+    main, .container {
         width: 100% !important;
-        max-width: 1520px !important;
+        max-width: 1380px !important;
         margin-left: auto !important;
         margin-right: auto !important;
         box-sizing: border-box !important;
     }
-    #activityArea canvas, .activity-box canvas {
+
+    /* Palielina pašas aktivitātes laukumu pa visu ekrānu */
+    #stage > div, #activityView > div, .session-stage > div,
+    #canvasWrap, .canvas-container, .visual-stage, .interaction-box {
+        width: 94vw !important;
+        max-width: 1480px !important;
+    }
+    canvas {
         width: 100% !important;
-        max-width: 1360px !important;
-        max-height: 68vh !important;
-        height: auto !important;
-        display: block !important;
-        margin: 0 auto !important;
+        max-width: 1460px !important;
+        height: 62vh !important;
+        max-height: 680px !important;
     }
 </style>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const kontrastBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Kontrasts'));
+        if (kontrastBtn && kontrastBtn.parentElement && !document.getElementById('sessionFsBtn')) {
+            const fs = document.createElement('button');
+            fs.id = 'sessionFsBtn';
+            fs.className = kontrastBtn.className;
+            fs.innerText = '⛶ Pilnekrāns';
+            fs.onclick = () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+                else document.exitFullscreen();
+            };
+            kontrastBtn.parentElement.appendChild(fs);
+        }
+    });
+</script>
 </body>
 </html>
