@@ -138,9 +138,50 @@ html, body {
 body.miera-page main,
 body.miera-page .container {
     width: 100%;
-    max-width: 1180px;
+    max-width: 1240px;
     margin: 0 auto;
 }
+
+body.miera-page .grid,
+body.miera-page .cards-grid,
+body.miera-page #cardsContainer,
+body.miera-page #activitiesGrid,
+body.miera-page main > div:last-of-type {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+}
+
+body.miera-page .card,
+body.miera-page .activity-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden;
+}
+
+@media (max-width: 960px) {
+    body.miera-page .grid,
+    body.miera-page .cards-grid,
+    body.miera-page #cardsContainer,
+    body.miera-page #activitiesGrid,
+    body.miera-page main > div:last-of-type {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body.miera-page .grid,
+    body.miera-page .cards-grid,
+    body.miera-page #cardsContainer,
+    body.miera-page #activitiesGrid,
+    body.miera-page main > div:last-of-type {
+        grid-template-columns: 1fr !important;
+    }
+}
+
 body.miera-page canvas {
     width: 100%;
     max-width: 1380px;
