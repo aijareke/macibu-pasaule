@@ -80,7 +80,7 @@
 </div>
 
 <div class="hero-banner">
-    <img src="assets/buks/buks.png" alt="BUKS" class="hero-img" onerror="this.style.display='none'">
+    <img src="assets_buks/buks.png" alt="BUKS" class="hero-img" onerror="this.style.display='none'">
     <div style="flex:1; min-width:260px;">
         <h1 style="margin:0 0 8px 0; font-size:2rem; color:#B45309;">🐕‍🦺 BUKA MISIJAS</h1>
         <div style="font-size:1.15rem; line-height:1.5; color:#334155;">
@@ -96,11 +96,11 @@
     let progress = JSON.parse(localStorage.getItem('buks_progress') || '{"unlocked":1,"completed":[]}');
 
     const MISIJAS_INFO = [
-        { nr: 1, title: "1. PAZUDUSĪ MUGURSOMA", desc: "BUKS PAMOSTAS UN PAMANA, KA MUGURSOMA PIE DURVĪM IR PAZUDUSI...", img: "assets/buks/buks_apjucis.png" },
-        { nr: 2, title: "2. NOSLĒPUMAINĀ KARTE", desc: "VĒSTULE VED PIE SAPLĒSTAS KARTES. ATJAUNO TO UN ATŠIFRĒ CEĻU!", img: "assets/buks/buks_mekle.png" },
-        { nr: 3, title: "3. AIZSLĒGTĀ DARBNĪCA", desc: "KARTE AIZVED PIE VECAS DARBNĪCAS. ATRADI ATSLĒGU UN ATVER DURVIS!", img: "assets/buks/buks_pie_durvim.png" },
-        { nr: 4, title: "4. APSTĀJUŠAIS PULKSTENIS", desc: "DARBNĪCĀ IR VECS PULKSTENIS. SALABO TO UN UZZINI NĀKAMO NORĀDI!", img: "assets/buks/buks_pie_pulkstena.png" },
-        { nr: 5, title: "5. LIELAIS NOSLĒPUMS", desc: "APVIENO VISUS PAVEDIENUS UN ATKLĀJ NOSLĒPUMAINĀS KASTES NOSLĒPUMU!", img: "assets/buks/buks_atklajums.png" }
+        { nr: 1, title: "1. PAZUDUSĪ MUGURSOMA", desc: "BUKS PAMOSTAS UN PAMANA, KA MUGURSOMA PIE DURVĪM IR PAZUDUSI...", img: "assets_buks/buks_apjucis.png" },
+        { nr: 2, title: "2. NOSLĒPUMAINĀ KARTE", desc: "VĒSTULE VED PIE SAPLĒSTAS KARTES. ATJAUNO TO UN ATŠIFRĒ CEĻU!", img: "assets_buks/buks_mekle.png" },
+        { nr: 3, title: "3. AIZSLĒGTĀ DARBNĪCA", desc: "KARTE AIZVED PIE VECAS DARBNĪCAS. ATRADI ATSLĒGU UN ATVER DURVIS!", img: "assets_buks/buks_pie_durvim.png" },
+        { nr: 4, title: "4. APSTĀJUŠAIS PULKSTENIS", desc: "DARBNĪCĀ IR VECS PULKSTENIS. SALABO TO UN UZZINI NĀKAMO NORĀDI!", img: "assets_buks/buks_pie_pulkstena.png" },
+        { nr: 5, title: "5. LIELAIS NOSLĒPUMS", desc: "APVIENO VISUS PAVEDIENUS UN ATKLĀJ NOSLĒPUMAINĀS KASTES NOSLĒPUMU!", img: "assets_buks/buks_atklajums.png" }
     ];
 
     function setLevel(lvl) {
@@ -128,7 +128,7 @@
                 ? '<span class="badge badge-done">✅ PABEIGTA</span>'
                 : (isOpen ? '<span class="badge badge-open">▶ SĀKT MISIJU</span>' : '<span class="badge badge-lock">🔒 SLĒGTA</span>');
             card.innerHTML = `
-                <img src="${m.img}" alt="${m.title}" onerror="this.src='assets/buks/buks.png'">
+                <img src="${m.img}" alt="${m.title}" onerror="this.src='assets_buks/buks.png'">
                 <div style="font-size:1.25rem; font-weight:900;">${m.title}</div>
                 <div style="font-size:0.95rem; color:#475569; line-height:1.4;">${m.desc}</div>
                 ${statusHtml}
