@@ -1,15 +1,6 @@
 /* =========================================================
-   MĀCĪBU PASAULE — VIENOTĀ RESPONSĪVĀ SISTĒMA
-   Prioritātes: 1. Interaktīvais ekrāns | 2. Planšete | 3. Dators | 4. Telefons
+   MĀCĪBU PASAULE — TĪRA UN DROŠA RESPONSĪVĀ SISTĒMA
    ========================================================= */
-
-:root {
-    --mp-max-w: 1480px;
-    --mp-radius: 22px;
-    --mp-gap: clamp(10px, 1.5vw, 20px);
-    --mp-btn-h-large: 68px;
-    --mp-btn-h-mobile: 50px;
-}
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -21,58 +12,47 @@ html, body {
     min-height: 100dvh;
 }
 
-/* 1. CENTRĒTS UN ELASTĪGS GALVENAIS KONTEINERS */
-#mainMenu, #taskArea {
-    width: 100%;
-    max-width: var(--mp-max-w);
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* 2. SĀKUMLAPAS KARTĪŠU VIENOTS REŽĢIS (GRID) */
+/* 1. SĀKUMLAPAS KARTĪTES (INDEX.HTML) — VIENĀDS IZMĒRS VISĀM */
 #mainMenu {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: var(--mp-gap);
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
     align-items: stretch;
 }
 
 #mainMenu > * {
     width: 100%;
-    min-height: 108px;
+    min-height: 106px;
     margin: 0;
 }
 
-/* 3. UZDEVUMU SKATS — LĪDZSVAROTS VISOS EKRĀNOS */
+/* 2. UZDEVUMU LOGS (INDEX.HTML) — CENTRĒTS UN NEKAD NEBLOĶĒ KLIKŠĶUS */
 #taskArea {
-    padding: clamp(12px, 2vw, 26px);
-    margin-bottom: 96px;
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto 92px auto;
+    padding: clamp(12px, 2vw, 24px);
 }
 
 #taskQuestion {
-    font-size: clamp(1.3rem, 2.4vw, 2.2rem);
+    font-size: clamp(1.3rem, 2.3vw, 2.15rem);
     line-height: 1.25;
-    margin-bottom: clamp(8px, 1.5vh, 18px);
+    margin-bottom: 12px;
     text-align: center;
 }
 
 #taskSymbol {
-    font-size: clamp(2.8rem, 9vh, 5.4rem);
+    font-size: clamp(2.8rem, 8.5vh, 5.2rem);
     line-height: 1.1;
-    margin: clamp(4px, 1vh, 14px) 0;
+    margin: 8px 0;
 }
 
-#optionsRow {
-    width: 100%;
-    max-width: 1380px;
-    margin: 0 auto;
-    gap: clamp(10px, 1.5vw, 18px);
-}
-
-/* Rakstīšanas un pirkstu vingrinājumu audekli — vienmēr centrēti */
 #traceWrapper {
     width: 100%;
-    max-width: 1260px;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
@@ -80,23 +60,16 @@ html, body {
     width: 100%;
     max-width: 100%;
     height: auto;
-    max-height: 54dvh;
+    max-height: 52dvh;
     display: block;
     margin: 0 auto;
 }
 
-/* 4. INTERAKTĪVAIS EKRĀNS UN PLANŠETE (AINAVĀ) */
-@media (min-width: 769px) {
-    .option-btn, .btn-ui {
-        min-height: 58px;
-        font-size: clamp(1.05rem, 1.4vw, 1.35rem);
-    }
-}
-
-/* 5. PLANŠETE UN TELEFONS (KOMPAKTA RĪKU JOSLA ZEM POGAS "RĪKI") */
+/* 3. PLANŠETE UN TELEFONS — KOMPAKTA RĪKU JOSLA ZEM POGAS "RĪKI" */
 @media (max-width: 1024px) {
     #mainMenu {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
     }
 
     #taskArea {
@@ -105,7 +78,7 @@ html, body {
     }
 
     #traceWrapper canvas, #traceBgCanvas, #optionsRow canvas {
-        max-height: 42dvh;
+        max-height: 40dvh;
     }
 
     .mp-extra-tool {
@@ -117,83 +90,14 @@ html, body {
     }
 }
 
-/* 6. MOBILAIS TELEFONS (VIENA KOLONNA, BEZ HORIZONTĀLAS RITINĀŠANAS) */
 @media (max-width: 640px) {
     #mainMenu {
         grid-template-columns: 1fr;
     }
-
-    .option-btn, .btn-ui {
-        min-height: var(--mp-btn-h-mobile);
-        padding: 8px 12px;
-        font-size: 1rem;
-    }
-
-    #traceWrapper canvas, #traceBgCanvas, #optionsRow canvas {
-        max-height: 36dvh;
-    }
 }
 
-/* 7. MIERA BRĪŽA KRĀTUVES VIENOTĀ PIELĀGOŠANA */
-body.miera-page main,
-body.miera-page .container {
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-}
-
-body.miera-page .grid,
-body.miera-page .cards-grid,
-body.miera-page #cardsContainer,
-body.miera-page #activitiesGrid,
-body.miera-page main > div:last-of-type {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-    width: 100% !important;
-}
-
-body.miera-page .card,
-body.miera-page .activity-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    overflow: hidden;
-}
-
-@media (max-width: 960px) {
-    body.miera-page .grid,
-    body.miera-page .cards-grid,
-    body.miera-page #cardsContainer,
-    body.miera-page #activitiesGrid,
-    body.miera-page main > div:last-of-type {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 600px) {
-    body.miera-page .grid,
-    body.miera-page .cards-grid,
-    body.miera-page #cardsContainer,
-    body.miera-page #activitiesGrid,
-    body.miera-page main > div:last-of-type {
-        grid-template-columns: 1fr !important;
-    }
-}
-
+/* 4. MIERA BRĪŽA KRĀTUVE — TIKAI AKTIVITĀTES LAUKUMA PALIELINĀŠANA (NEIZJAUČ KARTĪTES) */
 body.miera-page canvas {
-    width: 100%;
     max-width: 1380px;
     max-height: 64dvh;
-    display: block;
-    margin: 0 auto;
-}
-
-/* 8. ANIMĀCIJU SAMAZINĀŠANAS PIEEJAMĪBA */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
 }

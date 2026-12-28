@@ -1306,6 +1306,14 @@ function shuffleArray(arr) {
         }
     });
 </script>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        ['calcModal', 'dotsModal', 'drawModal', 'aacModal', 'calmModal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        });
+    });
+</script>
 
 </body>
 </html>
