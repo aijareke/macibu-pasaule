@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RUNĀ AR MANI! — Latviešu AAC</title>
-<link rel="stylesheet" href="responsive_sistema.css">
 
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1888,6 +1887,23 @@
     🏠 Sākums
 </a>
 <style>
+    @media (max-width: 1180px) {
+        body > a[href="index.html"] {
+            display: none !important;
+        }
+    }
+
+    @media (max-width: 860px) {
+        .write-top {
+            flex-direction: column !important;
+            align-items: stretch !important;
+        }
+        #typedInput {
+            width: 100% !important;
+            min-height: 76px !important;
+        }
+    }
+
     @media (max-height: 680px) {
         .write-card {
             padding: 8px !important;
@@ -1905,18 +1921,5 @@
         }
     }
 </style>
-
-<script>
-    window.addEventListener('DOMContentLoaded', () => {
-        const floatHome = Array.from(document.querySelectorAll('a[href="index.html"]')).find(a => a.style.position === 'fixed');
-        if (floatHome) {
-            const toggleFloatHome = () => {
-                floatHome.style.display = window.innerWidth <= 1180 ? 'none' : 'flex';
-            };
-            toggleFloatHome();
-            window.addEventListener('resize', toggleFloatHome);
-        }
-    });
-</script>
 </body>
 </html>
