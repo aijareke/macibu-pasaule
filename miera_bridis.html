@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Miera brīža krātuve</title>
-  <style>
+ <link rel="stylesheet" href="responsive_sistema.css">
+ <style>
     :root { --bg: #f6f4ee; --surface: #ffffff; --ink: #2c3531; --muted: #5d6963; --border: #e0dbd0; --accent: #4f7d63; --accent-soft: #e6efe9; --bell: #c89d3c; --shadow: 0 8px 24px rgba(44, 53, 49, 0.08); }
     body.high-contrast { --bg: #e9eee9; --surface: #ffffff; --ink: #121815; --muted: #2c3832; --border: #7d9486; --accent: #26543d; --accent-soft: #d1e3d8; --bell: #8f6510; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,8 +58,9 @@
     @keyframes anchorPulse { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.08); } }
     .end-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; max-width: 720px; }
   </style>
+<link rel="stylesheet" href="responsive_sistema.css">
 </head>
-<body>
+<body class="miera-page">
   <header>
     <div class="brand"><span class="brand-dot"></span><span>Miera brīža krātuve</span></div>
     <div class="top-actions">
@@ -174,6 +176,25 @@
             };
             kontrastBtn.parentElement.appendChild(fs);
         }
+    });
+</script>
+<script>
+    document.body.classList.add('miera-page');
+    window.addEventListener('DOMContentLoaded', () => {
+        const kontrastBtns = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.includes('Kontrasts'));
+        kontrastBtns.forEach((kBtn, idx) => {
+            if (idx === 0) return;
+            if (kBtn.parentElement && !kBtn.parentElement.querySelector('.miera-fs-btn')) {
+                const fs = document.createElement('button');
+                fs.className = kBtn.className + ' miera-fs-btn';
+                fs.innerText = '⛶ Pilnekrāns';
+                fs.onclick = () => {
+                    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+                    else document.exitFullscreen();
+                };
+                kBtn.parentElement.appendChild(fs);
+            }
+        });
     });
 </script>
 </body>

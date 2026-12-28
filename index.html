@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mācību Pasaule — Materiālu Krātuve</title>
+<link rel="stylesheet" href="responsive_sistema.css">
 <script src="uzdevumi.js"></script>
 <script src="paligriki.js"></script>
 
@@ -82,6 +83,7 @@ footer { background: var(--surface); border-top: 3px solid var(--border); paddin
 #peaceTimer { font-size: 5.5rem; font-weight: 800; margin: 20px 0; }
 @media (max-width: 768px) { .menu-grid { grid-template-columns: 1fr; } .bg-aac { grid-column: span 1; } .subject-icon { font-size: 3rem; } }
 </style>
+<link rel="stylesheet" href="responsive_sistema.css">
 </head>
 <body>
 <header>
@@ -1187,93 +1189,120 @@ function shuffleArray(arr) {
     return copy;
 }
 </script>
-<style>
-    /* Visās sadaļās liels, plašs uzdevumu logs */
-        #taskArea {
-        width: 100% !important;
-        max-width: 1520px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        box-sizing: border-box !important;
-    }
-
-
-    /* Planšete un interaktīvā tāfele: viss vienā ekrānā bez skrullēšanas */
-    @media (max-height: 1080px) {
-        header, .top-header { padding: 6px 14px !important; margin-bottom: 6px !important; }
-        #taskArea { padding: 12px 18px !important; margin-top: 4px !important; margin-bottom: 78px !important; }
-        #taskQuestion { font-size: 1.6rem !important; margin-bottom: 8px !important; }
-        #taskSymbol { font-size: clamp(2.8rem, 8vh, 4.8rem) !important; line-height: 1.08 !important; margin: 4px 0 !important; }
-        #optionsRow canvas { max-height: 46vh !important; width: auto !important; max-width: 100% !important; }
-        #traceWrapper canvas, #traceBgCanvas { max-height: 40vh !important; width: auto !important; max-width: 100% !important; }
-    }
-
-    /* Planšete un telefons: paslēpjam liekos rīkus zem vienas pogas "🧰 Rīki", lai neaizņem ekrānu */
-    @media (max-width: 1024px) {
-        #taskArea { width: 100% !important; margin-bottom: 64px !important; padding: 8px 10px !important; }
-        #taskQuestion { font-size: 1.15rem !important; margin-bottom: 4px !important; }
-        #traceWrapper canvas, #traceBgCanvas { max-height: 34vh !important; }
-        #optionsRow canvas { max-height: 38vh !important; }
-
-        .mobile-hide-tool { display: none !important; }
-        .mobile-show-tools .mobile-hide-tool { display: inline-flex !important; }
-    }
-</style>
-
 <script>
     window.addEventListener('DOMContentLoaded', () => {
-        // 1. Pievienojam "⛶ Pilnekrāns" pogu apakšējā joslā blakus "Sākums" (kur tā neko neaizsedz)
         const homeBtn = Array.from(document.querySelectorAll('button, a')).find(el => el.textContent.includes('Sākums'));
-        if (homeBtn && homeBtn.parentElement && !document.getElementById('dockFsBtn')) {
+        if (!homeBtn || !homeBtn.parentElement) return;
+        const dock = homeBtn.parentElement;
+
+        // 1. Pievienojam "⛶ Pilnekrāns" pogu apakšējā rīku joslā (nekad neaizsedz augšējās pogas)
+        if (!document.getElementById('dockFsBtn')) {
             const fsBtn = document.createElement('button');
             fsBtn.id = 'dockFsBtn';
             fsBtn.className = homeBtn.className;
-            fsBtn.style.cssText = 'background:#1E293B; color:#FFFFFF; border-color:#475569; margin-left:6px;';
+            fsBtn.style.cssText = 'background:#1E293B; color:#FFFFFF; border-color:#475569;';
             fsBtn.innerText = '⛶ Pilnekrāns';
             fsBtn.onclick = () => {
                 const el = document.documentElement;
                 if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-                    if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+                    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
                     else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
                 } else {
                     if (document.exitFullscreen) document.exitFullscreen();
                     else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
                 }
             };
-            homeBtn.parentElement.appendChild(fsBtn);
+            dock.appendChild(fsBtn);
 
-            const updateFsLabel = () => {
+            const updateFs = () => {
                 const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
                 fsBtn.innerText = isFs ? '🗗 Iziet' : '⛶ Pilnekrāns';
             };
-            document.addEventListener('fullscreenchange', updateFsLabel);
-            document.addEventListener('webkitfullscreenchange', updateFsLabel);
+            document.addEventListener('fullscreenchange', updateFs);
+            document.addEventListener('webkitfullscreenchange', updateFs);
+        }
 
-            // 2. Mazos ekrānos (planšete/telefons) sakļaujam vidējos rīkus zem pogas "🧰 Rīki"
-            const dock = homeBtn.parentElement;
-            const toolNames = ['Kalkulators', 'Skaitīšanas punkti', 'Rakstāmrīki', 'Runā ar mani', 'Miera brīdis'];
-            const extraBtns = Array.from(dock.querySelectorAll('button, a')).filter(b =>
-                toolNames.some(name => b.textContent.includes(name))
-            );
-            if (extraBtns.length > 0) {
-                extraBtns.forEach(b => b.classList.add('mobile-hide-tool'));
-                const toggleToolsBtn = document.createElement('button');
-                toggleToolsBtn.className = homeBtn.className;
-                toggleToolsBtn.id = 'mobileToolsToggle';
-                toggleToolsBtn.style.cssText = 'background:#FEF3C7; border-color:#F59E0B; display:none;';
-                toggleToolsBtn.innerText = '🧰 Rīki';
-                toggleToolsBtn.onclick = () => {
-                    dock.classList.toggle('mobile-show-tools');
-                    toggleToolsBtn.innerText = dock.classList.contains('mobile-show-tools') ? '✖ Aizvērt rīkus' : '🧰 Rīki';
-                };
-                extraBtns[0].parentElement.insertBefore(toggleToolsBtn, extraBtns[0]);
+        // 2. Planšetē un telefonā papildu rīki atveras ar vienu pogu "🧰 Rīki"
+        const extraNames = ['Kalkulators', 'Skaitīšanas punkti', 'Rakstāmrīki', 'Runā ar mani', 'Miera brīdis'];
+        const extraBtns = Array.from(dock.querySelectorAll('button, a')).filter(b =>
+            extraNames.some(n => b.textContent.includes(n))
+        );
+        if (extraBtns.length > 0 && !document.getElementById('mpToolsBtn')) {
+            extraBtns.forEach(b => b.classList.add('mp-extra-tool'));
+            const toolsBtn = document.createElement('button');
+            toolsBtn.id = 'mpToolsBtn';
+            toolsBtn.className = homeBtn.className;
+            toolsBtn.style.cssText = 'background:#FEF3C7; border-color:#F59E0B;';
+            toolsBtn.innerText = '🧰 Rīki';
+            toolsBtn.onclick = () => {
+                dock.classList.toggle('mp-tools-expanded');
+                toolsBtn.innerText = dock.classList.contains('mp-tools-expanded') ? '✖ Rīki' : '🧰 Rīki';
+            };
+            extraBtns[0].parentElement.insertBefore(toolsBtn, extraBtns[0]);
 
-                const checkMobileBtn = () => {
-                    toggleToolsBtn.style.display = window.innerWidth <= 1024 ? 'inline-flex' : 'none';
-                };
-                checkMobileBtn();
-                window.addEventListener('resize', checkMobileBtn);
-            }
+            const syncToolsBtn = () => {
+                toolsBtn.style.display = window.innerWidth <= 1024 ? 'inline-flex' : 'none';
+            };
+            syncToolsBtn();
+            window.addEventListener('resize', syncToolsBtn);
+        }
+    });
+</script>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const homeBtn = Array.from(document.querySelectorAll('button, a')).find(el => el.textContent.includes('Sākums'));
+        if (!homeBtn || !homeBtn.parentElement) return;
+        const dock = homeBtn.parentElement;
+
+        if (!document.getElementById('dockFsBtn')) {
+            const fsBtn = document.createElement('button');
+            fsBtn.id = 'dockFsBtn';
+            fsBtn.className = homeBtn.className;
+            fsBtn.style.cssText = 'background:#1E293B; color:#FFFFFF; border-color:#475569;';
+            fsBtn.innerText = '⛶ Pilnekrāns';
+            fsBtn.onclick = () => {
+                const el = document.documentElement;
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+                    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                } else {
+                    if (document.exitFullscreen) document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                }
+            };
+            dock.appendChild(fsBtn);
+
+            const updateFs = () => {
+                const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                fsBtn.innerText = isFs ? '🗗 Iziet' : '⛶ Pilnekrāns';
+            };
+            document.addEventListener('fullscreenchange', updateFs);
+            document.addEventListener('webkitfullscreenchange', updateFs);
+        }
+
+        const extraNames = ['Kalkulators', 'Skaitīšanas punkti', 'Rakstāmrīki', 'Runā ar mani', 'Miera brīdis'];
+        const extraBtns = Array.from(dock.querySelectorAll('button, a')).filter(b =>
+            extraNames.some(n => b.textContent.includes(n))
+        );
+        if (extraBtns.length > 0 && !document.getElementById('mpToolsBtn')) {
+            extraBtns.forEach(b => b.classList.add('mp-extra-tool'));
+            const toolsBtn = document.createElement('button');
+            toolsBtn.id = 'mpToolsBtn';
+            toolsBtn.className = homeBtn.className;
+            toolsBtn.style.cssText = 'background:#FEF3C7; border-color:#F59E0B;';
+            toolsBtn.innerText = '🧰 Rīki';
+            toolsBtn.onclick = () => {
+                dock.classList.toggle('mp-tools-expanded');
+                toolsBtn.innerText = dock.classList.contains('mp-tools-expanded') ? '✖ Rīki' : '🧰 Rīki';
+            };
+            extraBtns[0].parentElement.insertBefore(toolsBtn, extraBtns[0]);
+
+            const syncToolsBtn = () => {
+                toolsBtn.style.display = window.innerWidth <= 1024 ? 'inline-flex' : 'none';
+            };
+            syncToolsBtn();
+            window.addEventListener('resize', syncToolsBtn);
         }
     });
 </script>
