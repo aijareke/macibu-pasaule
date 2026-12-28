@@ -1187,5 +1187,69 @@ function shuffleArray(arr) {
     return copy;
 }
 </script>
+<style>
+    /* Pilnekrāna poga augšējā labajā stūrī */
+    #globalFsBtn {
+        position: fixed; top: 8px; right: 10px; z-index: 9999;
+        background: #1E293B; color: #FFFFFF; border: 2px solid #94A3B8;
+        border-radius: 12px; padding: 7px 12px; font-size: 0.9rem;
+        font-weight: 800; cursor: pointer; opacity: 0.9;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    #globalFsBtn:hover { opacity: 1; background: #2563EB; border-color: #FFFFFF; }
+
+    /* Interaktīvā tāfele un planšete: viss vienā ekrānā bez skrullēšanas */
+    @media (max-height: 1080px) {
+        header, .top-header { padding: 6px 14px !important; margin-bottom: 6px !important; }
+        #taskArea { padding: 10px 16px !important; margin-top: 4px !important; margin-bottom: 85px !important; }
+        #taskQuestion { font-size: 1.55rem !important; margin-bottom: 6px !important; }
+        #taskSymbol { font-size: clamp(2.8rem, 8vh, 4.8rem) !important; line-height: 1.08 !important; margin: 4px 0 !important; }
+        #optionsRow { gap: 10px !important; }
+        #optionsRow canvas { max-height: 46vh !important; width: auto !important; max-width: 100% !important; }
+        #traceWrapper canvas, #traceBgCanvas { max-height: 42vh !important; width: auto !important; max-width: 100% !important; }
+    }
+
+    /* Planšete un telefons horizontāli: kompakta apakšējā josla */
+    @media (max-width: 1024px), (max-height: 620px) {
+        #globalFsBtn { top: 4px; right: 6px; padding: 5px 9px; font-size: 0.78rem; }
+        #taskArea { margin-bottom: 62px !important; padding: 8px 10px !important; }
+        #taskQuestion { font-size: 1.2rem !important; margin-bottom: 4px !important; }
+        #optionsRow canvas { max-height: 42vh !important; }
+        #traceWrapper canvas, #traceBgCanvas { max-height: 38vh !important; }
+
+        /* Apakšējā fiksētā josla kļūst zema un kompakta */
+        body > div:last-of-type, footer, .bottom-dock, #bottomBar {
+            padding: 4px 6px !important;
+        }
+        body > div:last-of-type button, footer button, .bottom-dock button {
+            padding: 5px 9px !important;
+            font-size: 0.82rem !important;
+            border-radius: 10px !important;
+        }
+    }
+</style>
+
+<button id="globalFsBtn" onclick="toggleGlobalFullscreen()">⛶ Pilnekrāns</button>
+
+<script>
+    function toggleGlobalFullscreen() {
+        const el = document.documentElement;
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            if (el.requestFullscreen) el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        } else {
+            if (document.exitFullscreen) document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+    }
+    function syncFsBtnText() {
+        const btn = document.getElementById('globalFsBtn');
+        if (!btn) return;
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        btn.innerText = isFs ? '🗗 Iziet' : '⛶ Pilnekrāns';
+    }
+    document.addEventListener('fullscreenchange', syncFsBtnText);
+    document.addEventListener('webkitfullscreenchange', syncFsBtnText);
+</script>
 </body>
 </html>
