@@ -163,39 +163,22 @@
 </style>
 
 <script>
+    document.body.classList.add('miera-page');
     window.addEventListener('DOMContentLoaded', () => {
-        const kontrastBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Kontrasts'));
-        if (kontrastBtn && kontrastBtn.parentElement && !document.getElementById('sessionFsBtn')) {
+        const allKontrast = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.includes('Kontrasts'));
+        const sessionKontrast = allKontrast[allKontrast.length - 1];
+        if (sessionKontrast && sessionKontrast.parentElement && !sessionKontrast.parentElement.querySelector('.miera-fs-btn')) {
             const fs = document.createElement('button');
-            fs.id = 'sessionFsBtn';
-            fs.className = kontrastBtn.className;
+            fs.className = sessionKontrast.className + ' miera-fs-btn';
             fs.innerText = '⛶ Pilnekrāns';
             fs.onclick = () => {
-                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
                 else document.exitFullscreen();
             };
-            kontrastBtn.parentElement.appendChild(fs);
+            sessionKontrast.parentElement.appendChild(fs);
         }
     });
 </script>
-<script>
-    document.body.classList.add('miera-page');
-    window.addEventListener('DOMContentLoaded', () => {
-        const kontrastBtns = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.includes('Kontrasts'));
-        kontrastBtns.forEach((kBtn, idx) => {
-            if (idx === 0) return;
-            if (kBtn.parentElement && !kBtn.parentElement.querySelector('.miera-fs-btn')) {
-                const fs = document.createElement('button');
-                fs.className = kBtn.className + ' miera-fs-btn';
-                fs.innerText = '⛶ Pilnekrāns';
-                fs.onclick = () => {
-                    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-                    else document.exitFullscreen();
-                };
-                kBtn.parentElement.appendChild(fs);
-            }
-        });
-    });
-</script>
+
 </body>
 </html>
