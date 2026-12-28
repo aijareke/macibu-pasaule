@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUKA MISIJAS – Mācību Pasaule</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body {
+            margin: 0; padding: 18px;
+            background: #EFECE4; color: #1E293B;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-transform: uppercase;
+        }
+        .top-bar {
+            max-width: 1460px; margin: 0 auto 18px auto;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .btn-nav {
+            background: #FAF7F0; border: 3px solid #94A3B8; border-radius: 16px;
+            padding: 12px 22px; font-size: 1.15rem; font-weight: 800;
+            color: #1E293B; cursor: pointer; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-nav:hover { border-color: #2563EB; background: #EFF6FF; }
+        .lvl-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .lvl-btn {
+            background: #FAF7F0; border: 3px solid #CBD5E1; border-radius: 16px;
+            padding: 12px 18px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+        }
+        .lvl-btn.active { background: #2563EB; color: #FFFFFF; border-color: #1D4ED8; }
+
+        .hero-banner {
+            max-width: 1460px; margin: 0 auto 24px auto;
+            background: #FAF7F0; border: 4px solid #D97706; border-radius: 26px;
+            padding: 20px 28px; display: flex; align-items: center; gap: 24px;
+            flex-wrap: wrap; box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+        .hero-img {
+            width: 150px; height: 150px; object-fit: contain;
+            background: #FFFFFF; border: 3px solid #F59E0B; border-radius: 22px; padding: 8px;
+        }
+        .mission-map {
+            max-width: 1460px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .mission-card {
+            background: #FAF7F0; border: 4px solid #CBD5E1; border-radius: 24px;
+            padding: 20px; display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: 12px; cursor: pointer; transition: transform 0.15s;
+        }
+        .mission-card.unlocked { border-color: #2563EB; background: #FFFFFF; }
+        .mission-card.unlocked:hover { transform: translateY(-4px); }
+        .mission-card.done { border-color: #16A34A; background: #F0FDF4; }
+        .mission-card.locked { opacity: 0.65; cursor: not-allowed; }
+        .mission-card img {
+            width: 140px; height: 140px; object-fit: contain;
+            background: #F8FAFC; border-radius: 18px; padding: 6px;
+        }
+        .badge {
+            padding: 6px 14px; border-radius: 12px; font-weight: 800; font-size: 0.95rem;
+        }
+        .badge-open { background: #DBEAFE; color: #1D4ED8; }
+        .badge-done { background: #DCFCE7; color: #15803D; }
+        .badge-lock { background: #E2E8F0; color: #475569; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <a href="index.html" class="btn-nav">⬅ SĀKUMLAPA</a>
+    <div class="lvl-group">
+        <button class="lvl-btn active" id="lvl1" onclick="setLevel(1)">⭐ PAMĒĢINI!</button>
+        <button class="lvl-btn" id="lvl2" onclick="setLevel(2)">⭐⭐ IZPĒTI!</button>
+        <button class="lvl-btn" id="lvl3" onclick="setLevel(3)">⭐⭐⭐ DETEKTĪVS!</button>
+    </div>
+    <button class="btn-nav" onclick="resetProgress()">🔄 ATIESTATĪT PROGRESU</button>
+</div>
+
+<div class="hero-banner">
+    <img src="assets/buks/buks.png" alt="BUKS" class="hero-img" onerror="this.style.display='none'">
+    <div style="flex:1; min-width:260px;">
+        <h1 style="margin:0 0 8px 0; font-size:2rem; color:#B45309;">🐕‍🦺 BUKA MISIJAS</h1>
+        <div style="font-size:1.15rem; line-height:1.5; color:#334155;">
+            PIECAS NOSLĒPUMAINAS MISIJAS KOPĀ AR DETEKTĪVU BUKU. IZPILDĪTĀ MISIJA ATVER NĀKAMO PAVEDIENU!
+        </div>
+    </div>
+</div>
+
+<div class="mission-map" id="missionMap"></div>
+
+<script>
+    let currentLevel = 1;
+    let progress = JSON.parse(localStorage.getItem('buks_progress') || '{"unlocked":1,"completed":[]}');
+
+    const MISIJAS_INFO = [
+        { nr: 1, title: "1. PAZUDUSĪ MUGURSOMA", desc: "BUKS PAMOSTAS UN PAMANA, KA MUGURSOMA PIE DURVĪM IR PAZUDUSI...", img: "assets/buks/buks_apjucis.png" },
+        { nr: 2, title: "2. NOSLĒPUMAINĀ KARTE", desc: "VĒSTULE VED PIE SAPLĒSTAS KARTES. ATJAUNO TO UN ATŠIFRĒ CEĻU!", img: "assets/buks/buks_mekle.png" },
+        { nr: 3, title: "3. AIZSLĒGTĀ DARBNĪCA", desc: "KARTE AIZVED PIE VECAS DARBNĪCAS. ATRADI ATSLĒGU UN ATVER DURVIS!", img: "assets/buks/buks_pie_durvim.png" },
+        { nr: 4, title: "4. APSTĀJUŠAIS PULKSTENIS", desc: "DARBNĪCĀ IR VECS PULKSTENIS. SALABO TO UN UZZINI NĀKAMO NORĀDI!", img: "assets/buks/buks_pie_pulkstena.png" },
+        { nr: 5, title: "5. LIELAIS NOSLĒPUMS", desc: "APVIENO VISUS PAVEDIENUS UN ATKLĀJ NOSLĒPUMAINĀS KASTES NOSLĒPUMU!", img: "assets/buks/buks_atklajums.png" }
+    ];
+
+    function setLevel(lvl) {
+        currentLevel = lvl;
+        [1,2,3].forEach(n => document.getElementById('lvl' + n).classList.toggle('active', n === lvl));
+    }
+
+    function resetProgress() {
+        if (confirm("VAI TIEŠĀM NOTĪRĪT BUKA MISIJU PROGRESU?")) {
+            progress = { unlocked: 1, completed: [] };
+            localStorage.setItem('buks_progress', JSON.stringify(progress));
+            renderMap();
+        }
+    }
+
+    function renderMap() {
+        const box = document.getElementById('missionMap');
+        box.innerHTML = '';
+        MISIJAS_INFO.forEach(m => {
+            const isDone = progress.completed.includes(m.nr);
+            const isOpen = m.nr <= progress.unlocked;
+            const card = document.createElement('div');
+            card.className = 'mission-card ' + (isDone ? 'done' : (isOpen ? 'unlocked' : 'locked'));
+            const statusHtml = isDone
+                ? '<span class="badge badge-done">✅ PABEIGTA</span>'
+                : (isOpen ? '<span class="badge badge-open">▶ SĀKT MISIJU</span>' : '<span class="badge badge-lock">🔒 SLĒGTA</span>');
+            card.innerHTML = `
+                <img src="${m.img}" alt="${m.title}" onerror="this.src='assets/buks/buks.png'">
+                <div style="font-size:1.25rem; font-weight:900;">${m.title}</div>
+                <div style="font-size:0.95rem; color:#475569; line-height:1.4;">${m.desc}</div>
+                ${statusHtml}
+            `;
+            if (isOpen) {
+                card.onclick = () => alert("DRĪZUMĀ ŠEIT ATVĒRSIES: " + m.title);
+            }
+            box.appendChild(card);
+        });
+    }
+    renderMap();
+</script>
+</body>
+</html>
