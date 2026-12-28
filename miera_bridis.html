@@ -127,5 +127,32 @@
   <a href="index.html" style="position:fixed;bottom:22px;right:30px;z-index:50;background:#fff;color:#0F172A;border:3px solid #2563EB;border-radius:18px;padding:12px 22px;font-size:1.15rem;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;gap:8px;">🏠 Sākums</a>
 
   <script src="miera_kratuve.js"></script>
+<style>
+    main, .container, .card, #stage, #activityArea, .activity-box {
+        max-width: 1560px !important;
+        width: 96vw !important;
+    }
+    canvas {
+        max-width: 100% !important;
+        max-height: 68vh !important;
+    }
+</style>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const backBtn = document.querySelector('a, button');
+        if (backBtn && backBtn.parentElement && !document.getElementById('mieraFsBtn')) {
+            const fs = document.createElement('button');
+            fs.id = 'mieraFsBtn';
+            fs.className = backBtn.className;
+            fs.style.cssText = 'background:#1E293B; color:#FFFFFF; border:2px solid #475569; border-radius:12px; padding:8px 14px; font-weight:800; cursor:pointer;';
+            fs.innerText = '⛶ Pilnekrāns';
+            fs.onclick = () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+                else document.exitFullscreen();
+            };
+            backBtn.parentElement.appendChild(fs);
+        }
+    });
+</script>
 </body>
 </html>

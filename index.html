@@ -1188,68 +1188,91 @@ function shuffleArray(arr) {
 }
 </script>
 <style>
-    /* Pilnekrāna poga augšējā labajā stūrī */
-    #globalFsBtn {
-        position: fixed; top: 8px; right: 10px; z-index: 9999;
-        background: #1E293B; color: #FFFFFF; border: 2px solid #94A3B8;
-        border-radius: 12px; padding: 7px 12px; font-size: 0.9rem;
-        font-weight: 800; cursor: pointer; opacity: 0.9;
-        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    /* Visās sadaļās liels, plašs uzdevumu logs */
+    #taskArea {
+        width: 96vw !important;
+        max-width: 1560px !important;
     }
-    #globalFsBtn:hover { opacity: 1; background: #2563EB; border-color: #FFFFFF; }
 
-    /* Interaktīvā tāfele un planšete: viss vienā ekrānā bez skrullēšanas */
+    /* Planšete un interaktīvā tāfele: viss vienā ekrānā bez skrullēšanas */
     @media (max-height: 1080px) {
         header, .top-header { padding: 6px 14px !important; margin-bottom: 6px !important; }
-        #taskArea { padding: 10px 16px !important; margin-top: 4px !important; margin-bottom: 85px !important; }
-        #taskQuestion { font-size: 1.55rem !important; margin-bottom: 6px !important; }
+        #taskArea { padding: 12px 18px !important; margin-top: 4px !important; margin-bottom: 78px !important; }
+        #taskQuestion { font-size: 1.6rem !important; margin-bottom: 8px !important; }
         #taskSymbol { font-size: clamp(2.8rem, 8vh, 4.8rem) !important; line-height: 1.08 !important; margin: 4px 0 !important; }
-        #optionsRow { gap: 10px !important; }
         #optionsRow canvas { max-height: 46vh !important; width: auto !important; max-width: 100% !important; }
-        #traceWrapper canvas, #traceBgCanvas { max-height: 42vh !important; width: auto !important; max-width: 100% !important; }
+        #traceWrapper canvas, #traceBgCanvas { max-height: 40vh !important; width: auto !important; max-width: 100% !important; }
     }
 
-    /* Planšete un telefons horizontāli: kompakta apakšējā josla */
-    @media (max-width: 1024px), (max-height: 620px) {
-        #globalFsBtn { top: 4px; right: 6px; padding: 5px 9px; font-size: 0.78rem; }
-        #taskArea { margin-bottom: 62px !important; padding: 8px 10px !important; }
-        #taskQuestion { font-size: 1.2rem !important; margin-bottom: 4px !important; }
-        #optionsRow canvas { max-height: 42vh !important; }
-        #traceWrapper canvas, #traceBgCanvas { max-height: 38vh !important; }
+    /* Planšete un telefons: paslēpjam liekos rīkus zem vienas pogas "🧰 Rīki", lai neaizņem ekrānu */
+    @media (max-width: 1024px) {
+        #taskArea { width: 98vw !important; margin-bottom: 64px !important; padding: 8px 10px !important; }
+        #taskQuestion { font-size: 1.15rem !important; margin-bottom: 4px !important; }
+        #traceWrapper canvas, #traceBgCanvas { max-height: 34vh !important; }
+        #optionsRow canvas { max-height: 38vh !important; }
 
-        /* Apakšējā fiksētā josla kļūst zema un kompakta */
-        body > div:last-of-type, footer, .bottom-dock, #bottomBar {
-            padding: 4px 6px !important;
-        }
-        body > div:last-of-type button, footer button, .bottom-dock button {
-            padding: 5px 9px !important;
-            font-size: 0.82rem !important;
-            border-radius: 10px !important;
-        }
+        .mobile-hide-tool { display: none !important; }
+        .mobile-show-tools .mobile-hide-tool { display: inline-flex !important; }
     }
 </style>
 
-<button id="globalFsBtn" onclick="toggleGlobalFullscreen()">⛶ Pilnekrāns</button>
-
 <script>
-    function toggleGlobalFullscreen() {
-        const el = document.documentElement;
-        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-            if (el.requestFullscreen) el.requestFullscreen();
-            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        } else {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    window.addEventListener('DOMContentLoaded', () => {
+        // 1. Pievienojam "⛶ Pilnekrāns" pogu apakšējā joslā blakus "Sākums" (kur tā neko neaizsedz)
+        const homeBtn = Array.from(document.querySelectorAll('button, a')).find(el => el.textContent.includes('Sākums'));
+        if (homeBtn && homeBtn.parentElement && !document.getElementById('dockFsBtn')) {
+            const fsBtn = document.createElement('button');
+            fsBtn.id = 'dockFsBtn';
+            fsBtn.className = homeBtn.className;
+            fsBtn.style.cssText = 'background:#1E293B; color:#FFFFFF; border-color:#475569; margin-left:6px;';
+            fsBtn.innerText = '⛶ Pilnekrāns';
+            fsBtn.onclick = () => {
+                const el = document.documentElement;
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+                    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                } else {
+                    if (document.exitFullscreen) document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                }
+            };
+            homeBtn.parentElement.appendChild(fsBtn);
+
+            const updateFsLabel = () => {
+                const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                fsBtn.innerText = isFs ? '🗗 Iziet' : '⛶ Pilnekrāns';
+            };
+            document.addEventListener('fullscreenchange', updateFsLabel);
+            document.addEventListener('webkitfullscreenchange', updateFsLabel);
+
+            // 2. Mazos ekrānos (planšete/telefons) sakļaujam vidējos rīkus zem pogas "🧰 Rīki"
+            const dock = homeBtn.parentElement;
+            const toolNames = ['Kalkulators', 'Skaitīšanas punkti', 'Rakstāmrīki', 'Runā ar mani', 'Miera brīdis'];
+            const extraBtns = Array.from(dock.querySelectorAll('button, a')).filter(b =>
+                toolNames.some(name => b.textContent.includes(name))
+            );
+            if (extraBtns.length > 0) {
+                extraBtns.forEach(b => b.classList.add('mobile-hide-tool'));
+                const toggleToolsBtn = document.createElement('button');
+                toggleToolsBtn.className = homeBtn.className;
+                toggleToolsBtn.id = 'mobileToolsToggle';
+                toggleToolsBtn.style.cssText = 'background:#FEF3C7; border-color:#F59E0B; display:none;';
+                toggleToolsBtn.innerText = '🧰 Rīki';
+                toggleToolsBtn.onclick = () => {
+                    dock.classList.toggle('mobile-show-tools');
+                    toggleToolsBtn.innerText = dock.classList.contains('mobile-show-tools') ? '✖ Aizvērt rīkus' : '🧰 Rīki';
+                };
+                extraBtns[0].parentElement.insertBefore(toggleToolsBtn, extraBtns[0]);
+
+                const checkMobileBtn = () => {
+                    toggleToolsBtn.style.display = window.innerWidth <= 1024 ? 'inline-flex' : 'none';
+                };
+                checkMobileBtn();
+                window.addEventListener('resize', checkMobileBtn);
+            }
         }
-    }
-    function syncFsBtnText() {
-        const btn = document.getElementById('globalFsBtn');
-        if (!btn) return;
-        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        btn.innerText = isFs ? '🗗 Iziet' : '⛶ Pilnekrāns';
-    }
-    document.addEventListener('fullscreenchange', syncFsBtnText);
-    document.addEventListener('webkitfullscreenchange', syncFsBtnText);
+    });
 </script>
+
 </body>
 </html>
