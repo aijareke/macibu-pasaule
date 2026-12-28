@@ -377,7 +377,8 @@
               <span class="sym-empty">RAKSTI VĀRDU, LAI PARĀDĪTOS SIMBOLS...</span>
             </div>
             <div class="write-top">
-              <textarea id="typedInput" class="typed-input" rows="2" placeholder="ES GRIBU..."></textarea>
+             <textarea id="typedInput" inputmode="none" class="typed-input" rows="2" placeholder="ES GRIBU..."></textarea>
+
               <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
                 <button id="btnFixGrammarTyped" type="button" class="hdr-btn secondary aac-btn" style="min-width:110px;">
                   <span class="ico">✨</span><span>GRAMATISKI<br/>PAREIZI</span>
@@ -1886,5 +1887,36 @@
 ">
     🏠 Sākums
 </a>
+<style>
+    @media (max-height: 680px) {
+        .write-card {
+            padding: 8px !important;
+            gap: 6px !important;
+        }
+        #typedInput {
+            min-height: 44px !important;
+            padding: 6px 10px !important;
+            font-size: 1.25rem !important;
+        }
+        #lvKeyboard button {
+            min-height: 36px !important;
+            padding: 4px !important;
+            font-size: 1.05rem !important;
+        }
+    }
+</style>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const floatHome = Array.from(document.querySelectorAll('a[href="index.html"]')).find(a => a.style.position === 'fixed');
+        if (floatHome) {
+            const toggleFloatHome = () => {
+                floatHome.style.display = window.innerWidth <= 1180 ? 'none' : 'flex';
+            };
+            toggleFloatHome();
+            window.addEventListener('resize', toggleFloatHome);
+        }
+    });
+</script>
 </body>
 </html>
