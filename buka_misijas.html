@@ -128,7 +128,8 @@
                 ? '<span class="badge badge-done">✅ PABEIGTA</span>'
                 : (isOpen ? '<span class="badge badge-open">▶ SĀKT MISIJU</span>' : '<span class="badge badge-lock">🔒 SLĒGTA</span>');
             card.innerHTML = `
-                <img src="${m.img}" alt="${m.title}" onerror="this.src='assets_buks/buks.png'">
+                               
+
                 <div style="font-size:1.25rem; font-weight:900;">${m.title}</div>
                 <div style="font-size:0.95rem; color:#475569; line-height:1.4;">${m.desc}</div>
                 ${statusHtml}
