@@ -136,23 +136,22 @@
         max-width: 100% !important;
         max-height: 68vh !important;
     }
+<style>
+    main, .container, #stage, #activityArea, .activity-box {
+        width: 100% !important;
+        max-width: 1520px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+    #activityArea canvas, .activity-box canvas {
+        width: 100% !important;
+        max-width: 1360px !important;
+        max-height: 68vh !important;
+        height: auto !important;
+        display: block !important;
+        margin: 0 auto !important;
+    }
 </style>
-<script>
-    window.addEventListener('DOMContentLoaded', () => {
-        const backBtn = document.querySelector('a, button');
-        if (backBtn && backBtn.parentElement && !document.getElementById('mieraFsBtn')) {
-            const fs = document.createElement('button');
-            fs.id = 'mieraFsBtn';
-            fs.className = backBtn.className;
-            fs.style.cssText = 'background:#1E293B; color:#FFFFFF; border:2px solid #475569; border-radius:12px; padding:8px 14px; font-weight:800; cursor:pointer;';
-            fs.innerText = '⛶ Pilnekrāns';
-            fs.onclick = () => {
-                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
-                else document.exitFullscreen();
-            };
-            backBtn.parentElement.appendChild(fs);
-        }
-    });
-</script>
 </body>
 </html>
